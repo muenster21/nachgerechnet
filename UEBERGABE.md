@@ -13,7 +13,7 @@ Zusammenspiel der Dateien:
 ---
 
 ## 1. Kanal
-- TikTok, deutsch, Marke **„nachgerechnet“**. Das Konto heißt noch **@allwissendde** (alter Account). Der Nutzer benennt es um, sobald TikTok das erlaubt, und meldet dann den neuen Namen. Dann `config.json` → `channel_name` ändern (einzige Quelle für Wasserzeichen und Endcard) und den Hashtag in neuen Captions anpassen. Bereits gepostete Videos bleiben unverändert.
+- TikTok, deutsch, Marke **„nachrechner“**, Konto **@nachrechner** (umbenannt am 01.12.2026; vorher @allwissendde, Marke „nachgerechnet“ war belegt). `config.json` → `channel_name` ist die einzige Quelle für Wasserzeichen und Endcard. Hashtag in neuen Captions: **#nachrechner**. Bereits gepostete Videos bleiben unverändert. Der Projektordner heißt weiter `nachgerechnet`.
 - Idee: Ein Video rechnet etwas aus einer Serie nach und prüft, ob es in echt möglich wäre. Zielgruppe 18–34, Serienfans ohne Finanzwissen. Der Ton ist locker, wie ein Kumpel, der zufällig BWL studiert.
 - Bio-Vorschlag (flexibel, falls es später über Serien hinausgeht): „Wäre das in echt möglich? Ich rechne es nach 🧮 Schreib mir, was ich prüfen soll!“ Danach kommen Filme, Promis, Alltag.
 

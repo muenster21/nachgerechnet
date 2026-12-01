@@ -1,4 +1,4 @@
-# nachgerechnet: Kurzregeln für jede Sitzung
+# nachrechner (Ordner nachgerechnet): Kurzregeln für jede Sitzung
 
 **Zuerst `UEBERGABE.md` lesen.** Dort stehen alle Regeln, Stimme, Ablauf, Videoliste und offene Punkte. Vor dem Ende jeder Sitzung `UEBERGABE.md` und `output/<slug>/STATUS.md` aktualisieren, dann committen und pushen.
 
