@@ -90,6 +90,14 @@ function HairBack({ look }: { look: Look }) {
   if (look.hair.style === "sam")
     // halblang, fransig bis zum Kiefer
     return <path d="M-90 -446 Q-98 -546 0 -556 Q98 -546 90 -446 L94 -380 Q84 -366 74 -384 L70 -360 Q58 -372 56 -400 L-56 -400 Q-58 -372 -70 -360 L-74 -384 Q-84 -366 -94 -380Z" fill={look.hair.color} {...sw} />;
+  if (look.hair.style === "bushy")
+    // buschig, viel Volumen bis über die Schultern
+    return (
+      <g fill={look.hair.color} {...sw}>
+        {[[-96, -500], [-110, -440], [-112, -380], [-100, -326], [96, -500], [110, -440], [112, -380], [100, -326], [-60, -548], [0, -562], [60, -548]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="40" />)}
+        <path d="M-120 -470 Q-130 -360 -100 -300 L100 -300 Q130 -360 120 -470Z" stroke="none" />
+      </g>
+    );
   if (look.hair.style === "alan")
     return <path d="M-84 -430 Q-92 -476 -76 -492 L-62 -470 Q-70 -452 -72 -420Z M84 -430 Q92 -476 76 -492 L62 -470 Q70 -452 72 -420Z" fill={look.hair.color} {...sw} />;
   return null;
@@ -157,6 +165,22 @@ function HairFront({ look }: { look: Look }) {
         <g>
           <path d="M-88 -446 Q-94 -542 0 -552 Q94 -542 88 -446 Q72 -500 0 -510 Q-72 -500 -88 -446Z" fill={c} {...sw} />
           <path d="M-70 -500 Q0 -530 70 -500" fill="none" stroke="#D9CDB8" strokeWidth="10" strokeDasharray="14 8" />
+        </g>
+      );
+    case "messy":
+      // zerzaust, dunkel, Fransen in die Stirn
+      return (
+        <g>
+          <path d="M-86 -452 Q-94 -540 -4 -552 Q90 -546 88 -456 L80 -478 L70 -462 L62 -492 L44 -476 L34 -500 L18 -480 L4 -504 L-12 -482 L-26 -502 L-40 -480 L-56 -498 L-66 -470 L-78 -484Z" fill={c} {...sw} />
+          <path d="M-60 -548 l-14 -18 l26 6 M10 -556 l6 -20 l12 18 M60 -540 l20 -12 l-4 22" fill={c} {...sw} strokeWidth={4} />
+          <path d="M-40 -530 Q0 -544 40 -530" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      );
+    case "bushy":
+      return (
+        <g>
+          <path d="M-92 -446 Q-100 -548 0 -560 Q100 -548 92 -446 Q80 -500 30 -506 Q0 -490 -20 -512 Q-70 -500 -92 -446Z" fill={c} {...sw} />
+          <path d="M-60 -520 q10 -14 24 -4 M20 -530 q12 -12 26 0 M-84 -470 q4 -16 18 -18 M70 -480 q12 4 14 20" fill="none" stroke="#000" strokeOpacity=".22" strokeWidth="4" strokeLinecap="round" />
         </g>
       );
     case "crop":
@@ -416,6 +440,18 @@ function Torso({ look, breathe, flip }: { look: Look; breathe: number; flip?: bo
           )}
         </g>
       )}
+      {t.kind === "robe" && (
+        // Schulumhang: offen, weißes Hemd, gestreifte Krawatte, langer Saum über den Beinen
+        <g>
+          <path d={`M${-hw - 6} ${bot - 6} L${-hw - 22} ${bot + 130} L-16 ${bot + 130} L-12 ${bot - 6}Z M${hw + 6} ${bot - 6} L${hw + 22} ${bot + 130} L16 ${bot + 130} L12 ${bot - 6}Z`} fill={t.color} {...sw} />
+          <path d={`M-24 ${top} L-14 ${bot} L14 ${bot} L24 ${top}Z`} fill={t.shirt ?? "#F4F0E8"} {...sw} />
+          <path d={`M-24 ${top} L0 ${top + 26} L24 ${top}`} fill="none" {...sw} strokeWidth={4} />
+          <path d={`M0 ${top + 20} L-11 ${top + 40} L0 ${top + 140} L11 ${top + 40}Z`} fill={look.tie ?? t.accent} {...sw} />
+          <path d={`M-8 ${top + 62} l16 -10 M-9 ${top + 90} l18 -11 M-6 ${top + 118} l12 -8`} stroke="#E8B84C" strokeWidth="5" strokeLinecap="round" />
+          <path d={`M${-hw + 20} ${top + 64} h30 v24 q-15 16 -30 0Z`} fill={t.accent} {...sw} strokeWidth={3} />
+          <path d={`M${-hw + 14} ${top + 40} Q${-hw + 24} ${top + 120} ${-hw + 18} ${bot - 10} M${hw - 14} ${top + 40} Q${hw - 24} ${top + 120} ${hw - 18} ${bot - 10}`} stroke="#fff" strokeOpacity=".1" strokeWidth="6" fill="none" strokeLinecap="round" />
+        </g>
+      )}
       {t.crop && (
         // bauchfrei: Hautstreifen über dem Hosenbund
         <g>
@@ -431,6 +467,42 @@ function Torso({ look, breathe, flip }: { look: Look; breathe: number; flip?: bo
           <rect x="-26" y={top + 108} width="52" height="38" rx="6" fill="none" stroke={LINE} strokeWidth="3" opacity=".6" />
         </g>
       )}
+    </g>
+  );
+}
+
+/* ---------- Nicht-menschliche Körper ---------- */
+function SpongeBody({ look }: { look: Look }) {
+  return (
+    <g>
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <rect x={sd * 46 - 9} y="-200" width="18" height="182" fill={look.skin} {...sw} strokeWidth={4} />
+          <rect x={sd * 46 - 12} y="-96" width="24" height="40" fill="#F4F0E8" {...sw} strokeWidth={4} />
+          <path d="M-12 -84 h24 M-12 -72 h24" stroke="#4A7AC8" strokeWidth="4" transform={`translate(${sd * 46} 0)`} />
+          <path d={`M${sd * 46 - 22} -22 h44 v14 q0 10 -12 10 h-26 q-12 0 -6 -24z`} fill={look.shoes} {...sw} />
+        </g>
+      ))}
+      <rect x="-112" y="-300" width="224" height="58" fill="#F4F0E8" {...sw} />
+      <path d="M-30 -300 L0 -276 L30 -300" fill="none" {...sw} strokeWidth={4} />
+      <path d="M0 -284 L-10 -270 L0 -236 L10 -270Z" fill={look.tie ?? "#D62839"} {...sw} strokeWidth={3} />
+      <rect x="-112" y="-242" width="224" height="56" fill={look.pants} {...sw} />
+      {[-80, -40, 0, 40, 80].map((bx) => <rect key={bx} x={bx - 10} y="-236" width="20" height="10" fill="#1C1830" />)}
+      {[-1, 1].map((sd) => <rect key={sd} x={sd * 46 - 26} y="-196" width="52" height="40" fill={look.pants} {...sw} />)}
+    </g>
+  );
+}
+function CrabBody({ look }: { look: Look }) {
+  return (
+    <g>
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <path d={`M${sd * 40} -290 L${sd * 52} -12 L${sd * 30} -8 Z`} fill={look.skin} {...sw} />
+        </g>
+      ))}
+      <path d="M-100 -330 Q-110 -260 -80 -240 H80 Q110 -260 100 -330Z" fill={look.top.color} {...sw} />
+      <rect x="-82" y="-268" width="164" height="16" fill={look.pants} {...sw} strokeWidth={3} />
+      <rect x="-12" y="-270" width="24" height="20" rx="3" fill="#E8B84C" {...sw} strokeWidth={3} />
     </g>
   );
 }
@@ -461,7 +533,9 @@ function Arm({ look, side, out, bend, lift, children }: { look: Look; side: -1 |
           </g>
         )}
         <g transform={`translate(0 ${fore + 4})`}>
-          <circle r="15" fill={look.skin} {...sw} />
+          {look.species === "crab" ? (
+            <path d="M0 -10 Q-26 6 -14 30 Q-4 18 0 10 Q4 18 14 30 Q26 6 0 -10Z" fill={look.skin} {...sw} />
+          ) : <circle r="15" fill={look.skin} {...sw} />}
           {/* gehaltenes Objekt: dreht sich mit der Hand nicht mit, bleibt aufrecht */}
           <g transform={`rotate(${-(a + b)})`}>{children}</g>
         </g>
@@ -518,6 +592,44 @@ export const Character: React.FC<CharacterProps> = ({
   const wave = P.wave ? Math.sin(t * 9) * 16 : 0;
   const hw = look.bodyW / 2;
   const legW = Math.min(46, look.bodyW / 2 - 16);
+  if (look.species) {
+    const e = EXPR[expr] ?? EXPR.neutral;
+    return (
+      <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} opacity={opacity} style={style}>
+        {shadow && <ellipse cx="0" cy="4" rx={look.bodyW * 0.6} ry="12" fill="#000" opacity=".16" />}
+        <g transform={`rotate(${sway + (P.lean ?? 0)} 0 0)`}>
+          {look.species === "sponge" ? <SpongeBody look={look} /> : <CrabBody look={look} />}
+          <Arm look={look} side={-1} out={P.lOut} bend={P.lBend} lift={P.lift ?? 0}>{holdL}</Arm>
+          <g transform={`translate(0 ${bob}) rotate(${(P.tilt ?? 0) * 0.5} 0 -380)`}>
+            {look.species === "sponge" ? (
+              <g>
+                <path d="M-112 -548 Q-130 -400 -112 -300 H112 Q130 -400 112 -548 Q0 -566 -112 -548Z" fill={look.skin} {...sw} />
+                {[[-80, -520, 14], [70, -530, 10], [-90, -340, 12], [86, -360, 16], [-40, -320, 8], [96, -470, 9], [-100, -430, 9]].map(([cx, cy, r], i) => <ellipse key={i} cx={cx} cy={cy} rx={r} ry={r * 1.2} fill="#B8A228" opacity=".55" />)}
+                <Face look={look} expr={expr} mouth={mouth} blink={blink} look2={[lookX, lookY]} seedT={t} />
+                <path d="M-14 -410 h12 v14 h-12z M2 -410 h12 v14 h-12z" fill="#fff" {...sw} strokeWidth={3} />
+              </g>
+            ) : (
+              <g>
+                {[-1, 1].map((sd) => (
+                  <g key={sd}>
+                    <path d={`M${sd * 22} -470 Q${sd * 26} -520 ${sd * 30} -556`} stroke={LINE} strokeWidth="20" fill="none" strokeLinecap="round" />
+                    <path d={`M${sd * 22} -470 Q${sd * 26} -520 ${sd * 30} -556`} stroke={look.skin} strokeWidth="12" fill="none" strokeLinecap="round" />
+                  </g>
+                ))}
+                <ellipse cx="0" cy="-378" rx="118" ry="112" fill={look.skin} {...sw} />
+                <path d="M-70 -460 Q-40 -480 -10 -470" stroke="#fff" strokeOpacity=".22" strokeWidth="8" fill="none" strokeLinecap="round" />
+                <g transform="translate(0 -128) scale(.82) translate(0 30)">
+                  <Face look={look} expr={expr} mouth={undefined} blink={blink} look2={[lookX, lookY]} seedT={t} />
+                </g>
+                <g transform="translate(0 20)"><Mouth name={mouth ?? e.mouth} skin={look.skin} /></g>
+              </g>
+            )}
+          </g>
+          <Arm look={look} side={1} out={P.rOut} bend={P.rBend + wave} lift={P.lift ?? 0}>{holdR}</Arm>
+        </g>
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} opacity={opacity} style={style}>
       {shadow && <ellipse cx="0" cy="4" rx={look.bodyW * 0.8} ry="12" fill="#000" opacity=".16" />}
@@ -544,6 +656,7 @@ export const Character: React.FC<CharacterProps> = ({
               <>
                 <Face look={look} expr={expr} mouth={mouth} blink={blink} look2={[lookX, lookY]} seedT={t} />
                 <HairFront look={look} />
+                {look.scar && <path d="M30 -506 l-10 12 h12 l-10 14" fill="none" stroke={look.scar} strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" />}
               </>
             )}
           </g>

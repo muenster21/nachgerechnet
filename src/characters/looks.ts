@@ -2,8 +2,8 @@
 export type Look = {
   skin: string;
   skinShade: string;
-  hair: { color: string; style: "ted" | "marshall" | "plain" | "bald" | "barney" | "long" | "charlie" | "alan" | "curly" | "kid" | "dean" | "sam" | "dexter" | "sheldon" | "leonard" | "buzz" | "crop" | "dany" };
-  top: { kind: "blazer" | "sweater" | "plaid" | "tee" | "bowling" | "vest" | "leather" | "track" | "jumpsuit" | "tank"; color: string; accent: string; shirt?: string; number?: string; crop?: boolean };
+  hair: { color: string; style: "ted" | "marshall" | "plain" | "bald" | "barney" | "long" | "charlie" | "alan" | "curly" | "kid" | "dean" | "sam" | "dexter" | "sheldon" | "leonard" | "buzz" | "crop" | "dany" | "messy" | "bushy" };
+  top: { kind: "blazer" | "sweater" | "plaid" | "tee" | "bowling" | "vest" | "leather" | "track" | "jumpsuit" | "tank" | "robe"; color: string; accent: string; shirt?: string; number?: string; crop?: boolean };
   tie?: string;
   pants: string;
   shoes: string;
@@ -19,6 +19,10 @@ export type Look = {
   /** Tattoo-Farbe (Arme, bei tank auch Brust) */
   tattoo?: string;
   glasses?: string;
+  /** Nicht-menschliche Figur (eigener Körper) */
+  species?: "sponge" | "crab";
+  /** Blitznarbe auf der Stirn */
+  scar?: string;
   brows: string;
 };
 
@@ -334,5 +338,49 @@ export const LOOKS: Record<string, Look> = {
     pants: "#2B3754", shoes: "#F2EDE4",
     bodyW: 106, heightScale: 0.95, sleeves: "short", brows: "#1C1410",
     tattoo: "#2B3A5C",
+  },
+  /* ---- Harry Potter (eigene Karikaturen, Schuluniform ohne Wappen) ---- */
+  harry: {
+    skin: "#F0C9A8", skinShade: "#D9AE8A",
+    hair: { color: "#1E1712", style: "messy" },
+    top: { kind: "robe", color: "#22202A", accent: "#9A1F2A", shirt: "#F4F0E8" },
+    tie: "#9A1F2A",
+    pants: "#2E2C34", shoes: "#1C1830",
+    bodyW: 112, heightScale: 0.96, sleeves: "long", brows: "#1E1712",
+    glasses: "#1C1830", scar: "#B5523E",
+  },
+  ron: {
+    skin: "#F3D2B8", skinShade: "#DDB496",
+    hair: { color: "#C8582A", style: "sam" },
+    top: { kind: "robe", color: "#22202A", accent: "#9A1F2A", shirt: "#F4F0E8" },
+    tie: "#9A1F2A",
+    pants: "#2E2C34", shoes: "#3A2A20",
+    bodyW: 118, heightScale: 1.02, sleeves: "long", brows: "#A8461E",
+  },
+  hermine: {
+    skin: "#EFC9A6", skinShade: "#D6AC88",
+    hair: { color: "#6A4428", style: "bushy" },
+    top: { kind: "robe", color: "#22202A", accent: "#9A1F2A", shirt: "#F4F0E8" },
+    tie: "#9A1F2A",
+    pants: "#4A4A52", shoes: "#1C1830",
+    bodyW: 104, heightScale: 0.93, sleeves: "long", brows: "#5A3A22",
+  },
+  /* ---- SpongeBob (eigene Karikaturen) ---- */
+  spongebob: {
+    skin: "#F6DE4A", skinShade: "#D9BD2E",
+    hair: { color: "#000", style: "bald" },
+    top: { kind: "tee", color: "#F4F0E8", accent: "#F4F0E8" },
+    tie: "#D62839",
+    pants: "#8A5A2B", shoes: "#1C1830",
+    bodyW: 250, heightScale: 0.8, sleeves: "short", brows: "#1C1830",
+    species: "sponge",
+  },
+  krabs: {
+    skin: "#E0473A", skinShade: "#B83228",
+    hair: { color: "#000", style: "bald" },
+    top: { kind: "tee", color: "#7FA8D8", accent: "#5E86B8" },
+    pants: "#6A4A2A", shoes: "#1C1830",
+    bodyW: 230, heightScale: 0.86, sleeves: "short", brows: "#1C1830",
+    species: "crab",
   },
 };

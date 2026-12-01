@@ -1,0 +1,9 @@
+{
+  "series": "Harry Potter",
+  "slug": "hp",
+  "mood": "Zaubererwelt: warmes Kerzenlicht, Marmor und Gold, dunkles Holz, Sternenhimmel",
+  "palette": { "skyTop": "#141A3A", "skyBottom": "#3A3060", "accent": "#E8B84C" },
+  "characters": { "harry": "harry", "ron": "ron", "hermine": "hermine" },
+  "locations": ["gringotts", "wandshop", "greathall"],
+  "notes": "Keine Logos, Wappen, Schriftzüge, Clips oder Film-Artwork. Figuren als eigene Cartoon-Karikaturen in Schuluniform ohne Hauswappen. Münze ohne Original-Prägung."
+}

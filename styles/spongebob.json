@@ -1,0 +1,9 @@
+{
+  "series": "SpongeBob Schwammkopf",
+  "slug": "spongebob",
+  "mood": "Unterwasser-Comic: Holz, Bullaugen, Türkisblau, Blasen",
+  "palette": { "skyTop": "#3FA9D6", "skyBottom": "#9FE0F0", "accent": "#F6DE4A" },
+  "characters": { "spongebob": "spongebob", "krabs": "krabs" },
+  "locations": ["krustykrab"],
+  "notes": "Keine Logos, Schriftzüge, Clips, Titelmusik oder Original-Artwork. Figuren als eigene, vereinfachte Karikaturen. Restaurant ohne Originalnamen."
+}

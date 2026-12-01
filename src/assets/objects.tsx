@@ -523,3 +523,57 @@ export const PillBottle: React.FC<A & { label?: string }> = ({ label = "$15", ..
     <path d="M-36 -140 V-30" stroke="#fff" strokeOpacity=".35" strokeWidth="8" strokeLinecap="round" />
   </G>
 );
+
+/** Burger (eigenes Design), ca. 220 breit */
+export const Burger: React.FC<A> = (a) => (
+  <G {...a}>
+    <path d="M-104 -24 Q-104 0 -80 0 H80 Q104 0 104 -24Z" fill="#E0A458" {...sw} />
+    <rect x="-108" y="-58" width="216" height="30" rx="12" fill="#6A3A1E" {...sw} />
+    <path d="M-112 -62 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0" fill="#6BBF59" {...sw} strokeWidth={4} />
+    <path d="M-90 -70 L90 -70 L70 -54 L-70 -54Z" fill="#F2C94C" {...sw} strokeWidth={4} />
+    <path d="M-104 -72 Q-104 -150 0 -154 Q104 -150 104 -72Z" fill="#E0A458" {...sw} />
+    {[[-50, -120], [-10, -134], [30, -118], [60, -100], [-70, -96]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx="7" ry="4" fill="#FFF4D6" />)}
+  </G>
+);
+
+/** Goldmünze der Zaubererwelt (eigenes Design, ohne Original-Prägung), ca. 150 Durchmesser */
+export const Galleon: React.FC<A & { label?: string }> = ({ label = "G", ...a }) => (
+  <G {...a}>
+    <ellipse cx="0" cy="-66" rx="76" ry="76" fill="#C9961E" {...sw} />
+    <ellipse cx="0" cy="-74" rx="76" ry="76" fill="#F2C94C" {...sw} />
+    <circle cx="0" cy="-74" r="58" fill="none" stroke="#C9961E" strokeWidth="6" strokeDasharray="6 6" />
+    <text x="0" y="-48" textAnchor="middle" fontFamily="Anton" fontSize="76" fill="#9A6A0E">{label}</text>
+    <path d="M-40 -120 Q-20 -138 10 -134" stroke="#fff" strokeOpacity=".6" strokeWidth="8" fill="none" strokeLinecap="round" />
+  </G>
+);
+
+/** Zauberstab (Holz), ca. 200 lang, zum Halten */
+export const Wand: React.FC<A> = (a) => (
+  <G {...a}>
+    <path d="M-6 0 L-3 -190 L3 -190 L8 0Z" fill="#7A5236" {...sw} strokeWidth={4} />
+    <rect x="-10" y="-44" width="20" height="44" rx="6" fill="#5A3A22" {...sw} strokeWidth={4} />
+    <circle cx="0" cy="-196" r="10" fill="#FFF4B0" opacity=".9" />
+  </G>
+);
+
+/** Pokal (eigenes Design), ca. 260 hoch */
+export const Trophy: React.FC<A> = (a) => (
+  <G {...a}>
+    <rect x="-70" y="-30" width="140" height="30" rx="6" fill="#7A5236" {...sw} />
+    <path d="M-20 -30 L-14 -90 H14 L20 -30Z" fill="#E8B84C" {...sw} />
+    <path d="M-80 -250 H80 Q80 -110 0 -96 Q-80 -110 -80 -250Z" fill="#F2C94C" {...sw} />
+    <path d="M-80 -226 Q-130 -220 -110 -170 Q-96 -140 -64 -140 M80 -226 Q130 -220 110 -170 Q96 -140 64 -140" fill="none" stroke="#1C1830" strokeWidth="14" />
+    <path d="M-80 -226 Q-130 -220 -110 -170 Q-96 -140 -64 -140 M80 -226 Q130 -220 110 -170 Q96 -140 64 -140" fill="none" stroke="#E8B84C" strokeWidth="6" />
+    <path d="M-50 -230 Q-46 -150 -10 -120" stroke="#fff" strokeOpacity=".45" strokeWidth="10" fill="none" strokeLinecap="round" />
+  </G>
+);
+
+/** Digitale Waage mit Anzeige, ca. 300 breit */
+export const Scale: React.FC<A & { label?: string }> = ({ label = "31,1 g", ...a }) => (
+  <G {...a}>
+    <rect x="-150" y="-70" width="300" height="70" rx="14" fill="#D9DEE4" {...sw} />
+    <rect x="-130" y="-92" width="260" height="22" rx="8" fill="#F4F6F8" {...sw} />
+    <rect x="-70" y="-56" width="140" height="42" rx="6" fill="#1C1830" />
+    <text x="0" y="-24" textAnchor="middle" fontFamily="Anton" fontSize="32" fill="#7CFFB0">{label}</text>
+  </G>
+);
