@@ -63,11 +63,13 @@ function useCue() {
   return (c?: Cue, fb = 0) => (typeof c === "number" ? c : at(c, fb));
 }
 
-const Held: React.FC<{ asset: string; s?: number; props?: any }> = ({ asset, s = 0.8, props }) => {
+const Held: React.FC<{ asset: string; s?: number; props?: any; unflip?: boolean }> = ({ asset, s = 0.8, props, unflip }) => {
   const C = ASSETS[asset];
   if (!C) return null;
   const [dx, dy] = HOLD_OFFSET[asset] ?? [0, 40];
-  return <C x={dx * s} y={dy * s} s={s} {...props} />;
+  // Gespiegelte Figur: Objekt zurückspiegeln, damit Schrift lesbar bleibt
+  const el = <C x={dx * s} y={dy * s} s={s} {...props} />;
+  return unflip ? <g transform="scale(-1 1)">{el}</g> : el;
 };
 
 const Actor: React.FC<{ a: ActorSpec }> = ({ a }) => {
@@ -86,7 +88,7 @@ const Actor: React.FC<{ a: ActorSpec }> = ({ a }) => {
     (a.hold ?? []).filter((h) => h.hand === hand).map((h, i) => {
       const from = h.at !== undefined ? cue(h.at) : 0;
       const to = h.until !== undefined ? cue(h.until) : Infinity;
-      return frame >= from && frame < to ? <Held key={i} asset={h.asset} s={h.s} props={h.props} /> : null;
+      return frame >= from && frame < to ? <Held key={i} asset={h.asset} s={h.s} props={h.props} unflip={a.flip} /> : null;
     });
   return (
     <g transform={`translate(${dx} ${dy}) translate(${a.x} ${a.y ?? FLOOR_Y}) scale(${sc}) translate(${-a.x} ${-(a.y ?? FLOOR_Y)})`} opacity={Math.min(1, t * 2)}>
