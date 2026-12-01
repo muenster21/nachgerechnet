@@ -19,7 +19,7 @@ Zusammenspiel der Dateien:
 
 ## 2. Feste Regeln des Nutzers (nicht ohne Rückfrage ändern)
 1. **Mehrwert:** Jedes Thema rechnet etwas nach, das die Serie **nicht** selbst auflöst (Realismus-Check, Physik, Recht, echte Preise). Ideen aus Kommentaren aufgreifen und verkomplizierende Teile bewusst weglassen (das im Video sagen).
-2. **Hook = schockierte Frage** mit `[shocked]`, in Sekunde 0–2, z. B. „So lange müssten Sam und Dean in den Knast?!“. Er verrät **keine** Antwort, auch nicht über Chips.
+2. **Hook = Spruch aus der Serie** (Nutzer 01.12.2026, ersetzt die schockierte Frage): Sekunde 0–1 ein kurzer, passender Spruch, z. B. „Accio Gold!“ (HP) oder „Aah, Bikini Bottom“ mit französischem Akzent (SpongeBob). Danach ein ruhiger Satz zum Thema, die überraschende Zahl steht groß im Bild. Vor jeder Folge 2–3 Spruch-Vorschläge machen, deren deutscher Wortlaut belegt ist (Liste mit Quellen: `SPRUECHE.md`). Markus spricht den Spruch, echte Sprecher werden nicht nachgeahmt. Der Hook verrät **keine** Antwort, auch nicht über Chips.
 3. **Antwort und Urteil erst am Ende.** Supernatural Teil 2 verriet die Antwort vorne, dadurch gab es keinen Grund dranzubleiben.
 4. **Länge:** immer über 1 Minute (Creator Rewards), Mitte straff. Die Mitte verliert laut Analyse am meisten. Ziel sind etwa 62–70 s.
 5. **Ende, freundlich betont:** „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“ Fertige Vertonung: `output/_snippets/end2.mp3` + `end2.json`.
@@ -28,7 +28,7 @@ Zusammenspiel der Dateien:
 8. **Logik vor dem Vertonen prüfen** (Agent `skript-pruefer`). Grund: Das GoT-Video brauchte drei Fassungen.
 9. **Nach jedem Schritt committen und pushen** (Branch `feat/style-bible-und-pipeline`). API-Keys und Referenzvideo kommen nie ins Repo. Die private E-Mail-Adresse des Nutzers wird nie verwendet.
 11. **Nur zeitlose Serien** (Entscheidung 26.11.2026): Serien, die bis heute viel geschaut werden, gern passend zur Jahreszeit (Supernatural im Herbst, wenn es draußen dunkler wird; Weihnachtsfolgen im Dezember). Keine Serien, deren Hype vorbei ist. Deshalb wurden Prison Break und Haus des Geldes 2 verworfen.
-12. **Hook mit schockierender Zahl im Bild plus Frage** (Vorschlag nach Analyse 26.11., noch nicht vom Nutzer bestätigt): z. B. „2.000 Ziegen im Jahr?!“. Das eigentliche Ergebnis bzw. Urteil kommt weiterhin erst am Ende.
+12. **Überraschende Zahl im Bild** beim Hook (Analyse 26.11.: Hooks mit Zahl hielten nach 5 s besser), z. B. „10 CENT IM JAHR“. Seit 01.12. zusammen mit dem Spruch-Hook (Regel 2). Das eigentliche Ergebnis bzw. Urteil kommt weiterhin erst am Ende.
 13. Fremde, unversionierte Ordner im Projekt (`design-lab/`, `fonts/`, `nachgerechnet/`, `previews/`, `render.py`, `serien-video/`, `templates/`, `topics.json`) nicht anfassen.
 14. **Rechnungen im Bild müssen wörtlich stimmen** (Nutzer 26.11., nach Fehler „100 × 4.000 $ = 366.000 €“ auf der Karte): Umrechnungen immer mit sichtbarem Dollar-Schritt.
 
@@ -45,7 +45,7 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
 ## 4. Stimme (ElevenLabs-Connector, kein API-Key nötig)
 - Sprecher **Markus**, `voice_id IeQubAjK1ujbppIdhJw4`, Modell **`eleven_v4`**, `generations_count 1`. Die Werte stehen auch in `config.json`.
 - Werkzeuge per ToolSearch laden: `creative_generate_speech` (gibt `flow_id` und Node-ID zurück) → `creative_get_flow_run_status` (liefert `content_url`; zum Warten `sleep 60` im Hintergrund) → MP3 per curl als `audio.mp3` speichern → `creative_transcribe_audio` (Modell `eleven_scribe_v1`, `connect_from` = Speech-Node-ID) → `words_download_url` per curl als `transcript-words.json` speichern.
-- Regieanweisungen im Text: `[shocked]` (Hook), `[curious]`, `[pause]`. Sonst nur Satzzeichen ergänzen, keine Wörter ändern.
+- Regieanweisungen im Text: Spruch je nach Serie (z. B. `[French accent]` beim SpongeBob-Erzähler), `[curious]`, `[pause]`. Sonst nur Satzzeichen ergänzen, keine Wörter ändern.
 - Kosten: etwa 1.450 Credits für 83 s. Neue Vertonung nur nach Textfreigabe.
 - **Teile austauschen ohne komplette Neuvertonung:** Den neuen Satz einzeln vertonen (Snippets liegen in `output/_snippets/`: `hook-*`, `q-*`, `end2`), mit ffmpeg einsetzen und die Zeitstempel in `transcript-words.json` verschieben. Alte Dateien als `*.v1.*`, `*.v2.*` usw. sichern.
 - Nach der Transkription: Wörter mit dem Text abgleichen (Ziel 0 Abweichungen). `at`-Wörter in `scenes.json` müssen genau einem gesprochenen Wort entsprechen.

@@ -15,10 +15,10 @@ Zielgruppe 18–30, Serienfans ohne Finanzwissen. Ton: locker, witzig, wie ein K
 
 ## 2. Skript → `scenes.json`, `script.md`, `hooks.txt`
 - 150–220 Wörter, gesprochene Sprache, kurze Sätze, Zahlen gerundet, Schätzungen benennen.
-- Aufbau: Hook als schockierte Frage mit `[shocked]` (0–2 s, verrät nichts, keine Ergebnis-Chips) → was die Serie zeigt → reale Zahlen → Rechnung (Annahmen aussprechen) → Urteil (erst hier die Antwort) → „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“ (vorhandenes Snippet `output/_snippets/end2.mp3` nutzbar).
+- Aufbau: Hook als kurzer Spruch aus der Serie (deutscher Wortlaut belegt, `SPRUECHE.md`; dem Nutzer vorher 2–3 Vorschläge machen) plus ruhiger Satz zum Thema mit überraschender Zahl im Bild (0–2 s, verrät nichts, keine Ergebnis-Chips) → was die Serie zeigt → reale Zahlen → Rechnung (Annahmen aussprechen) → Urteil (erst hier die Antwort) → „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“ (vorhandenes Snippet `output/_snippets/end2.mp3` nutzbar).
 - Länge: sicher über 60 s, Ziel 62–70 s, Mitte straff.
 - Anspielung auf die Erzählweise der Serie erlaubt, keine längeren Originalzitate.
-- `hooks.txt`: 3 Varianten, stärkste („GEWÄHLT“) kommt ins Video.
+- `hooks.txt`: 3 Spruch-Varianten mit Quelle, die vom Nutzer gewählte („GEWÄHLT“) kommt ins Video. Neue belegte Sprüche in `SPRUECHE.md` eintragen.
 - `scenes.json`: pro Szene `id`, `text`, `highlights`, `type` (`location|fact|receipt|data|compare|map|verdict|end`) + Props; Vorlage: `src/demo/showcase.ts`. Mind. 5 verschiedene Szenentypen, spätestens alle 2–3 s neue Bewegung (Szene ≈ ein Satz). Figuren, Posen, Requisiten, Chips an Wörter koppeln (`at: "Wort"`).
 - `script.md` mit Markierung, welche Szene zu welchem Satz gehört.
 

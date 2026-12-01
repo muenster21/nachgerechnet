@@ -3,7 +3,7 @@
 **Zuerst `UEBERGABE.md` lesen.** Dort stehen alle Regeln, Stimme, Ablauf, Videoliste und offene Punkte. Vor dem Ende jeder Sitzung `UEBERGABE.md` und `output/<slug>/STATUS.md` aktualisieren, dann committen und pushen.
 
 Das Wichtigste in Kürze:
-- Hook = schockierte Frage mit `[shocked]`. Antwort und Urteil erst am Ende. Video immer über 60 s, die Mitte straff. Keine Musik.
+- Hook = kurzer, passender Spruch aus der Serie (Wortlaut belegt, Liste in `SPRUECHE.md`), danach ein ruhiger Satz zum Thema mit der überraschenden Zahl im Bild. Keine schockierten Fragen mehr. Vor jeder Folge 2–3 korrekte Spruch-Vorschläge machen. Antwort und Urteil erst am Ende. Video immer über 60 s, die Mitte straff. Keine Musik.
 - Ende: „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“ (Snippet `output/_snippets/end2.mp3`)
 - Thema muss echten Mehrwert haben, also nichts, was die Serie selbst auflöst.
 - Text vor dem Vertonen vom Agenten `skript-pruefer` prüfen und vom Nutzer freigeben lassen. Kontaktbogen vor dem Render zeigen, außer der Nutzer sagt „ohne mich zu fragen“.

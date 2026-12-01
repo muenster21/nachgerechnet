@@ -19,7 +19,7 @@ Lies `UEBERGABE.md` (Regeln) und aus `output/<slug>/`: `scenes.json`, `script.md
 6. Steht jede Zahl so in `research.md`, mit Quelle?
 
 **Kanalregeln**
-7. Der Hook ist eine schockierte Frage mit `[shocked]` und verrät weder Antwort noch Ergebnis. Er enthält keine Chips, die das Ergebnis verraten.
+7. Der Hook beginnt mit einem kurzen Spruch aus der Serie, dessen deutscher Wortlaut in `SPRUECHE.md` (Abschnitt „Geprüft“) belegt ist, danach ein ruhiger Satz zum Thema. Keine schockierte Frage. Er verrät weder Antwort noch Ergebnis und enthält keine Chips, die das Ergebnis verraten.
 8. Die Antwort kommt erst im Urteil am Ende.
 9. Bietet das Video echten Mehrwert, also nichts, was die Serie selbst auflöst?
 10. Das Ende lautet: „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“
