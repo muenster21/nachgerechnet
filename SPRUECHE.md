@@ -4,15 +4,15 @@ Regel (Nutzer 01.12.2026): Jede Folge startet mit einem passenden, kurzen Spruch
 
 - Nur Sprüche, deren **deutscher Wortlaut belegt** ist (Quelle eintragen). Unbelegte Sprüche stehen unter „noch prüfen“ und kommen erst nach Prüfung ins Video.
 - Nur kurze Sprüche (wenige Wörter), keine längeren Zitate, keine Liedtexte.
-- Gesprochen wird der Spruch von **Markus**. Ein Akzent oder Tonfall per Tag ist erlaubt (z. B. `[French accent]`), die Stimme echter Sprecher wird **nicht** nachgeahmt oder geklont.
+- Gesprochen wird der Spruch von **Markus** in seiner normalen Stimme. Tonfall-Tags wie `[excited]` sind erlaubt. Akzent-Tags wie `[French accent]` wirken bei Markus nicht (getestet 01.12.). Die Stimme echter Sprecher wird **nicht** nachgeahmt oder geklont.
 - Nach dem Spruch folgt ein kurzer, ruhiger Satz zum Thema, die überraschende Zahl steht groß im Bild. Antwort und Urteil weiterhin erst am Ende.
 
 ## Geprüft
 
 | Serie | Spruch | Wer / wo | Quelle |
 |---|---|---|---|
-| SpongeBob | „Alles klar, Kinder?“ | Painty, deutsches Intro | [Spongepedia: SpongeBob Schwammkopf-Intro](http://de.spongepedia.org/index.php/SpongeBob_Schwammkopf-Intro) |
-| SpongeBob | „Aah, … Bikini Bottom“ (Erzähler-Stil, französischer Akzent) | Französischer Erzähler, dt. Stimme Michael Pan; Folge 1 beginnt mit „Aah, der Ozean … wir sind hier in Bikini Bottom“ | [SpongeBob-Wiki: Aushilfe gesucht/Transkript](https://spongebob.fandom.com/de/wiki/Aushilfe_gesucht/Transkript), [Spongepedia: Jacques Cousteau](http://de.spongepedia.org/index.php/Jacques_Cousteau) |
+| SpongeBob | „Alles klar, Kinder?“ (verwendet in `spongebob-lohn`) | Painty, deutsches Intro | [Spongepedia: SpongeBob Schwammkopf-Intro](http://de.spongepedia.org/index.php/SpongeBob_Schwammkopf-Intro) |
+| SpongeBob | „Aah, … Bikini Bottom“ (Erzähler-Stil) – **verworfen 01.12.**: Witz braucht die tiefe Erzählerstimme mit französischem Akzent, das klappt nicht ohne Nachahmung | Französischer Erzähler, dt. Stimme Michael Pan; Folge 1 beginnt mit „Aah, der Ozean … wir sind hier in Bikini Bottom“ | [SpongeBob-Wiki: Aushilfe gesucht/Transkript](https://spongebob.fandom.com/de/wiki/Aushilfe_gesucht/Transkript), [Spongepedia: Jacques Cousteau](http://de.spongepedia.org/index.php/Jacques_Cousteau) |
 | SpongeBob | „Ich bin bereit!“ | SpongeBob, Folge 1 „Aushilfe gesucht“ | [SpongeBob-Wiki: Aushilfe gesucht/Transkript](https://spongebob.fandom.com/de/wiki/Aushilfe_gesucht/Transkript) |
 | SpongeBob (Mr. Krabs) | „Geldgierig, rot und krustig ist er!“ | Painty, Krabs-Intro in „Eiskalt entwischt“ | [Spongepedia: Eugene Krabs-Intro](http://de.spongepedia.org/index.php/Eugene_Krabs-Intro) |
 | Harry Potter | „Accio …!“ (Aufrufezauber, z. B. „Accio Gold!“) | Zauberspruch aus den Büchern, auch im Deutschen „Accio“ | Bücher (Feuerkelch); als Abwandlung gekennzeichnet, kein wörtliches Zitat |
