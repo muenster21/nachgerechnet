@@ -674,7 +674,8 @@ export const Character: React.FC<CharacterProps> = ({
               <>
                 <Face look={look} expr={expr} mouth={mouth} blink={blink} look2={[lookX, lookY]} seedT={t} />
                 <HairFront look={look} />
-                {look.scar && <path d="M30 -506 l-10 12 h12 l-10 14" fill="none" stroke={look.scar} strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" />}
+                {/* Narbe immer auf der rechten Stirnseite der Figur (vom Zuschauer aus links), auch wenn die Figur gespiegelt ist */}
+                {look.scar && <g transform={`scale(${flip ? -1 : 1} 1)`}><path d="M-22 -506 l10 12 h-12 l10 14" fill="none" stroke={look.scar} strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" /></g>}
               </>
             )}
           </g>
