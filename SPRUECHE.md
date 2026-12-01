@@ -15,7 +15,7 @@ Regel (Nutzer 01.12.2026): Jede Folge startet mit einem passenden, kurzen Spruch
 | SpongeBob | „Aah, … Bikini Bottom“ (Erzähler-Stil) – **verworfen 01.12.**: Witz braucht die tiefe Erzählerstimme mit französischem Akzent, das klappt nicht ohne Nachahmung | Französischer Erzähler, dt. Stimme Michael Pan; Folge 1 beginnt mit „Aah, der Ozean … wir sind hier in Bikini Bottom“ | [SpongeBob-Wiki: Aushilfe gesucht/Transkript](https://spongebob.fandom.com/de/wiki/Aushilfe_gesucht/Transkript), [Spongepedia: Jacques Cousteau](http://de.spongepedia.org/index.php/Jacques_Cousteau) |
 | SpongeBob | „Ich bin bereit!“ | SpongeBob, Folge 1 „Aushilfe gesucht“ | [SpongeBob-Wiki: Aushilfe gesucht/Transkript](https://spongebob.fandom.com/de/wiki/Aushilfe_gesucht/Transkript) |
 | SpongeBob (Mr. Krabs) | „Geldgierig, rot und krustig ist er!“ | Painty, Krabs-Intro in „Eiskalt entwischt“ | [Spongepedia: Eugene Krabs-Intro](http://de.spongepedia.org/index.php/Eugene_Krabs-Intro) |
-| Harry Potter | „Accio …!“ (Aufrufezauber, z. B. „Accio Gold!“) | Zauberspruch aus den Büchern, auch im Deutschen „Accio“ | Bücher (Feuerkelch); als Abwandlung gekennzeichnet, kein wörtliches Zitat |
+| Harry Potter | „Accio …!“ (Aufrufezauber, z. B. „Accio Gold!“) | Zauberspruch aus den Büchern, auch im Deutschen „Accio“. **Aussprache mit hartem k:** im Feld `tts` „Akkio“ schreiben, im Bild und Transkript „Accio“ (verwendet in `hp-galleone`) | Bücher (Feuerkelch); als Abwandlung gekennzeichnet, kein wörtliches Zitat |
 
 ## Noch prüfen (Vorschläge, Wortlaut nicht belegt)
 
