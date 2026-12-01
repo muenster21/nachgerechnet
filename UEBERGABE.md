@@ -83,6 +83,11 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
   - Frage-Hooks ohne sichtbare Zahl halten nach 5 s schlechter als die Ergebnis-Hooks vom 23.11. (44–53 % statt 59–63 %).
   - Beim GoT-Video brach der Einstieg ein: „So viele Ziegen?!“ ohne Zahl im Bild, Tippfehler „Ziehen“ in der Caption, Thema ohne Fanbase-Bezug für Nicht-Kenner.
   - Vier Videos in drei Tagen.
+- **Analyse 01.12.** (7 Tage: 11,2K Aufrufe, 68 Profilaufrufe; seit 26.11. nichts Neues gepostet):
+  - Barney (Suit up): 1,3K Aufrufe, Ø 16,7 s, 2,8 % ganz gesehen, 1 Follower. Suchanfrage „how i met your mother suits“.
+  - GTA VI: 674 Aufrufe, Ø 15,4 s, 2,4 % ganz gesehen, 0 Follower. Spiele ziehen beim Publikum weniger als Serien.
+  - Kommentar-Antworten laufen besser: Knast (Antwort auf @olli) 4,1K, Penny (Antwort auf @bjoernroggenkamp) 1,8K und wächst weiter. Suchanfragen „tbbt penny“, „haus des geldes professor“.
+  - Wünsche in Kommentaren: „rosenheimcops“, „TBBT bitte“ (erledigt), Roadtrip: „Kreditkartenbetrug“, „vom Billard spielen“, „Lotto gewonnen“. Charlie: „danach macht er Kindermusik“.
 - Danach hat der Nutzer die Hook-Regel festgelegt: Frage statt Antwort (Regel 2/3).
 - Videos mit eigener Rechnung (Roadtrip, Fässer) laufen gut. TikTok hat Videos wegen Originalität geboostet.
 - **Fehler, die nicht wieder passieren dürfen:**
