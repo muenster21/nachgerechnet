@@ -493,16 +493,14 @@ function SpongeBody({ look }: { look: Look }) {
   );
 }
 function CrabBody({ look }: { look: Look }) {
+  // Kurze spitze Beine, Hose und Gürtel; Hemd kommt über den roten Körper (siehe Character)
   return (
     <g>
       {[-1, 1].map((sd) => (
-        <g key={sd}>
-          <path d={`M${sd * 40} -290 L${sd * 52} -12 L${sd * 30} -8 Z`} fill={look.skin} {...sw} />
-        </g>
+        <path key={sd} d={`M${sd * 34} -160 L${sd * 50} -8 L${sd * 22} -6 Z`} fill={look.skin} {...sw} />
       ))}
-      <path d="M-100 -330 Q-110 -260 -80 -240 H80 Q110 -260 100 -330Z" fill={look.top.color} {...sw} />
-      <rect x="-82" y="-268" width="164" height="16" fill={look.pants} {...sw} strokeWidth={3} />
-      <rect x="-12" y="-270" width="24" height="20" rx="3" fill="#E8B84C" {...sw} strokeWidth={3} />
+      <path d="M-104 -250 H104 Q110 -190 92 -146 H-92 Q-110 -190 -104 -250Z" fill={look.pants} {...sw} />
+      <path d="M0 -236 V-150" stroke={LINE} strokeWidth="4" opacity=".5" />
     </g>
   );
 }
@@ -610,18 +608,38 @@ export const Character: React.FC<CharacterProps> = ({
               </g>
             ) : (
               <g>
+                {/* Augenstiele: die Augen sitzen oben auf den Stielen, nicht am Körper */}
                 {[-1, 1].map((sd) => (
                   <g key={sd}>
-                    <path d={`M${sd * 22} -470 Q${sd * 26} -520 ${sd * 30} -556`} stroke={LINE} strokeWidth="20" fill="none" strokeLinecap="round" />
-                    <path d={`M${sd * 22} -470 Q${sd * 26} -520 ${sd * 30} -556`} stroke={look.skin} strokeWidth="12" fill="none" strokeLinecap="round" />
+                    <path d={`M${sd * 24} -470 Q${sd * 30} -545 ${sd * 40} -606`} stroke={LINE} strokeWidth="24" fill="none" strokeLinecap="round" />
+                    <path d={`M${sd * 24} -470 Q${sd * 30} -545 ${sd * 40} -606`} stroke={look.skin} strokeWidth="15" fill="none" strokeLinecap="round" />
                   </g>
                 ))}
                 <ellipse cx="0" cy="-378" rx="118" ry="112" fill={look.skin} {...sw} />
                 <path d="M-70 -460 Q-40 -480 -10 -470" stroke="#fff" strokeOpacity=".22" strokeWidth="8" fill="none" strokeLinecap="round" />
-                <g transform="translate(0 -128) scale(.82) translate(0 30)">
-                  <Face look={look} expr={expr} mouth={undefined} blink={blink} look2={[lookX, lookY]} seedT={t} />
-                </g>
-                <g transform="translate(0 20)"><Mouth name={mouth ?? e.mouth} skin={look.skin} /></g>
+                {/* Hemd über der unteren Körperhälfte, Kragen, Gürtel */}
+                <path d="M-114 -336 Q-128 -290 -106 -244 H106 Q128 -290 114 -336 Q60 -312 0 -314 Q-60 -312 -114 -336Z" fill={look.top.color} {...sw} />
+                <path d="M-30 -318 L0 -290 L30 -318" fill="#fff" {...sw} strokeWidth={4} />
+                <circle cx="0" cy="-272" r="4" fill={LINE} />
+                <rect x="-106" y="-256" width="212" height="18" rx="4" fill={LINE} />
+                <rect x="-16" y="-259" width="32" height="24" rx="4" fill="#E8B84C" {...sw} strokeWidth={3} />
+                {[-1, 1].map((sd) => {
+                  const eyeSY = e.eye * blink;
+                  const px = e.pupil[0] + lookX * 6, py = e.pupil[1] + lookY * 5;
+                  const [bdy, brot] = sd < 0 ? e.browL : e.browR;
+                  return (
+                    <g key={`e${sd}`} transform={`translate(${sd * 42} -630)`}>
+                      <ellipse rx="25" ry={30 * eyeSY} fill="#F3F0C6" {...sw} />
+                      <circle cx={px} cy={py} r={9 * Math.min(1, 0.6 + eyeSY)} fill={LINE} />
+                      <circle cx={px + 3} cy={py - 3} r="3" fill="#fff" />
+                      {e.lid > 0 && <path d={`M-27 ${-30 * eyeSY} L27 ${-30 * eyeSY} L27 ${-30 * eyeSY + 60 * eyeSY * e.lid} L-27 ${-30 * eyeSY + 60 * eyeSY * e.lid}Z`} fill={look.skin} {...sw} />}
+                      <g transform={`translate(0 ${-42 + bdy}) rotate(${brot * -sd})`}>
+                        <path d="M-22 0 Q0 -8 22 0" fill="none" stroke={LINE} strokeWidth="9" strokeLinecap="round" />
+                      </g>
+                    </g>
+                  );
+                })}
+                <g transform="translate(0 -392) scale(2.1) translate(0 418)"><Mouth name={mouth ?? e.mouth} skin={look.skin} /></g>
               </g>
             )}
           </g>

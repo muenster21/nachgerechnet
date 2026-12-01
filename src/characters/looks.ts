@@ -378,8 +378,8 @@ export const LOOKS: Record<string, Look> = {
   krabs: {
     skin: "#E0473A", skinShade: "#B83228",
     hair: { color: "#000", style: "bald" },
-    top: { kind: "tee", color: "#7FA8D8", accent: "#5E86B8" },
-    pants: "#6A4A2A", shoes: "#1C1830",
+    top: { kind: "tee", color: "#8DB4E2", accent: "#5E86B8" },
+    pants: "#5873B0", shoes: "#1C1830",
     bodyW: 230, heightScale: 0.86, sleeves: "short", brows: "#1C1830",
     species: "crab",
   },
