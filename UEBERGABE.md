@@ -2,7 +2,7 @@
 
 **Diese Datei ist das Gedächtnis des Projekts.** Jede neue Sitzung liest sie zuerst. Wer etwas entscheidet, ändert oder fertigstellt, trägt es hier ein, bevor die Sitzung endet. So bleiben Regeln, Stimme, Look und Stand gleich, auch wenn eine Sitzung nichts vom Verlauf früherer Sitzungen weiß.
 
-Stand: 26.11.2026
+Stand: 04.12.2026
 
 Zusammenspiel der Dateien:
 - `CLAUDE.md`: Kurzregeln (werden automatisch geladen)
@@ -56,6 +56,7 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
 - Szenentypen: location, fact, receipt, data, compare, map, verdict, end. Mindestens 5 verschiedene pro Video, etwa alle 2–3 s eine neue Bewegung.
 - Stage: `actors` (who, x, y, h, enter, keys[at, pose, expr], flip) und `items` (asset, x, y, s, at, anim, props, move{to, at, dur}). Chips: {text, at, top, left, size, color, fg}.
 - Figuren: `src/characters/looks.ts`. Requisiten: `src/assets/*.tsx` und `registry.ts`. Orte: `src/scenes/locations.tsx`. Serienfarben: `styles/<serie>.json`.
+- Bausteine seit 04.12. (Friends): Figuren rachel, ross, joey, chandler, monica, phoebe, gunther; Frisur `spiky`; Feld `apron` (Schürze) in `looks.ts`; Requisiten `mug` und `mugpile`; Orte `centralperk` (Sofa) und `centralperkbar` (Theke, Tafel ohne Preise, Schild nur „CAFÉ“). Compare-Szene kann `chips` haben; Urteil-Unterzeile `sub` darf mit `\n` mehrzeilig sein. Figuren mit `layer: "behind"` stehen hinter Sofa oder Theke.
 - Bekannte Stolperfallen: Unterzeile des Urteils bei `top: 890` (sonst überdeckt sie den Stempel); Startnummern mit dem Prop `flip` gegen Spiegelung schützen; lange Kassenbonzeilen laufen über; in zsh Globs quotieren (`--include='*.ts'`).
 - `output/` ist per `.gitignore` ausgeschlossen (große Videos, Audio). **Darum stehen Stand und Entscheidungen jedes Videos in `output/<slug>/STATUS.md` und zusätzlich kurz in Abschnitt 7.** Das Repo ist öffentlich: keine privaten Daten in versionierte Dateien.
 
@@ -119,6 +120,7 @@ Spalte „Gepostet“: Datum und Aufrufe laut TikTok Studio (Stand 26.11.2026). 
 | gta6-kap1 | GTA VI | 10.000 Dollar für eine einzige Tasche?! Lohnt sich dieser Job in GTA 6 wirklich? | 77,6 s | fertig 26.11., gepostet (674 Aufrufe am 01.12.) |
 | hp-galleone | Harry Potter | Spruch-Hook „Accio Gold!“ (gesprochen „Akkio“): Was ist eine Galleone aus Harry Potter in echt wert? | 79,2 s | fertig 01.12. (Spruch-Hook eingesetzt, alte Fassung `*.v1.*`), noch nicht gepostet |
 | spongebob-lohn | SpongeBob | Spruch-Hook „Alles klar, Kinder?“: Wie viel müsste Mr. Krabs SpongeBob in echt zahlen? | 78,4 s | fertig 01.12. (Spruch-Hook eingesetzt, alte Fassung `*.v1.*`), noch nicht gepostet |
+| friends-gunther | Friends | Hook ohne Spruch (Nutzer 04.12.): „Zehn Staffeln, ein Sofa und 1.154 Tassen.“ Was wäre das Kaffeegeld heute wert? Mit „Scheiß Gunther“ (Trend) in Szene 5 | 76,5 s | fertig 04.12., noch nicht gepostet; Aussprache „Gunther“ vom Nutzer noch bestätigen |
 
 Bei tbbt-penny, sg-leben, mh-druck und pb-tattoo wurde der Hook nachträglich per Audio-Splice durch eine Frage ersetzt. Ihre `hooks.txt` zeigt noch den alten Hook.
 
@@ -141,7 +143,7 @@ Unsicher bleibt der Ziegenpreis (Hofladenpreis eines einzelnen Hofs) und der Kal
   - HIMYM: Barneys Anzüge (ERLEDIGT 26.11., himym-anzuege)
   - Gilmore Girls: Kaffeekonsum
   - Stranger Things: Joyces Lichterketten
-  - Friends: Rechnung im Central Perk
+  - Friends: Rechnung im Central Perk (ERLEDIGT 04.12., friends-gunther)
   - Grey's Anatomy: Katastrophen-Schadenersatz
   - The Office: Kosten von Jims Streichen
   - Suits: Strafe für Mike Ross in Deutschland
