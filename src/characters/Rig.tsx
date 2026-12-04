@@ -237,6 +237,14 @@ function HairFront({ look }: { look: Look }) {
           {[[-62, -506], [-26, -528], [14, -530], [52, -510], [76, -480], [-80, -478]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="28" />)}
         </g>
       );
+    case "spiky":
+      // kurz, hell gebleicht, Stacheln nach oben
+      return (
+        <g>
+          <path d="M-84 -462 Q-90 -520 -66 -536 L-70 -566 L-46 -548 L-36 -582 L-16 -554 L0 -590 L16 -554 L36 -582 L46 -548 L70 -566 L66 -536 Q90 -520 84 -462 Q76 -496 44 -506 Q0 -498 -44 -506 Q-76 -496 -84 -462Z" fill={c} {...sw} />
+          <path d="M-30 -540 L-20 -560 M10 -546 L4 -570 M40 -536 L48 -556" fill="none" stroke="#000" strokeOpacity=".14" strokeWidth="4" strokeLinecap="round" />
+        </g>
+      );
     case "kid":
       // dichter, runder Wuschelkopf
       return (
@@ -465,6 +473,15 @@ function Torso({ look, breathe, flip }: { look: Look; breathe: number; flip?: bo
           <path d={`M${-hw + 14} ${top + 70} H${hw - 14} L${hw - 8} ${bot} H${-hw + 8}Z`} fill={t.accent} {...sw} />
           <path d={`M${-hw + 14} ${top + 70} L-30 ${top} M${hw - 14} ${top + 70} L30 ${top}`} stroke={LINE} strokeWidth="4" fill="none" />
           <rect x="-26" y={top + 108} width="52" height="38" rx="6" fill="none" stroke={LINE} strokeWidth="3" opacity=".6" />
+        </g>
+      )}
+      {look.apron && (
+        // Schürze mit Latz und Bändern
+        <g>
+          <path d={`M-30 ${top + 40} H30 L34 ${top + 110} L${hw - 4} ${top + 116} L${hw + 2} ${bot + 70} H${-hw - 2} L${-hw + 4} ${top + 116} L-34 ${top + 110}Z`} fill={look.apron} {...sw} />
+          <path d={`M-30 ${top + 40} L-40 ${top} M30 ${top + 40} L40 ${top}`} stroke={look.apron} strokeWidth="8" />
+          <path d={`M${-hw + 4} ${top + 116} H${hw - 4}`} {...sw} strokeWidth={3} fill="none" />
+          <rect x="-24" y={top + 140} width="48" height="30" rx="4" fill="none" stroke="#fff" strokeOpacity=".3" strokeWidth="4" />
         </g>
       )}
     </g>

@@ -2,7 +2,7 @@
 export type Look = {
   skin: string;
   skinShade: string;
-  hair: { color: string; style: "ted" | "marshall" | "plain" | "bald" | "barney" | "long" | "charlie" | "alan" | "curly" | "kid" | "dean" | "sam" | "dexter" | "sheldon" | "leonard" | "buzz" | "crop" | "dany" | "messy" | "bushy" };
+  hair: { color: string; style: "ted" | "marshall" | "plain" | "bald" | "barney" | "long" | "charlie" | "alan" | "curly" | "kid" | "dean" | "sam" | "dexter" | "sheldon" | "leonard" | "buzz" | "crop" | "dany" | "messy" | "bushy" | "spiky" };
   top: { kind: "blazer" | "sweater" | "plaid" | "tee" | "bowling" | "vest" | "leather" | "track" | "jumpsuit" | "tank" | "robe"; color: string; accent: string; shirt?: string; number?: string; crop?: boolean };
   tie?: string;
   pants: string;
@@ -21,6 +21,8 @@ export type Look = {
   glasses?: string;
   /** Nicht-menschliche Figur (eigener Körper) */
   species?: "sponge" | "crab";
+  /** Schürze über dem Oberteil (Farbe) */
+  apron?: string;
   /** Blitznarbe auf der Stirn */
   scar?: string;
   brows: string;
@@ -257,6 +259,93 @@ export const LOOKS: Record<string, Look> = {
     sleeves: "long",
     glasses: "#1C1830",
     brows: "#24160E",
+  },
+  /* ---- Friends ---- */
+  rachel: {
+    skin: "#F3CBA8",
+    skinShade: "#E0AF88",
+    hair: { color: "#A8743E", style: "long" },
+    top: { kind: "sweater", color: "#D8C7A8", accent: "#BFAA86" },
+    pants: "#2E3A52",
+    shoes: "#3A2A20",
+    bodyW: 104,
+    heightScale: 0.94,
+    sleeves: "long",
+    brows: "#7A5230",
+  },
+  ross: {
+    skin: "#F0C6A2",
+    skinShade: "#DCA982",
+    hair: { color: "#3A2618", style: "ted" },
+    top: { kind: "sweater", color: "#7A5A42", accent: "#5E4432" },
+    pants: "#4A4A52",
+    shoes: "#2A1E16",
+    bodyW: 118,
+    heightScale: 1.06,
+    sleeves: "long",
+    brows: "#2A1A10",
+  },
+  joey: {
+    skin: "#EDBE96",
+    skinShade: "#D6A076",
+    hair: { color: "#1E1610", style: "charlie" },
+    top: { kind: "leather", color: "#2A2422", accent: "#3E3632", shirt: "#E8E4DA" },
+    pants: "#3A4C6E",
+    shoes: "#1C1612",
+    bodyW: 126,
+    heightScale: 1.02,
+    sleeves: "long",
+    stubble: true,
+    brows: "#16100A",
+  },
+  chandler: {
+    skin: "#F2CDB0",
+    skinShade: "#DFB08E",
+    hair: { color: "#4A3222", style: "sheldon" },
+    top: { kind: "vest", color: "#5A6E8A", accent: "#46586E", shirt: "#EDE6D6" },
+    pants: "#6E6658",
+    shoes: "#2A1E16",
+    bodyW: 116,
+    heightScale: 1.03,
+    sleeves: "long",
+    brows: "#34241A",
+  },
+  monica: {
+    skin: "#F0C8A8",
+    skinShade: "#DCAA88",
+    hair: { color: "#1E1410", style: "long" },
+    top: { kind: "tee", color: "#B83A4A", accent: "#9A2E3C" },
+    pants: "#22222C",
+    shoes: "#1C1612",
+    bodyW: 100,
+    heightScale: 0.93,
+    sleeves: "long",
+    brows: "#140E0A",
+  },
+  phoebe: {
+    skin: "#F4D0B0",
+    skinShade: "#E2B490",
+    hair: { color: "#EBCB7E", style: "dany" },
+    top: { kind: "tee", color: "#8A6AB0", accent: "#E8A33A" },
+    pants: "#5E8A5A",
+    shoes: "#A8784A",
+    bodyW: 102,
+    heightScale: 0.96,
+    sleeves: "short",
+    brows: "#B08A4A",
+  },
+  gunther: {
+    skin: "#F2D2B8",
+    skinShade: "#E0B496",
+    hair: { color: "#F4F0DC", style: "spiky" },
+    top: { kind: "tee", color: "#EDEAE2", accent: "#EDEAE2" },
+    apron: "#2E4A3A",
+    pants: "#2A2A30",
+    shoes: "#1C1612",
+    bodyW: 116,
+    heightScale: 1.0,
+    sleeves: "long",
+    brows: "#C8C0A0",
   },
   /* ---- Squid Game ---- */
   gihun: {

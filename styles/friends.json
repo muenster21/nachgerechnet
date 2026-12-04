@@ -1,0 +1,9 @@
+{
+  "series": "Friends",
+  "slug": "friends",
+  "mood": "Gemütliches New Yorker Café: Backstein, warmes Lampenlicht, oranges Sofa",
+  "palette": { "skyTop": "#5E8CC8", "skyBottom": "#C8DDEA", "accent": "#E8A33D" },
+  "characters": { "rachel": "rachel", "ross": "ross", "joey": "joey", "chandler": "chandler", "monica": "monica", "phoebe": "phoebe", "gunther": "gunther" },
+  "locations": ["centralperk", "centralperkbar"],
+  "notes": "Keine Logos, Schriftzüge, Clips, Titelmusik oder Original-Artwork. Figuren als eigene, vereinfachte Karikaturen. Café ohne Originalschild (nur „CAFÉ“), Name nur im Sprechtext."
+}

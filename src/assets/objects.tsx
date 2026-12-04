@@ -577,3 +577,24 @@ export const Scale: React.FC<A & { label?: string }> = ({ label = "31,1 g", ...a
     <text x="0" y="-24" textAnchor="middle" fontFamily="Anton" fontSize="32" fill="#7CFFB0">{label}</text>
   </G>
 );
+
+/** Große Kaffeetasse (Café-Stil), ca. 110 hoch */
+export const Mug: React.FC<A & { color?: string; steam?: boolean }> = ({ color = "#F4F0E4", steam = true, ...a }) => (
+  <G {...a}>
+    <path d="M46 -84 q40 -2 40 30 q0 32 -40 32" fill="none" stroke="#1C1830" strokeWidth="16" strokeLinecap="round" />
+    <path d="M46 -84 q40 -2 40 30 q0 32 -40 32" fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" />
+    <path d="M-56 -104 H56 Q54 -20 40 -6 Q34 0 24 0 H-24 Q-34 0 -40 -6 Q-54 -20 -56 -104Z" fill={color} {...sw} />
+    <ellipse cx="0" cy="-104" rx="56" ry="12" fill="#6A3A1E" {...sw} strokeWidth={4} />
+    <path d="M-40 -84 Q-38 -40 -24 -18" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="7" strokeLinecap="round" />
+    {steam && <path d="M-16 -126 q-12 -16 0 -30 q12 -14 0 -30 M18 -124 q-12 -16 0 -30 q12 -14 0 -30" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="6" strokeLinecap="round" />}
+  </G>
+);
+
+/** Pyramide aus Tassen (rows unten, nach oben je eine weniger) */
+export const MugPile: React.FC<A & { rows?: number }> = ({ rows = 4, ...a }) => (
+  <G {...a}>
+    {Array.from({ length: rows }, (_, r) => Array.from({ length: rows - r }, (_, k) => (
+      <Mug key={r + "-" + k} x={(k - (rows - r - 1) / 2) * 124} y={-r * 104} steam={r === rows - 1} color={["#F4F0E4", "#E8D9B8", "#D9E6EE", "#F2D7C8"][(r + k) % 4]} />
+    )))}
+  </G>
+);

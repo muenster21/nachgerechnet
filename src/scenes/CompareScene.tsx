@@ -12,7 +12,7 @@ const BarrelIcon: React.FC<{ s?: number }> = ({ s = 1 }) => <Barrel s={s * 0.2} 
 const ICONS: Record<string, React.FC<any>> = { dollar: DollarIcon, euro: EuroIcon, house: HouseIcon, beer: BeerIcon, person: PersonIcon, barrel: BarrelIcon };
 
 /** Vergleich: Split-Screen, Balken wachsen gegeneinander. */
-export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Side; verdict?: string; verdictAt?: string | number; verdictTop?: number; verdictLeft?: number } }> = ({ s }) => {
+export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Side; verdict?: string; verdictAt?: string | number; verdictTop?: number; verdictLeft?: number; chips?: { text: string; at?: string | number; top?: number; left?: number; color?: string; fg?: string; size?: number }[] } }> = ({ s }) => {
   const { at } = useScene();
   const cue = (c?: string | number, fb = 0) => (typeof c === "number" ? c : at(c, fb));
   const frame = useCurrentFrame();
@@ -60,6 +60,7 @@ export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Si
         <text x="520" y="760" textAnchor="middle" fontFamily={FONT_DISPLAY} fontSize="120" fill={BRAND.signature} stroke={LINE} strokeWidth="18" paintOrder="stroke" transform="rotate(-8 520 760)">VS</text>
       </svg>
       {s.title && <Title text={s.title} />}
+      {(s.chips ?? []).map((c, i) => <Chip key={i} {...c} />)}
       {s.verdict && <Chip text={s.verdict} at={s.verdictAt ?? 60} top={s.verdictTop ?? 540} left={s.verdictLeft ?? 70} size={64} color="#D62839" fg="#fff" rot={-4} />}
     </>
   );

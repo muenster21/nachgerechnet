@@ -1066,7 +1066,99 @@ const GreatHall: Loc = {
   Fore: () => <g />,
 };
 
-export const LOCATIONS: Record<string, Loc> = { krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen };
+/* ================= Friends ================= */
+/** Café-Wand: Backstein, hohe Fenster, Hängelampen (eigener Stil, ohne Original-Logo). */
+const CafeWall: React.FC<{ id: string }> = ({ id }) => (
+  <g>
+    <Gradient id={id} a="#9A5238" b="#6A3424" y2={1500} />
+    {Array.from({ length: 22 }, (_, r) => (
+      <g key={r}>
+        <path d={`M-40 ${r * 68} H${W + 40}`} stroke="#3A1A10" strokeOpacity=".35" strokeWidth="5" />
+        {Array.from({ length: 9 }, (_, c) => <path key={c} d={`M${c * 140 + (r % 2) * 70 - 30} ${r * 68} V${r * 68 + 68}`} stroke="#3A1A10" strokeOpacity=".3" strokeWidth="5" />)}
+      </g>
+    ))}
+    <ellipse cx="540" cy="760" rx="640" ry="640" fill="#FFD98A" opacity=".14" />
+  </g>
+);
+
+const MenuBoard: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x="-200" y="-150" width="400" height="300" rx="14" fill="#24382E" stroke="#1C1830" strokeWidth="8" />
+    <rect x="-186" y="-136" width="372" height="272" rx="8" fill="none" stroke="#8A6A3A" strokeWidth="6" />
+    <text x="0" y="-70" textAnchor="middle" fontFamily="Anton" fontSize="50" fill="#F4F0E4" letterSpacing="4">KAFFEE</text>
+    {["LATTE", "ESPRESSO", "TEE", "MUFFINS"].map((t, i) => <text key={t} x={i % 2 ? 30 : -160} y={i < 2 ? 10 : 80} fontFamily="Anton" fontSize="40" fill="#F4F0E4">{t}</text>)}
+  </g>
+);
+
+/** Café mit orangem Sofa (Friends-Stammcafé, eigener Stil). */
+const CentralPerk: Loc = {
+  floorY: 1560,
+  Back: () => (
+    <g>
+      <CafeWall id="cpWall" />
+      <Window x={250} y={1080} w={330} h={600} sky={["#5E8CC8", "#C8DDEA"]} skyline />
+      <Window x={830} y={1080} w={330} h={600} sky={["#5E8CC8", "#C8DDEA"]} skyline />
+      <rect x="380" y="600" width="320" height="110" rx="16" fill="#2E5A3A" stroke="#1C1830" strokeWidth="7" />
+      <text x="540" y="678" textAnchor="middle" fontFamily="Anton" fontSize="66" fill="#F4F0E4" letterSpacing="8">CAFÉ</text>
+      {[140, 540, 940].map((x) => <PendantLamp key={x} x={x} y={-10} drop={340} />)}
+      <FloorBoards y={1500} h={H - 1500} color="#6A4028" line="#3A2214" />
+      <Rug x={540} y={1700} w={900} color="#7A3A4A" color2="#E8A33D" />
+    </g>
+  ),
+  Mid: () => (
+    <g>
+      <Sofa x={540} y={1600} s={1.9} color="#D9782E" />
+    </g>
+  ),
+  Fore: () => (
+    <g>
+      <Plant x={-20} y={2010} s={2.0} />
+      <Lamp x={1060} y={2000} s={2.2} />
+    </g>
+  ),
+};
+
+/** Café-Theke mit Preistafel und Espressomaschine. */
+const CentralPerkBar: Loc = {
+  floorY: 1560,
+  Back: () => (
+    <g>
+      <CafeWall id="cpbWall" />
+      <MenuBoard x={230} y={760} />
+      <Shelf />
+      {[180, 900].map((x) => <PendantLamp key={x} x={x} y={-10} drop={300} />)}
+      <FloorBoards y={1500} h={H - 1500} color="#6A4028" line="#3A2214" />
+    </g>
+  ),
+  Mid: () => (
+    <g>
+      <BarCounter x={540} y={1560} w={1240} color="#7A4A2A" color2="#5A3420" />
+      <g transform="translate(860 1284)">
+        <rect x="-110" y="-190" width="220" height="190" rx="14" fill="#C9CED6" stroke="#1C1830" strokeWidth="7" />
+        <rect x="-90" y="-170" width="180" height="60" rx="8" fill="#8D949E" stroke="#1C1830" strokeWidth="5" />
+        <path d="M-50 -110 V-70 M50 -110 V-70" stroke="#1C1830" strokeWidth="14" />
+        <circle cx="0" cy="-140" r="16" fill="#D62839" stroke="#1C1830" strokeWidth="5" />
+      </g>
+    </g>
+  ),
+  Fore: () => (
+    <g>
+      <Stool x={60} y={2060} s={2.2} color="#2E5A3A" />
+      <Stool x={1030} y={2080} s={2.4} color="#2E5A3A" />
+    </g>
+  ),
+};
+
+const Shelf: React.FC = () => (
+  <g>
+    <rect x="600" y="620" width="420" height="24" fill="#7A4A2A" stroke="#1C1830" strokeWidth="6" />
+    <rect x="600" y="820" width="420" height="24" fill="#7A4A2A" stroke="#1C1830" strokeWidth="6" />
+    {[640, 720, 800, 880, 960].map((x, i) => <g key={x} transform={`translate(${x} 620) scale(.55)`}><path d="M-56 -104 H56 Q54 -20 40 -6 Q34 0 24 0 H-24 Q-34 0 -40 -6 Q-54 -20 -56 -104Z" fill={["#F4F0E4", "#E8D9B8", "#D9E6EE", "#F2D7C8", "#F4F0E4"][i]} stroke="#1C1830" strokeWidth="8" /></g>)}
+    {[660, 760, 860, 960].map((x, i) => <rect key={x} x={x - 30} y={740} width="60" height="80" rx="6" fill={["#8A5A3A", "#C8423A", "#5E8A5A", "#E8A33D"][i]} stroke="#1C1830" strokeWidth="5" />)}
+  </g>
+);
+
+export const LOCATIONS: Record<string, Loc> = { krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {
