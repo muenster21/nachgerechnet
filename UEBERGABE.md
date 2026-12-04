@@ -120,7 +120,7 @@ Spalte „Gepostet“: Datum und Aufrufe laut TikTok Studio (Stand 26.11.2026). 
 | gta6-kap1 | GTA VI | 10.000 Dollar für eine einzige Tasche?! Lohnt sich dieser Job in GTA 6 wirklich? | 77,6 s | fertig 26.11., gepostet (674 Aufrufe am 01.12.) |
 | hp-galleone | Harry Potter | Spruch-Hook „Accio Gold!“ (gesprochen „Akkio“): Was ist eine Galleone aus Harry Potter in echt wert? | 79,2 s | fertig 01.12. (Spruch-Hook eingesetzt, alte Fassung `*.v1.*`), noch nicht gepostet |
 | spongebob-lohn | SpongeBob | Spruch-Hook „Alles klar, Kinder?“: Wie viel müsste Mr. Krabs SpongeBob in echt zahlen? | 78,4 s | fertig 01.12. (Spruch-Hook eingesetzt, alte Fassung `*.v1.*`), noch nicht gepostet |
-| friends-gunther | Friends | Hook ohne Spruch (Nutzer 04.12.): „Zehn Staffeln, ein Sofa und 1.154 Tassen.“ Was wäre das Kaffeegeld heute wert? Mit „Scheiß Gunther“ (Trend) in Szene 5 | 76,5 s | fertig 04.12., noch nicht gepostet; Aussprache „Gunther“ vom Nutzer noch bestätigen |
+| friends-gunther | Friends | Hook ohne Spruch (Nutzer 04.12.): „Zehn Staffeln, ein Sofa und 1.154 Tassen.“ Was wäre das Kaffeegeld heute wert? Mit „Scheiß Gunther“ (Trend) in Szene 5 | 76,5 s | fertig 04.12., Aussprache bestätigt, noch nicht gepostet |
 
 Bei tbbt-penny, sg-leben, mh-druck und pb-tattoo wurde der Hook nachträglich per Audio-Splice durch eine Frage ersetzt. Ihre `hooks.txt` zeigt noch den alten Hook.
 
