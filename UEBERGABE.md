@@ -2,7 +2,7 @@
 
 **Diese Datei ist das Gedächtnis des Projekts.** Jede neue Sitzung liest sie zuerst. Wer etwas entscheidet, ändert oder fertigstellt, trägt es hier ein, bevor die Sitzung endet. So bleiben Regeln, Stimme, Look und Stand gleich, auch wenn eine Sitzung nichts vom Verlauf früherer Sitzungen weiß.
 
-Stand: 04.12.2026
+Stand: 06.12.2026
 
 Zusammenspiel der Dateien:
 - `CLAUDE.md`: Kurzregeln (werden automatisch geladen)
@@ -58,6 +58,7 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
 - Figuren: `src/characters/looks.ts`. Requisiten: `src/assets/*.tsx` und `registry.ts`. Orte: `src/scenes/locations.tsx`. Serienfarben: `styles/<serie>.json`.
 - **Posten über TikTok Studio (04.12.):** Claude in Chrome, `tiktok.com/tiktokstudio/upload`. Der Datei-Upload im Browser geht nur bis 10 MB, darum eine Upload-Kopie erzeugen: `ffmpeg -i video.mp4 -c:v libx265 -b:v 850k -maxrate 1200k -bufsize 2400k -tag:v hvc1 -c:a aac -b:a 96k -movflags +faststart upload.mp4` (Qualität praktisch gleich). Sound im Studio-Editor unter „Sounds“ wählen, Lautstärke -20 dB, Ein-/Ausblenden 1/4 s. Cover über „Cover bearbeiten → Cover hochladen“ (`cover.png`). Musik nur, wenn der Nutzer sie ausdrücklich will (Regel 6). **Caption beim Posten (Nutzer 04.12.):** kurz wie die bisherigen Posts, also Hook-Satz plus Frage, Emoji, 5 Hashtags, **ohne Ergebnis** (das verrät sonst das Ende). Die lange Fassung mit Quellen bleibt als `caption.lang.txt` im Ordner. Caption eines geposteten Videos ändern: in TikTok Studio unter Beiträge auf den Stift klicken.
 - Bausteine seit 04.12. (Friends): Figuren rachel, ross, joey, chandler, monica, phoebe, gunther; Frisur `spiky`; Feld `apron` (Schürze) in `looks.ts`; Requisiten `mug` und `mugpile`; Orte `centralperk` (Sofa) und `centralperkbar` (Theke, Tafel ohne Preise, Schild nur „CAFÉ“). Compare-Szene kann `chips` haben; Urteil-Unterzeile `sub` darf mit `\n` mehrzeilig sein. Figuren mit `layer: "behind"` stehen hinter Sofa oder Theke.
+- Bausteine seit 06.12. (Maxton Hall): Figuren ruby, james (Schuluniform ohne Wappen), angus; Orte `bellhouse` (Flur mit Treppe und Liftschiene) und `maxtonhall` (Schloss-Internat außen, ohne Schild); Requisiten `stairlift` (Prop `broken` = Schild „DEFEKT“), `wheelchair` (Ebene fore) + `wheelchairback` (Ebene mid), gleiche x/y, s = Figurenhöhe/620, Figur-Fußpunkt 30·s über dem Boden; Icon `lift` für Punkte- und Vergleichsszene. Vergleichsszene hat jetzt `xL`, `xR`, `vsY` (Spalten weg vom rechten Rand rücken). Untertitel liegen bei y ≈ 1290–1530: Kinn der Figuren darüber halten (Fußpunkt − 0,68·h·heightScale < 1290).
 - Bekannte Stolperfallen: Unterzeile des Urteils bei `top: 890` (sonst überdeckt sie den Stempel); Startnummern mit dem Prop `flip` gegen Spiegelung schützen; lange Kassenbonzeilen laufen über; in zsh Globs quotieren (`--include='*.ts'`).
 - `output/` ist per `.gitignore` ausgeschlossen (große Videos, Audio). **Darum stehen Stand und Entscheidungen jedes Videos in `output/<slug>/STATUS.md` und zusätzlich kurz in Abschnitt 7.** Das Repo ist öffentlich: keine privaten Daten in versionierte Dateien.
 
@@ -122,6 +123,7 @@ Spalte „Gepostet“: Datum und Aufrufe laut TikTok Studio (Stand 26.11.2026). 
 | hp-galleone | Harry Potter | Spruch-Hook „Accio Gold!“ (gesprochen „Akkio“): Was ist eine Galleone aus Harry Potter in echt wert? | 79,2 s | fertig 01.12. (Spruch-Hook eingesetzt, alte Fassung `*.v1.*`), gepostet 02.12. (920 Aufrufe am 04.12.) |
 | spongebob-lohn | SpongeBob | Spruch-Hook „Alles klar, Kinder?“: Wie viel müsste Mr. Krabs SpongeBob in echt zahlen? | 78,4 s | fertig 01.12. (Spruch-Hook eingesetzt, alte Fassung `*.v1.*`), gepostet 01.12. (530 Aufrufe am 04.12.) |
 | friends-gunther | Friends | Hook ohne Spruch (Nutzer 04.12.): „Zehn Staffeln, ein Sofa und 1.154 Tassen.“ Was wäre das Kaffeegeld heute wert? Mit „Scheiß Gunther“ (Trend) in Szene 5 | 76,5 s | gepostet 04.12. von Claude über TikTok Studio, mit TikTok-Sound „Friends Theme“ (The Rembrandts) bei -20 dB auf Nutzerwunsch |
+| maxton-treppenlift | Maxton Hall | Hook ohne Spruch (Nutzer 06.12.): „Ein Jahr auf einem echten englischen Elite-Internat kostet 64.035 Pfund.“ Wie viele Treppenlifte wäre ein Jahr Maxton Hall wert? (Urteil: gut 21 Lifte, Stipendium fast 43) | 81,1 s | fertig 06.12. (Cover, Upload-Kopie), noch nicht gepostet. Nur Staffel 1/2 verwendet (Staffel 3 ab 09.12.) |
 
 Bei tbbt-penny, sg-leben, mh-druck und pb-tattoo wurde der Hook nachträglich per Audio-Splice durch eine Frage ersetzt. Ihre `hooks.txt` zeigt noch den alten Hook.
 
