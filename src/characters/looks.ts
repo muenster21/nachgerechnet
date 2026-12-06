@@ -472,4 +472,29 @@ export const LOOKS: Record<string, Look> = {
     bodyW: 230, heightScale: 0.86, sleeves: "short", brows: "#1C1830",
     species: "crab",
   },
+  /* ---- Maxton Hall (eigene Karikaturen, Schuluniform ohne Wappen) ---- */
+  ruby: {
+    skin: "#F2CDAE", skinShade: "#DDB08E",
+    hair: { color: "#3A2418", style: "long" },
+    top: { kind: "blazer", color: "#1F2A4A", accent: "#2E3A60", shirt: "#F4F0E8" },
+    tie: "#7A1F2E",
+    pants: "#3A3A44", shoes: "#1C1830",
+    bodyW: 104, heightScale: 0.94, sleeves: "long", brows: "#2A1A10",
+  },
+  james: {
+    skin: "#F0C9A8", skinShade: "#D9AE8A",
+    hair: { color: "#A07848", style: "ted" },
+    top: { kind: "blazer", color: "#1F2A4A", accent: "#2E3A60", shirt: "#F4F0E8" },
+    tie: "#7A1F2E",
+    pants: "#2A2E3A", shoes: "#2A1E16",
+    bodyW: 116, heightScale: 1.04, sleeves: "long", brows: "#7A5430",
+  },
+  angus: {
+    skin: "#EFC4A0", skinShade: "#D6A782",
+    hair: { color: "#5A4636", style: "plain" },
+    top: { kind: "sweater", color: "#6E7E5E", accent: "#56664A" },
+    pants: "#4A4A52", shoes: "#2A1E16",
+    bodyW: 128, heightScale: 1.0, sleeves: "long", brows: "#4A3828",
+    stubble: true, mustache: "#5A4636",
+  },
 };

@@ -1158,7 +1158,100 @@ const Shelf: React.FC = () => (
   </g>
 );
 
-export const LOCATIONS: Record<string, Loc> = { krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar };
+
+/* ================= Maxton Hall ================= */
+/** Flur im Haus der Familie Bell: Tapete, Treppe links mit Liftschiene, Fenster, Familienfotos (eigener Stil). */
+const STEP_W = 66, STEP_H = 64, STEP_X0 = 540, STEP_N = 9;
+const BellHouse: Loc = {
+  floorY: 1600,
+  Back: () => (
+    <g>
+      <Gradient id="bhWall" a="#E2C79C" b="#B8946A" y2={1560} />
+      {Array.from({ length: 16 }, (_, i) => <rect key={i} x={i * 72 - 10} y="-80" width="14" height="1660" fill="#C9A878" opacity=".45" />)}
+      {Array.from({ length: 16 }, (_, i) => Array.from({ length: 12 }, (_, r) => <circle key={i + "-" + r} cx={i * 72 + 26} cy={r * 130 + 40} r="7" fill="#A8845A" opacity=".35" />))}
+      <ellipse cx="760" cy="700" rx="520" ry="560" fill="#FFD98A" opacity=".14" />
+      <Window x={820} y={1010} w={300} h={400} sky={["#8FA6C0", "#DCE3EA"]} skyline={false} />
+      {/* Reihenhäuser hinterm Fenster */}
+      {[700, 790, 880, 950].map((x, i) => <g key={x}><rect x={x - 44} y={900 + (i % 2) * 20} width="88" height={110 - (i % 2) * 20} fill="#9A5A44" opacity=".9" /><path d={`M${x - 50} ${900 + (i % 2) * 20} L${x} ${860 + (i % 2) * 20} L${x + 50} ${900 + (i % 2) * 20}Z`} fill="#4A5468" /></g>)}
+      <Frame x={620} y={560} w={150} h={180} color="#8A5A34" />
+      <Frame x={790} y={470} w={110} h={130} color="#8A5A34" />
+      <Frame x={950} y={560} w={130} h={160} color="#8A5A34" />
+      <rect x="-20" y="1500" width={W + 40} height="60" fill="#8A6A48" stroke="#1C1830" strokeWidth="4" />
+      <FloorBoards y={1560} h={H - 1560} color="#7A5234" line="#4A3020" />
+      <Rug x={760} y={1760} w={640} color="#5E7A5A" color2="#E8C47A" />
+    </g>
+  ),
+  Mid: () => (
+    <g>
+      {/* Treppe nach links oben, Wangen-Seitenansicht */}
+      {Array.from({ length: STEP_N }, (_, i) => (
+        <rect key={i} x={-80} y={1560 - (i + 1) * STEP_H} width={STEP_X0 - i * STEP_W + 80} height={STEP_H} fill={i % 2 ? "#9A6A42" : "#A87448"} stroke="#1C1830" strokeWidth="5" />
+      ))}
+      {Array.from({ length: STEP_N }, (_, i) => <rect key={"t" + i} x={STEP_X0 - i * STEP_W - 8} y={1560 - (i + 1) * STEP_H - 8} width="16" height="12" fill="#6A4428" />)}
+      {/* Liftschiene parallel zur Treppe */}
+      <path d={`M${STEP_X0 + 40} 1470 L${STEP_X0 - STEP_N * STEP_W - 40} ${1470 - ((STEP_N * STEP_W + 80) * STEP_H) / STEP_W}`} stroke="#1C1830" strokeWidth="26" strokeLinecap="round" />
+      <path d={`M${STEP_X0 + 40} 1470 L${STEP_X0 - STEP_N * STEP_W - 40} ${1470 - ((STEP_N * STEP_W + 80) * STEP_H) / STEP_W}`} stroke="#B9C0C8" strokeWidth="14" strokeLinecap="round" />
+      <path d={`M${STEP_X0 + 40} 1470 V1560`} stroke="#1C1830" strokeWidth="18" />
+    </g>
+  ),
+  Fore: () => <g />,
+};
+
+/** Elite-Internat von außen: Schloss aus Sandstein, Türme, Spitzbogenfenster, Rasen, Kiesweg (ohne Wappen, ohne Schriftzug). */
+const MaxtonHall: Loc = {
+  floorY: 1660,
+  Back: () => {
+    const f = useCurrentFrame();
+    const stone = "#BDB09A", stoneD = "#9A8C74", slate = "#4A5468";
+    const Win: React.FC<{ x: number; y: number; w?: number; h?: number; lit?: boolean }> = ({ x, y, w = 56, h = 110, lit }) => (
+      <g>
+        <path d={`M${x - w / 2} ${y} V${y - h + w / 2} Q${x} ${y - h - w / 3} ${x + w / 2} ${y - h + w / 2} V${y}Z`} fill={lit ? "#F2C66A" : "#2E3A4E"} stroke="#1C1830" strokeWidth="5" />
+        <path d={`M${x} ${y} V${y - h + 6} M${x - w / 2} ${y - h * 0.45} H${x + w / 2}`} stroke="#1C1830" strokeWidth="3" opacity=".6" />
+      </g>
+    );
+    return (
+      <g>
+        <Gradient id="mhSky" a="#7F98B8" b="#DCE3EA" y2={1100} />
+        <Cloud x={200 + f * 0.2} y={300} s={1.2} color="#F2F4F7" />
+        <Cloud x={820 - f * 0.12} y={420} s={0.9} color="#F2F4F7" />
+        {/* Seitenflügel */}
+        <rect x="-60" y="760" width={W + 120} height="660" fill={stone} stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 22 }, (_, i) => <rect key={i} x={i * 52 - 60} y="730" width="30" height="34" fill={stone} stroke="#1C1830" strokeWidth="5" />)}
+        {[60, 190, 320, 760, 890, 1020].map((x, i) => <g key={x}><Win x={x} y={1010} lit={i % 3 === 1} /><Win x={x} y={1300} lit={i % 2 === 0} /></g>)}
+        {/* Seitentürme */}
+        {[140, 940].map((x) => (
+          <g key={x}>
+            <rect x={x - 90} y="520" width="180" height="900" fill={stoneD} stroke="#1C1830" strokeWidth="6" />
+            <path d={`M${x - 110} 530 L${x} 300 L${x + 110} 530Z`} fill={slate} stroke="#1C1830" strokeWidth="6" />
+            <Win x={x} y={720} w={60} h={120} lit />
+          </g>
+        ))}
+        {/* Mittelturm mit Tor */}
+        <rect x="380" y="440" width="320" height="980" fill={stoneD} stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 6 }, (_, i) => <rect key={i} x={380 + i * 56} y="404" width="34" height="40" fill={stoneD} stroke="#1C1830" strokeWidth="5" />)}
+        <circle cx="540" cy="580" r="62" fill="#F4F0E4" stroke="#1C1830" strokeWidth="6" />
+        <path d="M540 580 V538 M540 580 L568 596" stroke="#1C1830" strokeWidth="6" strokeLinecap="round" />
+        <Win x={480} y={870} w={60} h={130} lit /><Win x={600} y={870} w={60} h={130} />
+        <path d="M450 1420 V1230 Q540 1110 630 1230 V1420Z" fill="#4A2E1C" stroke="#1C1830" strokeWidth="6" />
+        <path d="M540 1150 V1420" stroke="#1C1830" strokeWidth="5" />
+        {/* Efeu */}
+        {[[-20, 1100], [300, 1250], [800, 1180], [1060, 1050]].map(([x, y], i) => <g key={i}>{Array.from({ length: 7 }, (_, j) => <circle key={j} cx={x + (j % 3) * 30} cy={y + j * 40} r="26" fill={j % 2 ? "#4E7A3A" : "#5E8A46"} opacity=".9" />)}</g>)}
+        {/* Rasen und Kiesweg */}
+        <rect x="-60" y="1420" width={W + 120} height={H - 1400} fill="#6E9A4E" stroke="#1C1830" strokeWidth="5" />
+        <path d={`M450 1420 H630 L900 ${H + 20} H180Z`} fill="#D6C8A4" stroke="#1C1830" strokeWidth="5" />
+        {Array.from({ length: 30 }, (_, i) => <circle key={i} cx={300 + ((i * 97) % 480)} cy={1480 + ((i * 53) % 420)} r="4" fill="#A89A78" />)}
+      </g>
+    );
+  },
+  Mid: () => (
+    <g>
+      {[60, 1020].map((x) => <g key={x}><ellipse cx={x} cy="1470" rx="110" ry="60" fill="#3E6A30" stroke="#1C1830" strokeWidth="6" /><ellipse cx={x - 20} cy="1452" rx="50" ry="22" fill="#5E8A46" opacity=".7" /></g>)}
+    </g>
+  ),
+  Fore: () => <g />,
+};
+
+export const LOCATIONS: Record<string, Loc> = { krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {

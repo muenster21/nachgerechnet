@@ -598,3 +598,81 @@ export const MugPile: React.FC<A & { rows?: number }> = ({ rows = 4, ...a }) => 
     )))}
   </G>
 );
+
+/* ================= Maxton Hall ================= */
+/** Treppenlift-Sitz (Vorderansicht, Ursprung = Mitte unter der Fußplatte). broken: verblasst, schief, Schild „DEFEKT“. */
+export const Stairlift: React.FC<A & { broken?: boolean }> = ({ broken = false, ...a }) => {
+  const cushion = broken ? "#A89C86" : "#3E8FC0";
+  const frame = broken ? "#8A8478" : "#D9DEE4";
+  return (
+    <G {...a}>
+      <g transform={broken ? "rotate(-7 0 -180)" : undefined}>
+        {/* Wagen am Schienenrohr (links) */}
+        <rect x="-168" y="-250" width="70" height="150" rx="14" fill={frame} {...sw} />
+        <circle cx="-133" cy="-210" r="10" fill={broken ? "#6A645A" : "#5DA06A"} {...thin} />
+        {/* Säule und Fußplatte */}
+        <rect x="-16" y="-160" width="32" height="140" fill={frame} {...sw} />
+        <path d="M-92 -24 H92 L80 0 H-80Z" fill={frame} {...sw} />
+        {/* Lehne, Sitz, Armlehnen */}
+        <rect x="-92" y="-380" width="184" height="200" rx="34" fill={cushion} {...sw} />
+        <path d="M-60 -350 V-210 M0 -356 V-206 M60 -350 V-210" stroke="#1C1830" strokeOpacity=".18" strokeWidth="6" strokeLinecap="round" />
+        <rect x="-108" y="-206" width="216" height="52" rx="18" fill={shade(cushion, -0.08)} {...sw} />
+        {[-1, 1].map((sd) => (
+          <g key={sd}>
+            <rect x={sd > 0 ? 96 : -132} y="-276" width="36" height="22" rx="8" fill={frame} {...sw} />
+            <path d={`M${sd * 114} -254 V-206`} stroke="#1C1830" strokeWidth="10" strokeLinecap="round" />
+          </g>
+        ))}
+      </g>
+      {broken ? (
+        <g transform="translate(10 -300) rotate(8)">
+          <path d="M-70 -40 L0 -96 L70 -40" fill="none" stroke="#1C1830" strokeWidth="4" />
+          <rect x="-104" y="-44" width="208" height="76" rx="8" fill="#FFF8EA" {...sw} />
+          <text x="0" y="12" textAnchor="middle" fontFamily="Anton" fontSize="50" fill="#D62839">DEFEKT</text>
+        </g>
+      ) : (
+        <g>
+          <path d="M120 -400 l8 -22 l8 22 l22 8 l-22 8 l-8 22 l-8 -22 l-22 -8z" fill="#FFF3B0" {...thin} />
+          <path d="M-150 -330 l6 -16 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6z" fill="#FFF3B0" {...thin} />
+        </g>
+      )}
+    </G>
+  );
+};
+
+/** Rollstuhl, vorderer Teil (Vorderansicht, Ebene „fore“): Räder, Armlehnen, Sitzkante, Fußstütze.
+ *  Passt zu einer Figur mit h≈620, deren Fußpunkt 30 px über dem Boden liegt (Ursprung = Boden, Mitte). */
+export const Wheelchair: React.FC<A & { color?: string }> = ({ color = "#3A6EA5", ...a }) => (
+  <G {...a}>
+    {/* Fußstütze und Lenkrollen */}
+    <path d="M-86 -32 H86 L76 -16 H-76Z" fill="#8D949E" {...sw} />
+    <path d="M-60 -32 V-70 M60 -32 V-70" stroke="#1C1830" strokeWidth="8" />
+    {[-1, 1].map((sd) => <circle key={sd} cx={sd * 78} cy="-10" r="12" fill="#2A2A33" {...thin} />)}
+    {/* Sitzkante über den Oberschenkeln */}
+    <rect x="-118" y="-262" width="236" height="34" rx="12" fill={shade(color, -0.25)} {...sw} />
+    {/* große Räder (von vorn: schmale Ellipsen) mit Greifreifen */}
+    {[-1, 1].map((sd) => (
+      <g key={sd}>
+        <ellipse cx={sd * 134} cy="-150" rx="30" ry="150" fill="#2A2A33" {...sw} />
+        <ellipse cx={sd * 134} cy="-150" rx="14" ry="128" fill="#8D949E" stroke="#1C1830" strokeWidth="3" />
+        <ellipse cx={sd * 152} cy="-150" rx="8" ry="120" fill="none" stroke="#C9CED6" strokeWidth="6" />
+        <rect x={sd > 0 ? 98 : -150} y="-350" width="52" height="22" rx="8" fill={color} {...sw} />
+        <path d={`M${sd * 124} -328 V-262`} stroke="#1C1830" strokeWidth="9" strokeLinecap="round" />
+      </g>
+    ))}
+  </G>
+);
+
+/** Rollstuhl, hinterer Teil (Ebene „mid“, hinter der Figur): Rückenlehne und Schiebegriffe. */
+export const WheelchairBack: React.FC<A & { color?: string }> = ({ color = "#3A6EA5", ...a }) => (
+  <G {...a}>
+    {[-1, 1].map((sd) => (
+      <path key={sd} d={`M${sd * 104} -250 V-470 q0 -18 ${sd * 22} -24`} fill="none" stroke="#1C1830" strokeWidth="14" strokeLinecap="round" />
+    ))}
+    {[-1, 1].map((sd) => (
+      <path key={"g" + sd} d={`M${sd * 104} -250 V-470 q0 -18 ${sd * 22} -24`} fill="none" stroke="#8D949E" strokeWidth="6" strokeLinecap="round" />
+    ))}
+    <rect x="-104" y="-470" width="208" height="214" rx="10" fill={color} {...sw} />
+    <rect x="-130" y="-276" width="260" height="30" rx="10" fill={shade(color, -0.2)} {...sw} />
+  </G>
+);

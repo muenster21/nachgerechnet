@@ -47,3 +47,14 @@ export const BeerIcon: React.FC<A> = (a) => (
 export const ArrowDown: React.FC<A & { color?: string }> = ({ color = "#D62839", ...a }) => (
   <G {...a}><path d="M-22 -70 H22 V-34 H44 L0 0 L-44 -34 H-22Z" fill={color} {...sw} /></G>
 );
+
+/** Treppenlift als Icon (Sitz auf schräger Schiene). */
+export const LiftIcon: React.FC<A & { color?: string }> = ({ color = "#3E8FC0", ...a }) => (
+  <G {...a}>
+    <path d="M-34 0 L34 -54" stroke="#8D949E" strokeWidth="7" strokeLinecap="round" />
+    <path d="M-34 0 L34 -54" stroke="#1C1830" strokeWidth="2" strokeLinecap="round" opacity=".5" />
+    <rect x="-16" y="-62" width="30" height="34" rx="8" fill={color} {...thin} />
+    <rect x="-20" y="-32" width="38" height="11" rx="4" fill={color} {...thin} />
+    <path d="M-2 -21 V-8 M-14 -6 H10" stroke="#1C1830" strokeWidth="4" strokeLinecap="round" />
+  </G>
+);

@@ -1,0 +1,9 @@
+{
+  "series": "Maxton Hall",
+  "slug": "maxton",
+  "mood": "Englisches Elite-Internat gegen kleines Reihenhaus: Sandstein, graublauer Himmel, Rasen; warme Tapete im Haus der Bells",
+  "palette": { "skyTop": "#7F98B8", "skyBottom": "#DCE3EA", "accent": "#E8B84C" },
+  "characters": { "ruby": "ruby", "james": "james", "angus": "angus" },
+  "locations": ["maxtonhall", "bellhouse"],
+  "notes": "Keine Logos, Wappen, Schriftzüge, Clips, Titelmusik oder Original-Artwork. Figuren als eigene, vereinfachte Karikaturen in Schuluniform ohne Wappen. Schule ohne Namensschild, Name nur im Sprechtext."
+}

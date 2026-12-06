@@ -3,7 +3,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 import { Camera, Layer } from "../components/Camera";
 import { Chip, Title } from "../components/Overlays";
 import { Sfx } from "../components/Sfx";
-import { DollarIcon, DotIcon, G, HouseIcon, MoneyStack, PersonIcon, BeerIcon, Coin, shade } from "../assets";
+import { DollarIcon, DotIcon, G, HouseIcon, MoneyStack, PersonIcon, BeerIcon, LiftIcon, Coin, shade } from "../assets";
 import { fmtDE, rand, useCountUp, usePop, useProgress, useScene } from "../lib/anim";
 import { BRAND, FONT_DISPLAY, FONT_TEXT, LINE } from "../lib/theme";
 import { Backdrop } from "./locations";
@@ -13,7 +13,7 @@ type DataSpec = {
   kind: "dots" | "bars" | "podium" | "scale" | "money";
   title?: string;
   /** dots: Raster aus total Punkten, davon filled farbig. */
-  dots?: { total: number; filled: number; icon?: "dot" | "person" | "dollar" | "beer"; cols?: number; unit?: string; at?: Cue; color?: string; label?: string; labelTop?: number };
+  dots?: { total: number; filled: number; icon?: "dot" | "person" | "dollar" | "beer" | "lift"; cols?: number; unit?: string; at?: Cue; color?: string; label?: string; labelTop?: number };
   bars?: { label: string; value: number; display?: string; color?: string; at?: Cue }[];
   podium?: { label: string; value: string; color?: string; at?: Cue; icon?: string }[];
   scale?: { left: { label: string; value: number; display: string }; right: { label: string; value: number; display: string }; at?: Cue };
@@ -35,7 +35,7 @@ const Dots: React.FC<{ d: NonNullable<DataSpec["dots"]> }> = ({ d }) => {
   const x0 = (1080 - 150 - cols * cell) / 2 + 60;
   const y0 = 640;
   const filledNow = Math.round(useCountUp(0, d.filled, start, 40));
-  const Icon: React.FC<any> = d.icon === "person" ? PersonIcon : d.icon === "dollar" ? DollarIcon : d.icon === "beer" ? BeerIcon : DotIcon;
+  const Icon: React.FC<any> = d.icon === "person" ? PersonIcon : d.icon === "dollar" ? DollarIcon : d.icon === "beer" ? BeerIcon : d.icon === "lift" ? LiftIcon : DotIcon;
   const color = d.color ?? BRAND.signature;
   return (
     <g>
