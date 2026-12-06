@@ -12,7 +12,7 @@ const BarrelIcon: React.FC<{ s?: number }> = ({ s = 1 }) => <Barrel s={s * 0.2} 
 const ICONS: Record<string, React.FC<any>> = { dollar: DollarIcon, euro: EuroIcon, house: HouseIcon, beer: BeerIcon, person: PersonIcon, barrel: BarrelIcon, lift: LiftIcon };
 
 /** Vergleich: Split-Screen, Balken wachsen gegeneinander. */
-export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Side; verdict?: string; verdictAt?: string | number; verdictTop?: number; verdictLeft?: number; chips?: { text: string; at?: string | number; top?: number; left?: number; color?: string; fg?: string; size?: number }[] } }> = ({ s }) => {
+export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Side; verdict?: string; verdictAt?: string | number; verdictTop?: number; verdictLeft?: number; xL?: number; xR?: number; vsY?: number; chips?: { text: string; at?: string | number; top?: number; left?: number; color?: string; fg?: string; size?: number }[] } }> = ({ s }) => {
   const { at } = useScene();
   const cue = (c?: string | number, fb = 0) => (typeof c === "number" ? c : at(c, fb));
   const frame = useCurrentFrame();
@@ -43,6 +43,8 @@ export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Si
     );
   };
   const vp = usePop(cue(s.verdictAt, 60), 9);
+  const vsX = s.xL !== undefined || s.xR !== undefined ? ((s.xL ?? 250) + (s.xR ?? 780)) / 2 + 5 : 520;
+  const vsY = s.vsY ?? 760;
   return (
     <>
       <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
@@ -55,9 +57,9 @@ export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Si
         <path d="M620 -40 L440 1960" stroke={LINE} strokeWidth="14" />
         {/* Muster */}
         {Array.from({ length: 12 }, (_, i) => <circle key={i} cx={(i % 4) * 300 + 100} cy={Math.floor(i / 4) * 560 + 400} r="170" fill="#fff" opacity=".035" />)}
-        <Half d={s.left} x={250} fb={12} />
-        <Half d={s.right} x={780} fb={30} />
-        <text x="520" y="760" textAnchor="middle" fontFamily={FONT_DISPLAY} fontSize="120" fill={BRAND.signature} stroke={LINE} strokeWidth="18" paintOrder="stroke" transform="rotate(-8 520 760)">VS</text>
+        <Half d={s.left} x={s.xL ?? 250} fb={12} />
+        <Half d={s.right} x={s.xR ?? 780} fb={30} />
+        <text x={vsX} y={vsY} textAnchor="middle" fontFamily={FONT_DISPLAY} fontSize="120" fill={BRAND.signature} stroke={LINE} strokeWidth="18" paintOrder="stroke" transform={`rotate(-8 ${vsX} ${vsY})`}>VS</text>
       </svg>
       {s.title && <Title text={s.title} />}
       {(s.chips ?? []).map((c, i) => <Chip key={i} {...c} />)}

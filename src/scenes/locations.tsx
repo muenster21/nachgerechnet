@@ -1173,9 +1173,6 @@ const BellHouse: Loc = {
       <Window x={820} y={1010} w={300} h={400} sky={["#8FA6C0", "#DCE3EA"]} skyline={false} />
       {/* Reihenhäuser hinterm Fenster */}
       {[700, 790, 880, 950].map((x, i) => <g key={x}><rect x={x - 44} y={900 + (i % 2) * 20} width="88" height={110 - (i % 2) * 20} fill="#9A5A44" opacity=".9" /><path d={`M${x - 50} ${900 + (i % 2) * 20} L${x} ${860 + (i % 2) * 20} L${x + 50} ${900 + (i % 2) * 20}Z`} fill="#4A5468" /></g>)}
-      <Frame x={620} y={560} w={150} h={180} color="#8A5A34" />
-      <Frame x={790} y={470} w={110} h={130} color="#8A5A34" />
-      <Frame x={950} y={560} w={130} h={160} color="#8A5A34" />
       <rect x="-20" y="1500" width={W + 40} height="60" fill="#8A6A48" stroke="#1C1830" strokeWidth="4" />
       <FloorBoards y={1560} h={H - 1560} color="#7A5234" line="#4A3020" />
       <Rug x={760} y={1760} w={640} color="#5E7A5A" color2="#E8C47A" />
