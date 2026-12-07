@@ -2,7 +2,7 @@
 
 **Diese Datei ist das Gedächtnis des Projekts.** Jede neue Sitzung liest sie zuerst. Wer etwas entscheidet, ändert oder fertigstellt, trägt es hier ein, bevor die Sitzung endet. So bleiben Regeln, Stimme, Look und Stand gleich, auch wenn eine Sitzung nichts vom Verlauf früherer Sitzungen weiß.
 
-Stand: 06.12.2026
+Stand: 07.12.2026
 
 Zusammenspiel der Dateien:
 - `CLAUDE.md`: Kurzregeln (werden automatisch geladen)
@@ -91,6 +91,20 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
   - GTA VI: 674 Aufrufe, Ø 15,4 s, 2,4 % ganz gesehen, 0 Follower. Spiele ziehen beim Publikum weniger als Serien.
   - Kommentar-Antworten laufen besser: Knast (Antwort auf @olli) 4,1K, Penny (Antwort auf @bjoernroggenkamp) 1,8K und wächst weiter. Suchanfragen „tbbt penny“, „haus des geldes professor“.
   - Wünsche in Kommentaren: „rosenheimcops“, „TBBT bitte“ (erledigt), Roadtrip: „Kreditkartenbetrug“, „vom Billard spielen“, „Lotto gewonnen“. Charlie: „danach macht er Kindermusik“.
+- **Analyse 07.12.** (7 Tage: 12,1K Aufrufe (−24 %), 59 Profilaufrufe, 174 Follower (+21); 96 % „Für dich“; Publikum 25–44 J. = 70 %, DE 67 %, AT 12 %):
+
+  | Video | Aufrufe | Likes | nach 2 s | nach 5 s | nach 30 s | nach 60 s | Ø Sehdauer | ganz gesehen | neue Follower |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Maxton Hall (1 Tag) | 2.454 | 226 (9 %) | 59 % | 48 % | 21 % | 9 % | 19,0 s | 1,2 % | 4 |
+  | Friends | 278 | 7 | 68 % | 50 % | 21 % | 7 % | 22,9 s | 2,7 % | 0 |
+  | Harry Potter | 951 | 70 | – | – | – | – | 19,2 s | 2,7 % | 4 |
+  | SpongeBob | 550 | 37 | – | – | – | – | 22,7 s | 2,9 % | 0 |
+
+  Folgerungen:
+  - Das Halten ist bei allen fast gleich (Ø 19–23 s). Ob ein Video Reichweite bekommt, hängt am Thema und an Likes/Speichern in den ersten Stunden: Maxton Hall (aktueller Hype, Staffel 3 ab 09.12., Seriennamen zuerst) bekam 9 % Likes und 30 Speicherungen, Friends hielt sogar besser, wurde aber kaum ausgespielt.
+  - Die alten Videos tragen den Kanal weiter: Roadtrip 4,6K und Charlie 1,6K der 12,1K Aufrufe in 7 Tagen.
+  - Bei 60 s sind nur noch 7–9 % dabei, ganz gesehen 1–3 %. Die letzten Videos waren 76–82 s lang, also über dem Ziel von 62–70 s (Regel 4).
+  - Kommentar-Wünsche: „Modern Family“ (Friends-Video), Roadtrip: „Kreditkartenbetrug und Billard“ (steht im Video, aber nur in einem Satz) und „sie schlafen nicht jede Nacht im Motel“.
 - Danach hat der Nutzer die Hook-Regel festgelegt: Frage statt Antwort (Regel 2/3).
 - Videos mit eigener Rechnung (Roadtrip, Fässer) laufen gut. TikTok hat Videos wegen Originalität geboostet.
 - **Fehler, die nicht wieder passieren dürfen:**
@@ -151,3 +165,8 @@ Unsicher bleibt der Ziegenpreis (Hofladenpreis eines einzelnen Hofs) und der Kal
   - The Office: Kosten von Jims Streichen
   - Suits: Strafe für Mike Ross in Deutschland
   - Bereits gemacht bei HIMYM: Barneys Drink-Plan, Abende in der Bar, Wohnung (nur Kontaktbogen).
+- Themenvorschläge 07.12. (nach Analyse, noch nicht entschieden):
+  - Maxton Hall: Was kostet Rubys Oxford-Traum wirklich? Zum Start von Staffel 3 am 09.12., Zahlen schon in `output/maxton-treppenlift/research.md` (A6), nur Staffel 1/2.
+  - Supernatural als Kommentar-Antwort: Wie viele Billard-Spiele müsste Dean für ein Jahr Roadtrip gewinnen? (S1E8 „Bugs“), dabei den Einwand „nicht jede Nacht Motel“ aufgreifen.
+  - Modern Family als Kommentar-Antwort (@mr._nice_guy98): Wie viele Häuser müsste Phil als Makler verkaufen, um sein eigenes zu bezahlen?
+  - Gilmore Girls: Lorelais Kaffeekonsum (passt zum Winter).
