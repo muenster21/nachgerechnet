@@ -44,7 +44,12 @@ Was in **jedem** Video gleich ist:
 - **Sound-Logo** (Stempel-Schlag + kurzer Akzent).
 - **Hook:** Erstes Bild ohne Einblendung: Serienname, erkennbare Figur in Aktion und die überraschende Zahl als große Schrift (in den ersten 1,5 s), Suchsatz als Titel. Spruch aus der Serie optional (`SPRUECHE.md`).
 - **Serienmarke:** in den ersten Sekunden klein „Rechnung Nr. <n> · Serien in echt nachgerechnet“.
-- **Schluss:** Aufruf als Einblendung über dem Urteil-Stempel („Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>?“), keine eigene Endcard danach.
+- **Schluss (Regel 5):** Die Urteils-Szene läuft in drei Teilen, danach gibt es keine eigene Endcard.
+  1. Ab dem gesprochenen Aufruf eine Folgen-Einblendung mit Follower-Ziel („Folg mir · 🧮 174/500“), sie bleibt über dem Stempel stehen.
+  2. Dann knallt der Stempel mit der Endzahl ins Bild.
+  3. Zuletzt eine große Karte „JETZT DU: …? 👇“ in der Signaturfarbe, mindestens 1,5 s stehen lassen.
+- **Namensschild (Regel 18):** Beim ersten Auftritt einer Figur ein Schild „NAME · ROLLE“ in Versalien mit einem Balken in der Signaturfarbe, etwa 1,5 s, außerhalb der Sicherheitszone.
+- **Stufen-Label (Regel 17):** Kassenbon oder Zähler zeigt die Stufe („POSTEN 1“, „TAG 1 … 1 JAHR“), die Summe zählt bei jeder Stufe hoch.
 
 ## B4. Ganzer Bildschirm
 - Jede Szene bildfüllend bis zum Rand; nie leerer Einfarb-Hintergrund mit kleinem Element in der Mitte.
@@ -95,9 +100,22 @@ Was in **jedem** Video gleich ist:
 
 **Recherche (A1):** Serien-Fakten aus Fandom-Wikis mit Staffel/Folge; echte Daten (Mieten Stadtteil+Jahr, Gehälter, Inflation, Wechselkurse) aus offiziellen/seriösen Quellen. Alles in `output/<slug>/research.md` mit Link und Stand, klar getrennt in **Serien-Fakt / echte Daten / Schätzung**. Nie Fakten oder Zahlen erfinden.
 
-**Skript (A2):** etwa 140–160 Wörter, gesprochene Sprache, kurze Sätze, gerundete Zahlen, Schätzungen benennen. Aufbau: Hook mit Serie, Figur und überraschender Zahl (0–2 s, Spruch optional, siehe `SPRUECHE.md`) → was die Serie zeigt → reale Zahlen → Zwischenzahl bei 20–30 s → Rechnung (Annahmen aussprechen) → Urteil mit Aufruf als Auswahlfrage darüber. 62–70 s, immer über 60 s. Ob das Ergebnis vorne steht, regelt der Test in `UEBERGABE.md` Regel 3. Verbindliche Regeln: `UEBERGABE.md` Abschnitt 2. Anspielungen auf die Erzählweise erlaubt, keine längeren Originalzitate. 3 Hook-Varianten in `hooks.txt`, `script.md` mit Szenen-Markierungen.
+**Skript (A2):** etwa 140–160 Wörter, gesprochene Sprache, kurze Sätze, gerundete Zahlen, Schätzungen benennen. Aufbau:
+1. Hook mit Serie, Figur und überraschender Zahl (0–2 s). Der erste Satz spricht den Zuschauer an oder nennt Deutschland. Spruch optional, siehe `SPRUECHE.md`.
+2. Was die Serie zeigt, Figuren mit Namensschild.
+3. Rechnung in Stufen, die sich steigern (Annahmen aussprechen). Zwischenzahl bei 20–30 s. Die letzte Stufe holt die Zahl in den Alltag des Zuschauers.
+4. Aufruf vor der Endzahl.
+5. Endzahl mit Stempel.
+6. Kommentar-Aufgabe. 62–70 s, immer über 60 s. Ob das Ergebnis vorne steht, regelt der Test in `UEBERGABE.md` Regel 3. Verbindliche Regeln: `UEBERGABE.md` Abschnitt 2. Anspielungen auf die Erzählweise erlaubt, keine längeren Originalzitate. 3 Hook-Varianten in `hooks.txt`, `script.md` mit Szenen-Markierungen.
 
 **Stimme (A3):** ElevenLabs, Key aus `.env` (`ELEVENLABS_API_KEY`), Voice-ID in `config.json`, Wort-Zeitstempel für Untertitel und Animationen. Erzählweise lebendig, nicht monoton (`eleven_v4` mit Regieanweisungen).
 
 ## Output pro Video
-`output/<slug>/`: `video.mp4`, `script.md`, `hooks.txt`, `research.md`, `contact_sheet.png`, `caption.txt` (Zeile 1 Suchsatz + genau 5 Hashtags + Hinweis „Stimme KI-generiert“).
+`output/<slug>/`: `video.mp4`, `script.md`, `hooks.txt`, `research.md`, `contact_sheet.png`, `caption.txt`, Reihenfolge nach `UEBERGABE.md` Regel 6:
+1. „Schick das dem, der … 👇“
+2. Suchsatz
+3. Zahl mit Quelle
+4. „Ehrlich: …“
+5. Kommentar-Aufgabe
+6. genau 5 Hashtags
+7. Hinweis „Stimme KI-generiert“

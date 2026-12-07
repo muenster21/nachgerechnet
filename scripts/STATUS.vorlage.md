@@ -8,7 +8,10 @@
 | Länge | |
 | Testgruppe (Regel 3) | Test A: Ergebnis vorne / Test B: Frage |
 | Suchsatz (Regel 15) | |
-| Aufruf am Ende (Regel 5) | Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>? |
+| Aufruf vor der Endzahl (Regel 5) | Folg mir, dann rechne ich als Nächstes <Serie A> oder <Serie B>. |
+| Kommentar-Aufgabe am Schluss (Regel 5) | Jetzt du: …? (Lösung: …) |
+| Teilen-Zeile, Caption Zeile 1 (Regel 6) | Schick das dem, der … 👇 |
+| KI-Schalter beim Upload gesetzt (Regel 20) | ja / nein |
 
 ## Entscheidungen des Nutzers
 - <Datum>: …
@@ -37,11 +40,15 @@
 - Sicherungen: `*.v1.*` = …
 
 ## Zahlen nach dem Posten (TikTok Studio, nach 7 Tagen)
-| Plattform | Aufrufe | nach 5 s | nach 30 s | ganz gesehen | Follower | Follower pro 1.000 | Speichern + Teilen pro 1.000 |
-|---|---|---|---|---|---|---|---|
-| TikTok | | | | | | | |
-| Shorts | | | | | | | |
-| Reels | | | | | | | |
+Ziele: nach 5 s 60 %, nach 30 s 30 %, Teilen mindestens 10 pro 1.000. Zum Vergleich: Die Vorbilder liegen bei 4–27 Teilen pro 1.000, Maxton Hall bei 4 (`UEBERGABE.md` 6c).
+
+| Plattform | Aufrufe | nach 5 s | nach 30 s | ganz gesehen | Follower pro 1.000 | Teilen pro 1.000 | Speichern pro 1.000 | Kommentare |
+|---|---|---|---|---|---|---|---|---|
+| TikTok | | | | | | | | |
+| Shorts | | | | | | | | |
+| Reels | | | | | | | | |
+
+- Aufrufe nach 48 h: … Ab etwa 3.000 ist es ein Treffer: 2–3 Varianten binnen 72 h (Regel 19): …
 
 ## Offen / Ideen
 - …

@@ -15,15 +15,29 @@ Zusammenspiel der Dateien:
 ## 1. Kanal
 - TikTok, deutsch, Marke **„nachrechner“**, Konto **@nachrechner** (umbenannt am 01.12.2026; vorher @allwissendde, Marke „nachgerechnet“ war belegt). `config.json` → `channel_name` ist die einzige Quelle für Wasserzeichen und Endcard. Hashtag in neuen Captions: **#nachrechner**. Bereits gepostete Videos bleiben unverändert. Der Projektordner heißt weiter `nachgerechnet`.
 - Idee: Ein Video rechnet etwas aus einer Serie nach und prüft, ob es in echt möglich wäre. Zielgruppe 18–34, Serienfans ohne Finanzwissen. Der Ton ist locker, wie ein Kumpel, der zufällig BWL studiert.
-- Bio-Vorschlag (07.12., mit Suchwort „Serien“; ändert der Nutzer selbst in der App): „Serien in echt nachgerechnet: Geld, Physik, Recht 🧮 Schreib mir, was ich prüfen soll!“ Alter Vorschlag: „Wäre das in echt möglich? Ich rechne es nach 🧮 …“. Später evtl. Filme, Promis, Alltag.
+- Bio-Vorschlag (07.12., nach Vorbild-Analyse 6c, Regel 21; ändert der Nutzer selbst in der App, höchstens 80 Zeichen): „Serien in echt nachgerechnet 🧮 Schreib mir deine Serie 👇 Ziel: 174/500“ (Zähler wöchentlich anpassen). Vorheriger Vorschlag: „Serien in echt nachgerechnet: Geld, Physik, Recht 🧮 Schreib mir, was ich prüfen soll!“ Alter Vorschlag: „Wäre das in echt möglich? Ich rechne es nach 🧮 …“. Später evtl. Filme, Promis, Alltag.
 
 ## 2. Feste Regeln des Nutzers (nicht ohne Rückfrage ändern)
 1. **Mehrwert:** Jedes Thema rechnet etwas nach, das die Serie **nicht** selbst auflöst (Realismus-Check, Physik, Recht, echte Preise). Ideen aus Kommentaren aufgreifen und verkomplizierende Teile bewusst weglassen (das im Video sagen).
-2. **Hook = erstes Bild mit Serie, Figur und Zahl** (Nutzer 07.12.2026, ersetzt die Spruch-Pflicht vom 01.12.): Das erste Bild zeigt gleichzeitig den **Seriennamen**, eine **sofort erkennbare Figur** (typische Kleidung, Requisite, Ort) und die **überraschende Zahl** groß. Gesprochen und geschrieben zugleich, mitten in der Szene, ohne Einblenden. Der Seriennamen fällt im ersten Satz (Vorlage Maxton Hall: „Maxton Hall, in echt gerechnet: …“). Keine schockierten Fragen. **Ein Serienspruch ist nur noch optional:** nur wenn er die Serie in unter 1 s verrät und sein deutscher Wortlaut in `SPRUECHE.md` belegt ist; dann 2–3 Vorschläge machen. Markus spricht ihn in seiner normalen Stimme, echte Sprecher werden nicht nachgeahmt; Akzent-Tags wie `[French accent]` funktionieren bei Markus nicht (getestet 01.12.). Aussprache prüfen: Markus liest Fremdwörter oft falsch. Dann im Feld `tts` lautschriftlich schreiben (z. B. „Akkio“ für „Accio“), im Text und Bild bleibt die richtige Schreibweise; im Transkript das Wort vor `prepare` zurück auf die Schreibweise im Text setzen.
+2. **Hook = erstes Bild mit Serie, Figur und Zahl** (Nutzer 07.12.2026, ersetzt die Spruch-Pflicht vom 01.12.): Das erste Bild zeigt gleichzeitig den **Seriennamen**, eine **sofort erkennbare Figur** (typische Kleidung, Requisite, Ort) und die **überraschende Zahl** groß. Gesprochen und geschrieben zugleich, mitten in der Szene, ohne Einblenden. Der Seriennamen fällt im ersten Satz (Vorlage Maxton Hall: „Maxton Hall, in echt gerechnet: …“). **Derselbe erste Satz spricht den Zuschauer an („du“, „dein“) oder holt die Rechnung nach Deutschland („in Deutschland“, „in Euro“)** (Nutzer 07.12., Vorbild-Analyse 6c: alle sechs untersuchten Hits tun das, z. B. „Wenn jedes Auto in Deutschland ein BMW wird, hast du …“, „Dein Vorfahr war vielleicht …“). Beispiel: „Maxton Hall, in echt gerechnet: Wenn du dort hinwillst, zahlst du 64.035 Pfund im Jahr.“ Keine schockierten Fragen. **Ein Serienspruch ist nur noch optional:** nur wenn er die Serie in unter 1 s verrät und sein deutscher Wortlaut in `SPRUECHE.md` belegt ist; dann 2–3 Vorschläge machen. Markus spricht ihn in seiner normalen Stimme, echte Sprecher werden nicht nachgeahmt; Akzent-Tags wie `[French accent]` funktionieren bei Markus nicht (getestet 01.12.). Aussprache prüfen: Markus liest Fremdwörter oft falsch. Dann im Feld `tts` lautschriftlich schreiben (z. B. „Akkio“ für „Accio“), im Text und Bild bleibt die richtige Schreibweise; im Transkript das Wort vor `prepare` zurück auf die Schreibweise im Text setzen.
 3. **Antwort und Urteil grundsätzlich am Ende**, aber **Test ab 07.12.** (Nutzer): 3 Videos mit Ergebnis schon im Hook (Rechenweg als Spannung, Muster: „<Figur> bräuchte <Ergebnis>. So kommt die Zahl zustande.“) gegen 3 Videos mit Frage plus Zahl. Verglichen werden: Anteil nach 5 s und 30 s, ganz gesehen, Follower pro 1.000 Aufrufe. Die Gruppe jedes Videos steht in `STATUS.md` und in Abschnitt 7 (Spalte Thema: „Test A: Ergebnis vorne“ / „Test B: Frage“). Danach entscheidet der Nutzer über diese Regel. Hintergrund: Die frühen Ergebnis-Hooks hielten nach 5 s 59–63 %, Frage-Hooks 44–53 % (kleine Stichprobe). Ohne Ergebnis im Hook verrät der Hook auch über Chips nichts. **Jedes Video bekommt bei 20–30 s eine Zwischenzahl oder Wendung** („Und wir sind erst bei der Miete“), möglichst mit mitlaufendem Kassenbon oder Zähler.
 4. **Länge:** immer über 1 Minute, **Ziel 62–70 s wird streng eingehalten** (Nutzer 07.12.: die letzten Videos hatten 76–82 s; bei 60 s sind nur noch 7–9 % dabei). Text etwa 140–160 Wörter. Mitte straff: jede Szene bringt eine neue Zahl oder Wendung, nicht nur neue Bewegung.
-5. **Ende (Nutzer 07.12., ersetzt den festen Schlusssatz):** Der Aufruf läuft schon **über dem Urteils-Stempel**, kurz und als **konkrete Wahlfrage**: „Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>?“ (Serien aus Kommentarwünschen oder dem Themenplan). Danach sofort Schluss, kein Abspann. Wird mit dem Urteil zusammen vertont; `output/_snippets/end2.mp3` nur noch für alte Videos. Zusätzlich **früh im Video eine kleine Serienmarke** einblenden (bis etwa 5 s, z. B. „Rechnung Nr. 24 · Serien in echt nachgerechnet“).
-6. **Keine Musik** (außer auf Wunsch, dann in der App, −20 dB, unter 60 s). Caption: **erste Zeile = Suchsatz** (Regel 15), dann Frage, Emoji, **genau 5 spezifische Hashtags** (Serie, Figur, Thema, #serientok, #nachrechner; TikTok erlaubt seit 08/2025 höchstens 5) und der Hinweis „Stimme KI-generiert“.
+5. **Ende (Nutzer 07.12., ersetzt den festen Schlusssatz; am selben Tag nach der Vorbild-Analyse 6c neu geordnet):** Die Urteils-Szene hat drei kurze Teile, zusammen etwa 8 s, mit dem Urteil zusammen vertont. Danach sofort Schluss, kein Abspann.
+   1. **Aufruf direkt vor der Endzahl.** So hören ihn alle, die aufs Ergebnis warten. Vorbild ist @anigents (871.000 Aufrufe): „… also seid so gut und macht die 40K voll. Quagmire ist hiermit verurteilt zu 835 Jahren Haft.“ Der Aufruf nennt einen Nutzen oder ein Ziel. Muster: „Folg mir, dann rechne ich als Nächstes <Serie A> oder <Serie B>.“ (Serien aus Kommentarwünschen oder dem Themenplan) oder ehrlich mit Ziel: „Nur 2 von 1.000 Zuschauern folgen mir. Hilf mir zu den 500.“ Im Bild läuft ab hier die Folgen-Einblendung mit Follower-Ziel (z. B. „🧮 174/500“, Zahl beim Rendern aktuell eintragen).
+   2. **Endzahl mit Stempel**, also das Urteil.
+   3. **Letzter Satz: eine Aufgabe für die Kommentare**, die man mit einem Wort oder einer Zahl beantwortet. Sie steht groß im Bild („JETZT DU: …? 👇“) und wortgleich in der Caption. Drei Muster:
+      - Kleine Rechenaufgabe: „Jetzt du: <Aufgabe>?“. Die Lösung steht in `research.md`. Vorbild Oma-Prozent: 705 Kommentare, 69.000 Mal gespeichert.
+      - Entweder-oder: „<A> oder <B>?“. Vorbild BMW: „Upgrade oder Downgrade?“.
+      - Wunsch mit Belohnung: „Deine Serie war nicht dabei? Schreib sie in die Kommentare, vielleicht rechne ich sie als Nächstes.“ Vorbild Nachnamen Teil 3: 1.098 Kommentare.
+   Eine Entweder-oder-Frage nur einmal pro Schluss verwenden. `output/_snippets/end2.mp3` nur noch für alte Videos. Zusätzlich **früh im Video eine kleine Serienmarke** einblenden (bis etwa 5 s, z. B. „Rechnung Nr. 24 · Serien in echt nachgerechnet“).
+6. **Keine Musik** (außer auf Wunsch, dann in der App, −20 dB, unter 60 s). **Caption (Reihenfolge seit 07.12., Vorbild @alltagsbauplan mit 1,1 Mio.):**
+   1. **Teilen-Zeile:** „Schick das dem, der <…> 👇“, passend zur Serie, z. B. „Schick das dem, der Charlie Harper für pleite hält 👇“. Das Teilen ist unser größter Rückstand (6c).
+   2. **Suchsatz** (Regel 15).
+   3. 1–2 Sätze mit der wichtigsten Zahl und ihrer Quelle.
+   4. „Ehrlich: <größte Annahme>“. Das lädt zum Korrigieren in den Kommentaren ein.
+   5. Die Kommentar-Aufgabe vom Schluss (Regel 5) mit „👇“.
+   6. **Genau 5 spezifische Hashtags** (Serie, Figur, Thema, #serientok, #nachrechner; TikTok erlaubt seit 08/2025 höchstens 5).
+   7. Der Hinweis „Stimme KI-generiert“.
 7. **Freigaben:** Den Text vor dem Vertonen freigeben lassen, den Kontaktbogen vor dem finalen Render. Nur wenn der Nutzer ausdrücklich „ohne mich zu fragen“ sagt, autonom arbeiten.
 8. **Logik vor dem Vertonen prüfen** (Agent `skript-pruefer`). Grund: Das GoT-Video brauchte drei Fassungen.
 9. **Nach jedem Schritt committen und pushen** (Branch `feat/style-bible-und-pipeline`). API-Keys und Referenzvideo kommen nie ins Repo. Die private E-Mail-Adresse des Nutzers wird nie verwendet.
@@ -31,8 +45,19 @@ Zusammenspiel der Dateien:
 12. **Überraschende Zahl im Bild** beim Hook (Analyse 26.11.: Hooks mit Zahl hielten nach 5 s besser), z. B. „10 CENT IM JAHR“. Die Zahl muss überraschen oder einen Vergleich andeuten (z. B. ein Stapel Treppenlifte im Bild), ein reiner Preis reicht nicht (Maxton Hall hielt damit nur 48 % nach 5 s).
 13. Fremde, unversionierte Ordner im Projekt (`design-lab/`, `fonts/`, `nachgerechnet/`, `previews/`, `render.py`, `serien-video/`, `templates/`, `topics.json`) nicht anfassen.
 14. **Rechnungen im Bild müssen wörtlich stimmen** (Nutzer 26.11., nach Fehler „100 × 4.000 $ = 366.000 €“ auf der Karte): Umrechnungen immer mit sichtbarem Dollar-Schritt.
-15. **Suchsatz** (07.12.): Der Satz, den Leute suchen (aus der Autovervollständigung der TikTok-Suche, z. B. „Was verdient Charlie Harper“), steht gleich lautend gesprochen im ersten Satz, als Titel im ersten Bild und als erste Caption-Zeile.
+15. **Suchsatz** (07.12.): Der Satz, den Leute suchen (aus der Autovervollständigung der TikTok-Suche, z. B. „Was verdient Charlie Harper“), steht gleich lautend gesprochen im ersten Satz, als Titel im ersten Bild und als **zweite** Caption-Zeile. Zeile 1 ist seit 07.12. die Teilen-Zeile (Regel 6).
 16. **Auch auf YouTube Shorts und Instagram Reels** (Nutzer 07.12.): jedes Video zusätzlich als Originaldatei `video.mp4` (ohne TikTok-Wasserzeichen) mit eigener Caption, auf Instagram höchstens 5 Hashtags. Aufwand höchstens etwa 10 Minuten pro Video. TikTok bleibt Hauptkanal. Nach 4–6 Wochen Follower pro 1.000 Aufrufe je Plattform vergleichen.
+
+Regeln 17–21 kamen am 07.12. dazu. Der Nutzer wollte beim Rechnen bleiben und alles übernehmen, was die erfolgreichen Kanäle machen (Belege in 6c).
+
+17. **Stufen im Mittelteil:** Die Rechnung läuft in sichtbar nummerierten Stufen, die sich steigern, statt als ein Block, z. B. „Posten 1 … Posten 2 … Endsumme“ auf dem Kassenbon oder „Tag 1 … Woche 1 … ein Jahr“ beim Zähler. Vorbilder: BMW („Stunde 1 … Stunde 8 … Tag 3 … 1 Jahr“) und Oma („2. Runde … letzte Runde, aus dem echten Leben“). Jede Stufe bekommt ein konkretes, witziges Bild (BMW: „Die A7 ist eine verdammte Disco“). Die letzte Stufe holt die Zahl in den Alltag des Zuschauers, z. B. „Das sind 37 Jahre deiner Miete.“ Die Zwischenzahl bei 20–30 s (Regel 3) ist eine dieser Stufen.
+18. **Namensschild für Figuren:** Jede Figur bekommt beim ersten Auftritt ein Schild „NAME · ROLLE“ (z. B. „CHARLIE · JINGLE-AUTOR“). Vorbilder sind die Schilder für Oma und Max und „NIKLAS · PFLEGER“. Das hilft allen, die die Serie nicht kennen, und das Bild versteht man auch ohne Ton.
+19. **Treffer sofort ausbauen:** Holt ein Video innerhalb von 48 h mehr als etwa 3.000 Aufrufe (das Dreifache unseres Durchschnitts), dann folgen binnen 72 h 2–3 Varianten derselben Frage, mit anderen Serien oder als „Teil 2“. Jede Variante ist ein vollständiges Video, die Auflösung kommt nie erst im nächsten Teil.
+   - So machen es die Vorbilder: BMW → Audi 229.000, Mercedes 116.000, Porsche 53.000; Oma-Prozent → Rabatt, Großpackung, Wechselgeld; Nachnamen Teil 2–4.
+   - Teile ohne vorherigen Treffer bringen wenig (Puzzle-Reihe: 2.000–3.000).
+   - Diese Regel ergänzt das Folgevideo zur häufigsten Kommentarfrage (6a).
+20. **KI-Kennzeichnung beim Hochladen:** In TikTok den Schalter „KI-generierte Inhalte“ einschalten, der Hinweis in der Caption bleibt. Der BMW-Hit (855.000 Aufrufe) trägt dieses Label, ein Reichweitennachteil ist also nicht zu sehen.
+21. **Bio mit Versprechen, Aufforderung und Follower-Ziel:** Vorbilder sind „Schneller als jeder Rechner? Antwort → Kommis 👇“ (Oma), „Folgen nicht vergessen!“ (alltagsbauplan) und ein Zähler „1552/2000“ (snifftory). Die Bio ändert der Nutzer selbst in der App, Vorschlag in Abschnitt 1. Den Zähler etwa einmal pro Woche anpassen, passend zum Ziel im Aufruf (Regel 5).
 
 ## 3. Ablauf eines Videos (`/video <Serie> "<Frage>"`)
 Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzung liest nur diese Datei.
@@ -167,7 +192,55 @@ Anlass: Der Nutzer fand die Web-Recherche (6a) zu allgemein. Hier stehen Beobach
 
 **7. Was in TikTok Studio für uns noch fehlt:** „Von Follower*innen angesehen“ gibt es erst ab 1.000 Followern. „Ähnliche Creator*innen“ zeigt nur fremde KI-Kanäle ohne Bezug.
 
-**Vorschlag (vom Nutzer noch zu entscheiden):** Neue Reihe „Vor Gericht“ neben „Was kostet …“: Serien- und Filmfiguren nach deutschem Recht nachgerechnet. Der Strafzähler läuft mit, die Wendung ist § 54 StGB oder die Strafmündigkeit. Als Kommentarfrage vorher: „Schätz mal: wie viele Jahre?“. Caption-Zeile 1 mit „Schick das dem, der …“. Erste Kandidaten: Kevin – Allein zu Haus zum 24.12. (Kevin ist 8, also 0 Jahre; was droht Harry und Marv, und haftet die Mutter?), Jason und Lucia aus GTA 6 (Trend jetzt), Walter White (Dauerbrenner). Jede Strafe vom `rechercheur` mit Paragraf belegen lassen. Immer „keine Rechtsberatung“ in die Caption.
+**Entscheidung des Nutzers am 07.12.: kein eigenes Recht-Format.** Der Kanal bleibt bei Rechenthemen und übernimmt die Taktiken der erfolgreichen Kanäle (Abschnitt 6c, Regeln 5, 6, 17–21). Eine Strafe nach deutschem Recht bleibt als einzelnes Thema möglich, wenn dabei wirklich gerechnet wird (wie bei spn-knast). Der folgende Vorschlag ist damit abgelehnt und steht nur noch zur Nachverfolgung hier.
+
+**Abgelehnter Vorschlag:** Neue Reihe „Vor Gericht“ neben „Was kostet …“: Serien- und Filmfiguren nach deutschem Recht nachgerechnet. Der Strafzähler läuft mit, die Wendung ist § 54 StGB oder die Strafmündigkeit. Als Kommentarfrage vorher: „Schätz mal: wie viele Jahre?“. Caption-Zeile 1 mit „Schick das dem, der …“. Erste Kandidaten: Kevin – Allein zu Haus zum 24.12. (Kevin ist 8, also 0 Jahre; was droht Harry und Marv, und haftet die Mutter?), Jason und Lucia aus GTA 6 (Trend jetzt), Walter White (Dauerbrenner). Jede Strafe vom `rechercheur` mit Paragraf belegen lassen. Immer „keine Rechtsberatung“ in die Caption.
+
+### 6c. Vorbild-Analyse: Anfang, Mitte, Schluss (07.12.2026)
+**Quelle:** Der gesprochene Text stammt aus TikToks eigenen Untertiteln (automatische Spracherkennung), die Zahlen von den Videoseiten am 07.12. Die Auswertung mit Gemini scheiterte an Überlastung.
+
+Likes, Kommentare, Speichern und Teilen jeweils pro 1.000 Aufrufe:
+
+| Video | Aufrufe | Länge | Likes | Kommentare | Speichern | Teilen |
+|---|---|---|---|---|---|---|
+| @gerd.und.monika „Prozent im Kopf“ | 1,1 Mio. | 119 s | 84 | 0,6 | 63 | 26 |
+| @snifftorydeutschland „Jedes Auto ein BMW“ | 856.000 | 63 s | 82 | 0,5 | 7 | 27 |
+| @wieueberlebtman8 „Vorfahr Teil 3“ | 976.000 | 92 s | 48 | 1,1 | 5 | 18 |
+| @alltagsbauplan „Zaun“ | 1,1 Mio. | 79 s | 66 | 0,5 | 5 | 4 |
+| @anigents „Quagmire im Gefängnis“ | 871.000 | 146 s | 116 | 0,5 | 10 | 3 |
+| @verborgenewahrheit12 (AkteErde, KI-Stimme) „Reichste Kleinstadt“ | 313.000 | 74 s | 16 | 0,3 | 2 | 0,7 |
+| **wir: Maxton Hall** | 2.562 | 82 s | 92 | 0,4 | 12 | 4 |
+
+**Wichtigste Erkenntnis:** Pro Zuschauer schneidet unser Maxton-Video ähnlich gut ab wie die Hits, bei den Likes und beim Speichern sogar besser als die meisten. Es fehlt Reichweite, und beim Teilen liegen drei Vorbilder bei 18–27 pro 1.000, wir bei 4. Geteilt wird, was persönlich ist (dein Nachname, deine Automarke) oder nützt (Kopfrechen-Trick). Daraus folgen „du/dein/in Deutschland“ im ersten Satz (Regel 2), die Teilen-Zeile (Regel 6) und die letzte Stufe im Alltag des Zuschauers (Regel 17).
+
+**Anfang (gesprochen):**
+- Oma: „Wie alt warst du, als du gemerkt hast, das Prozentzeichen heißt einfach nur zwei Nullen streichen?“ Danach sofort das erste Beispiel.
+- BMW: „Wenn jedes Auto in Deutschland ein BMW wird, hast du BMW-Deutschland.“
+- Vorfahr: „Vogt. Dein Vorfahr war vielleicht der meistgehasste Mann im Dorf.“ Das Stichwort steht als Schild im ersten Bild.
+- Zaun: „Du hast dir ein Haus mit Garten gekauft.“
+- Quagmire: „Für wie lange müsste diese kranke Sau hier ins Gefängnis, wenn er das in Deutschland begangen hätte?“
+- AkteErde: „Die angeblich reichste Kleinstadt Deutschlands.“
+
+Alle sechs sprechen im ersten Satz den Zuschauer an oder nennen Deutschland.
+
+**Mitte:** Nummerierte Stufen, die sich steigern („Stunde 1 … Tag 3 … 1 Jahr“, „2. Runde … letzte Runde, aus dem echten Leben“). Jede Stufe hat ein konkretes, witziges Bild. Riesige Ein-Wort-Untertitel und Quellen im Bild haben alle; beides machen wir schon (STYLE_BIBLE B7 und Fakt-Karte).
+
+**Schluss (gesprochen):**
+- Quagmire: „Mir folgen immer nur noch 2 Prozent der Leute, die meine Videos schauen. Also seid so gut und macht die 40K voll. Quagmire ist hiermit verurteilt zu 835 Jahren Haft.“ Der Aufruf kommt vor der Endzahl und nennt Mühe, ehrliche Quote und Ziel.
+- Oma: „Folg mir, dann bist du schneller als jeder Taschenrechner. Jetzt du: 16 Prozent von 25?“ Der Aufruf nennt einen Nutzen, danach folgt eine Aufgabe; in der Caption steht „Antwort in die Kommentare! 👇“.
+- Vorfahr: „Er war nicht dabei? Schreib ihn in die Kommentare, vielleicht kommt er in Teil 4.“
+- BMW: „BMW-Deutschland: Upgrade oder Downgrade?“
+- Zaun: Pointe „Herzlichen Glückwunsch, du bist in Deutschland.“
+- AkteErde: Rätsel, der Ortsname ist das letzte Wort.
+
+Kein Hit endet mit einem bloßen „Folgt mir“. Daraus folgt Regel 5.
+
+**Takt:** Die Vorbilder posten 2–3 Videos am Tag und bauen Treffer sofort zu Reihen aus (Regel 19). Unser Ziel bleibt erst einmal 5–7 pro Woche (6a). Täglich wird realistisch, sobald die Vorlagen für Stufen, Namensschild und Schluss gebaut sind.
+
+**Bewusst nicht übernommen:**
+- Länge: Die Vorbilder laufen 63–146 s. Wir bleiben bei 62–70 s (Regel 4), weil unsere eigenen Videos über 70 s stark verloren haben. Längere Videos nur nach Rückfrage testen.
+- Feste Moderatorfigur oder Gesicht (Oma, @anigents mit Kamera): Der Nutzer hat am 07.12. gegen Markus als sichtbare Figur entschieden.
+- Ein reines Recht-Format (siehe 6b).
 
 ## 7. Videos (Serien-Format)
 Spalte „Gepostet“: Datum und Aufrufe laut TikTok Studio (Stand 26.11.2026). Zusätzlich gepostet: ein HIMYM-Video „Ted, Marshall & Co. sitzen fast jeden Abend …“ (17./18.11.). Die privaten „Folge 1–7 Die Reise“ (Weltall) stammen vom alten Konto.
@@ -206,7 +279,13 @@ Unsicher bleibt der Ziegenpreis (Hofladenpreis eines einzelnen Hofs) und der Kal
 Ältere Ordner im **Slide-Format** (`air-berlin`, `check24`, `discounter`, `doener`, `kinoticket`, `lego-*`, `netflix-*`, `ryanair`, `schlecker`, `vinted`) gehören zu einem früheren Erklär-Format (Übersicht in `output/GEGENCHECK.md`).
 
 ## 8. Offen
-- **Technik für die neuen Regeln (beim nächsten Video bauen):** Aufruf als Einblendung über der Urteils-Szene (Regel 5), kleine Serienmarke mit laufender Nummer in den ersten Sekunden, mitlaufender Kassenbon oder Zähler für die Zwischenzahl (Regel 3). Untertitel und Sicherheitszone beachten.
+- **Technik für die neuen Regeln (beim nächsten Video bauen):**
+  - Urteils-Szene in drei Teilen (Regel 5): Folgen-Einblendung mit Follower-Ziel ab dem Aufruf, Stempel mit Endzahl, große Karte „JETZT DU: …? 👇“.
+  - Namensschild „NAME · ROLLE“ (Regel 18).
+  - Stufen-Label am Kassenbon oder Zähler (Regel 17).
+  - Kleine Serienmarke mit laufender Nummer in den ersten Sekunden.
+  - Untertitel und Sicherheitszone beachten.
+- **Nutzer in der App:** Bio ändern (Vorschlag in Abschnitt 1, Regel 21). Beim nächsten Upload den Schalter „KI-generierte Inhalte“ setzen (Regel 20).
 - **Shorts und Reels:** Der Nutzer legt die Konten an (Name möglichst „nachrechner“); danach Upload-Ablauf hier eintragen.
 - Neuer Kanalname (siehe Abschnitt 1).
 - Kooperations-Mediamappe: bauen, sobald neuer Name, Kooperations-E-Mail (nicht die private) sowie Follower- und Aufrufzahlen da sind. Werbung muss gekennzeichnet werden. Preise nicht öffentlich nennen (interne Orientierung: Integration etwa 10–25 € pro 1.000 erwartete Aufrufe, eigenes Erklärvideo ab etwa 400–1.000 €).
