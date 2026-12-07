@@ -1,15 +1,15 @@
 ---
-description: Fertiges Hochkant-Video (62–70 s, Erzählerstimme aus dem Off) zu den Finanzen einer Serienfigur. Aufruf: /video <Serie> "<Frage>"
-argument-hint: <Serie> "<Frage>"
+description: Fertiges Hochkant-Video (62–70 s, Erzählerstimme aus dem Off), das etwas aus einer Serie, einem Film oder einem Videospiel in echt nachrechnet. Aufruf: /video <Serie|Film|Spiel> "<Frage>"
+argument-hint: <Serie|Film|Spiel> "<Frage>"
 ---
 
-Erzeuge ein Video für den Kanal nachrechner. Argumente: `$ARGUMENTS` (erstes Wort = Serie, Rest = Frage). Lies zuerst `UEBERGABE.md`, dann `STYLE_BIBLE.md` und `README.md`. Starte jedes Video in einer neuen Sitzung. Lege sofort `output/<slug>/STATUS.md` nach `scripts/STATUS.vorlage.md` an und aktualisiere es nach **jedem** Schritt (Stand, Entscheidungen des Nutzers mit Datum, freigegebener Text, Zahlen, IDs). Slug: kurz, klein, Bindestriche (z. B. `himym-wohnung`). Ausgabe in `output/<slug>/`.
+Erzeuge ein Video für den Kanal nachrechner. Argumente: `$ARGUMENTS` (erstes Wort = Serie, Film oder Spiel, Rest = Frage). Wo unten „Serie“ steht, gilt dasselbe für Film und Spiel. Lies zuerst `UEBERGABE.md`, dann `STYLE_BIBLE.md` und `README.md`. Starte jedes Video in einer neuen Sitzung. Lege sofort `output/<slug>/STATUS.md` nach `scripts/STATUS.vorlage.md` an und aktualisiere es nach **jedem** Schritt (Stand, Entscheidungen des Nutzers mit Datum, freigegebener Text, Zahlen, IDs). Slug: kurz, klein, Bindestriche (z. B. `himym-wohnung`). Ausgabe in `output/<slug>/`.
 
-Zielgruppe 18–30, Serienfans ohne Finanzwissen. Ton: locker, witzig, wie ein Kumpel, der zufällig BWL studiert. **Es gibt keine Erzählerfigur:** der Erzähler ist nur die Stimme; die Szene zeigt immer, worüber gerade gesprochen wird, mit den Serienfiguren als Darstellern.
+Zielgruppe 18–34, Serien-, Film- und Gamingfans ohne Finanzwissen. Ton: locker, witzig, wie ein Kumpel, der zufällig BWL studiert. **Es gibt keine Erzählerfigur:** der Erzähler ist nur die Stimme; die Szene zeigt immer, worüber gerade gesprochen wird, mit den Serienfiguren als Darstellern.
 
 ## 1. Recherche → `output/<slug>/research.md`
 Übergib die Recherche an den Agenten **`rechercheur`** (Serie, Frage, Slug). Nimm nur seine Zusammenfassung in diese Sitzung und lies `research.md` bei Bedarf gezielt. Die Regeln unten gelten für ihn und für Nachrecherchen.
-- Serien-Fakten aus Fandom-Wikis mit Staffel/Folge. WebFetch auf Fandom liefert oft HTTP 402 → MediaWiki-API: `curl -sS -A "Mozilla/5.0" "https://<wiki>.fandom.com/api.php?action=parse&page=<Seite>&prop=wikitext&format=json&formatversion=2"`.
+- Serien-Fakten aus Fandom-Wikis mit Staffel/Folge (Film: Szene oder Minute; Spiel: Mission oder Kapitel und Spielversion). WebFetch auf Fandom liefert oft HTTP 402 → MediaWiki-API: `curl -sS -A "Mozilla/5.0" "https://<wiki>.fandom.com/api.php?action=parse&page=<Seite>&prop=wikitext&format=json&formatversion=2"`.
 - Echte Daten: Mieten (Stadtteil + Jahr), Gehälter (BLS OES / Destatis), Inflation (BLS CPI-API), Wechselkurse (EZB-API). Seiten, die automatische Abrufe blocken (z. B. bls.gov), im eingebauten Browser lesen.
 - Strikt trennen: **Serien-Fakt / echte Daten / Schätzung (mit Herleitung)**, jeweils mit Link und Stand. Nie Fakten oder Zahlen erfinden.
 

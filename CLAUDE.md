@@ -3,6 +3,7 @@
 **Zuerst `UEBERGABE.md` lesen.** Dort stehen alle Regeln, Stimme, Ablauf, Videoliste und offene Punkte. Vor dem Ende jeder Sitzung `UEBERGABE.md` und `output/<slug>/STATUS.md` aktualisieren, dann committen und pushen.
 
 Das Wichtigste in Kürze:
+- Sortiment (seit 07.12.): Serien, Filme und Videospiele, alles, was man in echt nachrechnen kann. Wo unten „Serie“ steht, gilt dasselbe für Film und Spiel.
 - Hook (seit 07.12.):
   - Der erste Satz nennt die Serie und spricht den Zuschauer an („du“, „dein“) oder holt die Rechnung nach Deutschland.
   - Das erste Bild zeigt Serie, Figur und eine überraschende Zahl.

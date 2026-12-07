@@ -14,8 +14,8 @@ Zusammenspiel der Dateien:
 
 ## 1. Kanal
 - TikTok, deutsch, Marke **„nachrechner“**, Konto **@nachrechner** (umbenannt am 01.12.2026; vorher @allwissendde, Marke „nachgerechnet“ war belegt). `config.json` → `channel_name` ist die einzige Quelle für Wasserzeichen und Endcard. Hashtag in neuen Captions: **#nachrechner**. Bereits gepostete Videos bleiben unverändert. Der Projektordner heißt weiter `nachgerechnet`.
-- Idee: Ein Video rechnet etwas aus einer Serie nach und prüft, ob es in echt möglich wäre. Zielgruppe 18–34, Serienfans ohne Finanzwissen. Der Ton ist locker, wie ein Kumpel, der zufällig BWL studiert.
-- **Bio (seit 07.12. gesetzt, Claude hat sie auf Wunsch des Nutzers in TikTok unter „Profil bearbeiten“ geändert, höchstens 80 Zeichen):** „Serien in echt nachgerechnet 🧮 / Schreib mir deine Serie 👇 / Ziel: 174/500“ (drei Zeilen; den Zähler etwa wöchentlich anpassen). Nach dem Speichern zeigt TikTok die neue Bio erst nach einigen Sekunden. Vorheriger Vorschlag: „Serien in echt nachgerechnet: Geld, Physik, Recht 🧮 Schreib mir, was ich prüfen soll!“ Alter Vorschlag: „Wäre das in echt möglich? Ich rechne es nach 🧮 …“. Später evtl. Filme, Promis, Alltag.
+- Idee: Ein Video rechnet etwas aus einer Serie, einem Film oder einem Videospiel nach und prüft, ob es in echt möglich wäre. **Sortiment seit 07.12. (Nutzer): alles, was man in echt nachrechnen kann**, also Serien, Filme und Games gleichberechtigt. Wo in diesen Regeln „Serie“ steht, gilt dasselbe für Film und Spiel: Titel statt Serienname, Szene oder Minute statt Staffel/Folge, beim Spiel Mission oder Kapitel und der Spielstand (Version/Patch). Zielgruppe 18–34, Serien-, Film- und Gamingfans ohne Finanzwissen. Der Ton ist locker, wie ein Kumpel, der zufällig BWL studiert.
+- **Bio (seit 07.12. abends, Claude hat sie auf Wunsch des Nutzers in TikTok unter „Profil bearbeiten“ geändert, höchstens 80 Zeichen, TikTok zählt Emojis doppelt):** „Serien, Filme & Games in echt nachgerechnet 🧮 / Wünsch dir was 👇 / Ziel: 175/500“ (drei Zeilen, 78/80; den Zähler etwa wöchentlich anpassen). Davor am selben Tag: „Serien in echt nachgerechnet 🧮 / Schreib mir deine Serie 👇 / Ziel: 174/500“. Die Bio lässt sich per JavaScript setzen (nativer `value`-Setter der Textarea plus `input`-Event), dann „Speichern“. Nach dem Speichern zeigt TikTok die neue Bio erst nach einigen Sekunden. Vorheriger Vorschlag: „Serien in echt nachgerechnet: Geld, Physik, Recht 🧮 Schreib mir, was ich prüfen soll!“ Alter Vorschlag: „Wäre das in echt möglich? Ich rechne es nach 🧮 …“. Später evtl. Promis, Alltag.
 
 ## 2. Feste Regeln des Nutzers (nicht ohne Rückfrage ändern)
 1. **Mehrwert:** Jedes Thema rechnet etwas nach, das die Serie **nicht** selbst auflöst (Realismus-Check, Physik, Recht, echte Preise). Ideen aus Kommentaren aufgreifen und verkomplizierende Teile bewusst weglassen (das im Video sagen).
@@ -36,12 +36,12 @@ Zusammenspiel der Dateien:
    3. 1–2 Sätze mit der wichtigsten Zahl und ihrer Quelle.
    4. „Ehrlich: <größte Annahme>“. Das lädt zum Korrigieren in den Kommentaren ein.
    5. Die Kommentar-Aufgabe vom Schluss (Regel 5) mit „👇“.
-   6. **Genau 5 spezifische Hashtags** (Serie, Figur, Thema, #serientok, #nachrechner; TikTok erlaubt seit 08/2025 höchstens 5).
+   6. **Genau 5 spezifische Hashtags** (Serie, Figur, Thema, #serientok, #nachrechner; bei Filmen #filmtok, bei Spielen #gamingtok statt #serientok; TikTok erlaubt seit 08/2025 höchstens 5).
    7. Der Hinweis „Stimme KI-generiert“.
 7. **Freigaben:** Den Text vor dem Vertonen freigeben lassen, den Kontaktbogen vor dem finalen Render. Nur wenn der Nutzer ausdrücklich „ohne mich zu fragen“ sagt, autonom arbeiten.
 8. **Logik vor dem Vertonen prüfen** (Agent `skript-pruefer`). Grund: Das GoT-Video brauchte drei Fassungen.
 9. **Nach jedem Schritt committen und pushen** (Branch `feat/style-bible-und-pipeline`). API-Keys und Referenzvideo kommen nie ins Repo. Die private E-Mail-Adresse des Nutzers wird nie verwendet.
-11. **Zeitlos plus Anlass** (Entscheidung 26.11.2026, erweitert 07.12.): Serien, die bis heute viel geschaut werden, bevorzugt mit Anlass (neue Staffel, Finale, TV-Ausstrahlung, Jahreszeit, Weihnachten). Keine Serien, deren Hype vorbei ist (deshalb wurden Prison Break und Haus des Geldes 2 verworfen), und keine reinen Hype-Serien ohne Geldfrage. **Filme sind mit Anlass als Ausnahme erlaubt** (z. B. Kevin – Allein zu Haus zur Ausstrahlung am 24.12.).
+11. **Zeitlos plus Anlass** (Entscheidung 26.11.2026, erweitert 07.12.): Serien, die bis heute viel geschaut werden, bevorzugt mit Anlass (neue Staffel, Finale, TV-Ausstrahlung, Jahreszeit, Weihnachten). Keine Serien, deren Hype vorbei ist (deshalb wurden Prison Break und Haus des Geldes 2 verworfen), und keine reinen Hype-Serien ohne Geldfrage. Seit 07.12. abends gehören **Filme und Videospiele gleichberechtigt** dazu (Nutzer: „alles, was man so in echt rechnen kann“). Auch hier gilt: bekannt und bis heute gespielt oder geschaut, am besten mit Anlass (TV-Ausstrahlung, Release, Update, Jahreszeit).
 12. **Überraschende Zahl im Bild** beim Hook (Analyse 26.11.: Hooks mit Zahl hielten nach 5 s besser), z. B. „10 CENT IM JAHR“. Die Zahl muss überraschen oder einen Vergleich andeuten (z. B. ein Stapel Treppenlifte im Bild), ein reiner Preis reicht nicht (Maxton Hall hielt damit nur 48 % nach 5 s).
 13. Fremde, unversionierte Ordner im Projekt (`design-lab/`, `fonts/`, `nachgerechnet/`, `previews/`, `render.py`, `serien-video/`, `templates/`, `topics.json`) nicht anfassen.
 14. **Rechnungen im Bild müssen wörtlich stimmen** (Nutzer 26.11., nach Fehler „100 × 4.000 $ = 366.000 €“ auf der Karte): Umrechnungen immer mit sichtbarem Dollar-Schritt.
@@ -284,9 +284,15 @@ Unsicher bleibt der Ziegenpreis (Hofladenpreis eines einzelnen Hofs) und der Kal
 
 ## 8. Offen
 - Technik für die neuen Regeln: am 07.12. gebaut (Urteil in drei Teilen, Namensschild, Stufen-Labels, Serienmarke), siehe Abschnitt 5. Offen: Untertitel liegen oft auf Clarks Körper oder Gesicht (bild-pruefer 07.12.); Figuren in Szenen mit Untertiteln höher oder seitlich stellen.
-- Bio ist geändert (07.12.). Den Zähler „Ziel: 174/500“ etwa wöchentlich anpassen.
+- Bio ist geändert (07.12. abends: Serien, Filme & Games, siehe Abschnitt 1). Den Zähler „Ziel: 175/500“ etwa wöchentlich anpassen.
 - **Adventskalender-Idee des Nutzers (07.12.):** Weihnachtsvideos bis 24.12. als „Türchen“. Eine Marke im Bild wollte der Nutzer beim Bescherung-Video nicht; die Idee bleibt offen (z. B. nur in der Caption oder als eigene Reihe).
-- **Shorts und Reels:** Der Nutzer legt die Konten an (Name möglichst „nachrechner“); danach Upload-Ablauf hier eintragen.
+- **Shorts und Reels, Vorschlag für den 08.12. (Nutzer: „machen wir morgen“, Vorgehen noch nicht entschieden):**
+  - Der Nutzer legt die Konten an (Name „nachrechner“), Passwörter und Bestätigungscodes macht er selbst. Instagram als Creator-Konto, damit man Reels planen kann.
+  - Alle 17 fertigen Videos in einer Sitzung hochladen, aber nicht alle sofort veröffentlichen: zum Start 3 live, damit das Profil nicht leer ist (Supernatural Roadtrip, Charlie Harper, Schöne Bescherung wegen Weihnachten). Den Rest planen, eins pro Tag gegen 18 Uhr, die stärksten TikTok-Videos zuerst. Weihnachts- und Maxton-Hall-Videos vor dem 24.12.
+  - Immer `video.mp4` (ohne Wasserzeichen) hochladen, nicht `upload.mp4`. Nicht hochladen: `pb-tattoo`, `mh-gold`, `showcase`.
+  - Eigene Caption je Plattform: YouTube mit dem Suchsatz als Titel und #shorts, Instagram mit höchstens 5 Hashtags. Den Hinweis „Stimme KI-generiert“ behalten, auf beiden Plattformen das KI-Label setzen, falls angeboten.
+  - Achtung: `bescherung-lichter` zeigt am Ende „🧮 174/500“, das ist die TikTok-Follower-Zahl. Auf YouTube und Instagram stimmt sie nicht. Entweder hinnehmen oder dieses Video ohne Zähler neu rendern (nur Render, keine neue Vertonung).
+  - Danach den Upload-Ablauf hier eintragen.
 - Neuer Kanalname (siehe Abschnitt 1).
 - Kooperations-Mediamappe: bauen, sobald neuer Name, Kooperations-E-Mail (nicht die private) sowie Follower- und Aufrufzahlen da sind. Werbung muss gekennzeichnet werden. Preise nicht öffentlich nennen (interne Orientierung: Integration etwa 10–25 € pro 1.000 erwartete Aufrufe, eigenes Erklärvideo ab etwa 400–1.000 €).
 - Monetarisierung: Creator Rewards ab 10.000 Follower. Finanzguru-Partnerprogramm erst mit mehr Reichweite.
@@ -301,6 +307,14 @@ Unsicher bleibt der Ziegenpreis (Hofladenpreis eines einzelnen Hofs) und der Kal
   - The Office: Kosten von Jims Streichen
   - Suits: Strafe für Mike Ross in Deutschland
   - Bereits gemacht bei HIMYM: Barneys Drink-Plan, Abende in der Bar, Wohnung (nur Kontaktbogen).
+- Themenvorschläge Filme und Games (07.12. abends, nach der Erweiterung des Sortiments, noch nicht entschieden; alle Zahlen vorher vom `rechercheur` belegen lassen):
+  - Minecraft: Was wäre Steves Diamantrüstung in echt wert?
+  - Animal Crossing: Tom Nooks Hauskredit gegen einen echten Bankkredit
+  - GTA VI: Was kostet das Leben in Vice City gegen echte Mieten in Miami? (zweites Video nach `gta6-kap1`)
+  - EA FC Ultimate Team: Was kostet ein Top-Team, wenn man es aus Packs zieht? (mit den offiziellen Pack-Wahrscheinlichkeiten)
+  - Herr der Ringe: Wie weit laufen Frodo und Sam, und wie viel Proviant bräuchten sie?
+  - Avengers: Was kostet der Schaden der Schlacht um New York in Euro?
+  - Titanic: Was kosten Jacks Ticket und Roses Kabine heute?
 - Themenvorschläge 07.12. (nach Analyse, noch nicht entschieden):
   - Maxton Hall: Was kostet Rubys Oxford-Traum wirklich? Zum Start von Staffel 3 am 09.12., Zahlen schon in `output/maxton-treppenlift/research.md` (A6), nur Staffel 1/2.
   - Supernatural als Kommentar-Antwort: Wie viele Billard-Spiele müsste Dean für ein Jahr Roadtrip gewinnen? (S1E8 „Bugs“), dabei den Einwand „nicht jede Nacht Motel“ aufgreifen.
