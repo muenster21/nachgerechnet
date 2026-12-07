@@ -497,4 +497,18 @@ export const LOOKS: Record<string, Look> = {
     bodyW: 128, heightScale: 1.0, sleeves: "long", brows: "#4A3828",
     stubble: true, mustache: "#5A4636",
   },
+  clark: {
+    skin: "#F1C29C", skinShade: "#DDA67E",
+    hair: { color: "#5A3A22", style: "ted" },
+    top: { kind: "sweater", color: "#B3262E", accent: "#F4F0E4" },
+    pants: "#4A4F66", shoes: "#3A2A20",
+    bodyW: 128, heightScale: 1.06, sleeves: "long", brows: "#4A2E18",
+  },
+  ellen: {
+    skin: "#F2CDAE", skinShade: "#DDB08E",
+    hair: { color: "#9A6A3E", style: "long" },
+    top: { kind: "sweater", color: "#2F6B4B", accent: "#F4F0E4" },
+    pants: "#3A3A44", shoes: "#2A1E16",
+    bodyW: 108, heightScale: 0.96, sleeves: "long", brows: "#6A4428",
+  },
 };

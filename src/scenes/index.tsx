@@ -1,5 +1,5 @@
 import React from "react";
-import { Chip, Dim, FactCardUI, HookText } from "../components/Overlays";
+import { Chip, Dim, FactCardUI, HookText, NameTag } from "../components/Overlays";
 import { CompareScene } from "./CompareScene";
 import { DataScene } from "./DataScene";
 import { EndScene } from "./EndScene";
@@ -14,6 +14,7 @@ const LocationScene: React.FC<{ s: any }> = ({ s }) => (
     <Stage spec={s.stage ?? {}} />
     {s.hook && <HookText {...s.hook} />}
     {(s.chips ?? []).map((c: any, i: number) => <Chip key={i} {...c} />)}
+    {(s.tags ?? []).map((t: any, i: number) => <NameTag key={"t" + i} {...t} />)}
   </>
 );
 

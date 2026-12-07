@@ -1,9 +1,10 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Camera, Layer } from "../components/Camera";
-import { Chip, Title } from "../components/Overlays";
+import { Chip, Dim, NameTag, Title } from "../components/Overlays";
+import { Stage, StageSpec } from "./Stage";
 import { Sfx } from "../components/Sfx";
-import { DollarIcon, DotIcon, G, HouseIcon, MoneyStack, PersonIcon, BeerIcon, LiftIcon, Coin, shade } from "../assets";
+import { DollarIcon, DotIcon, G, HouseIcon, MoneyStack, PersonIcon, BeerIcon, LiftIcon, BulbIcon, Coin, shade } from "../assets";
 import { fmtDE, rand, useCountUp, usePop, useProgress, useScene } from "../lib/anim";
 import { BRAND, FONT_DISPLAY, FONT_TEXT, LINE } from "../lib/theme";
 import { Backdrop } from "./locations";
@@ -11,10 +12,15 @@ import { Backdrop } from "./locations";
 type Cue = number | string;
 type DataSpec = {
   kind: "dots" | "bars" | "podium" | "scale" | "money";
+  stage?: StageSpec;
+  tags?: { name: string; role?: string; at?: Cue; until?: Cue; top?: number; left?: number; rot?: number }[];
   title?: string;
   /** dots: Raster aus total Punkten, davon filled farbig. */
-  dots?: { total: number; filled: number; icon?: "dot" | "person" | "dollar" | "beer" | "lift"; cols?: number; unit?: string; at?: Cue; color?: string; label?: string; labelTop?: number };
+  dots?: { total: number; filled: number; icon?: "dot" | "person" | "dollar" | "beer" | "lift" | "bulb"; cols?: number; unit?: string; at?: Cue; color?: string; label?: string; labelTop?: number; cell?: number; y0?: number };
   bars?: { label: string; value: number; display?: string; color?: string; at?: Cue }[];
+  /** Balken: obere Kante der ersten Zeile und Zeilenhöhe (Standard 560 / bis 290). */
+  barsTop?: number;
+  barH?: number;
   podium?: { label: string; value: string; color?: string; at?: Cue; icon?: string }[];
   scale?: { left: { label: string; value: number; display: string }; right: { label: string; value: number; display: string }; at?: Cue };
   money?: { label: string; n: number; display?: string; at?: Cue }[];
@@ -31,11 +37,11 @@ const Dots: React.FC<{ d: NonNullable<DataSpec["dots"]> }> = ({ d }) => {
   const start = cue(d.at, 6);
   const cols = d.cols ?? 20;
   const rows = Math.ceil(d.total / cols);
-  const cell = Math.min(860 / cols, 800 / rows);
+  const cell = d.cell ?? Math.min(860 / cols, 800 / rows);
   const x0 = (1080 - 150 - cols * cell) / 2 + 60;
-  const y0 = 640;
+  const y0 = d.y0 ?? 640;
   const filledNow = Math.round(useCountUp(0, d.filled, start, 40));
-  const Icon: React.FC<any> = d.icon === "person" ? PersonIcon : d.icon === "dollar" ? DollarIcon : d.icon === "beer" ? BeerIcon : d.icon === "lift" ? LiftIcon : DotIcon;
+  const Icon: React.FC<any> = d.icon === "person" ? PersonIcon : d.icon === "dollar" ? DollarIcon : d.icon === "beer" ? BeerIcon : d.icon === "lift" ? LiftIcon : d.icon === "bulb" ? BulbIcon : DotIcon;
   const color = d.color ?? BRAND.signature;
   return (
     <g>
@@ -54,7 +60,7 @@ const Dots: React.FC<{ d: NonNullable<DataSpec["dots"]> }> = ({ d }) => {
 };
 
 /** --- Balken --- */
-const Bars: React.FC<{ bars: NonNullable<DataSpec["bars"]> }> = ({ bars }) => {
+const Bars: React.FC<{ bars: NonNullable<DataSpec["bars"]>; top?: number; h?: number }> = ({ bars, top = 560, h }) => {
   const cue = useCue();
   const frame = useCurrentFrame();
   const max = Math.max(...bars.map((b) => b.value));
@@ -64,13 +70,13 @@ const Bars: React.FC<{ bars: NonNullable<DataSpec["bars"]> }> = ({ bars }) => {
         const st = cue(b.at, 8 + i * 14);
         const p = interpolate(frame, [st, st + 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
         const e = 1 - Math.pow(1 - p, 3);
-        const rowH = Math.min(290, 720 / bars.length);
-        const y = 560 + i * (rowH + 30);
+        const rowH = h ?? Math.min(290, 720 / bars.length);
+        const y = top + i * (rowH + 30);
         const w = (760 * b.value) / max * e;
         const col = b.color ?? [BRAND.signature, "#FF6B6B", "#4FB3C8", "#8BD17C"][i % 4];
         return (
           <g key={i}>
-            <rect x="60" y={y} width="840" height={rowH} rx="22" fill="#0E1330" opacity=".6" stroke={LINE} strokeWidth="4" />
+            <rect x="60" y={y} width="840" height={rowH} rx="22" fill="#0E1330" opacity=".85" stroke={LINE} strokeWidth="4" />
             <rect x="64" y={y + 4} width={Math.max(0, w - 8)} height={rowH - 8} rx="18" fill={col} stroke={LINE} strokeWidth="4" />
             <text x="92" y={y + Math.min(78, rowH * 0.3)} fontFamily={FONT_DISPLAY} fontSize={Math.min(54, rowH * 0.22)} fill="#fff" stroke={LINE} strokeWidth="9" paintOrder="stroke">{b.label}</text>
             <text x="880" y={y + rowH - Math.min(46, rowH * 0.2)} textAnchor="end" fontFamily={FONT_DISPLAY} fontSize={Math.min(110, rowH * 0.42)} fill="#fff" stroke={LINE} strokeWidth="12" paintOrder="stroke" opacity={e}>{b.display ?? fmtDE(b.value * e)}</text>
@@ -186,11 +192,13 @@ export const DataScene: React.FC<{ s: DataSpec }> = ({ s }) => {
   const cue = useCue();
   return (
     <>
+      {s.stage && <Stage spec={s.stage} />}
+      {s.stage && <Dim amount={0.5} />}
       <Camera push={0.045}>
-        <Layer depth={0.4}><Backdrop /></Layer>
+        {!s.stage && <Layer depth={0.4}><Backdrop /></Layer>}
         <Layer depth={1}>
           {s.kind === "dots" && s.dots && <Dots d={s.dots} />}
-          {s.kind === "bars" && s.bars && <Bars bars={s.bars} />}
+          {s.kind === "bars" && s.bars && <Bars bars={s.bars} top={s.barsTop} h={s.barH} />}
           {s.kind === "podium" && s.podium && <Podium items={s.podium} />}
           {s.kind === "scale" && s.scale && <Scale s={s.scale} />}
           {s.kind === "money" && s.money && <Money items={s.money} />}
@@ -202,6 +210,7 @@ export const DataScene: React.FC<{ s: DataSpec }> = ({ s }) => {
       {s.kind === "dots" && s.dots?.label && (
         <div style={{ position: "absolute", left: 60, right: 150, top: s.dots.labelTop ?? 1465, textAlign: "center", fontFamily: FONT_DISPLAY, fontSize: 84, color: BRAND.signature, WebkitTextStroke: `12px ${BRAND.ink}`, paintOrder: "stroke fill" }}>{s.dots.label}</div>
       )}
+      {(s.tags ?? []).map((t, i) => <NameTag key={"t" + i} {...t} />)}
     </>
   );
 };

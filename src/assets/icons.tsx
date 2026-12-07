@@ -58,3 +58,13 @@ export const LiftIcon: React.FC<A & { color?: string }> = ({ color = "#3E8FC0", 
     <path d="M-2 -21 V-8 M-14 -6 H10" stroke="#1C1830" strokeWidth="4" strokeLinecap="round" />
   </g></G>
 );
+
+/** Lichterketten-Lämpchen (Glühlampe mit Fassung, leuchtend) */
+export const BulbIcon: React.FC<A & { color?: string }> = ({ color = "#FFD36B", ...a }) => (
+  <G {...a}><g transform="scale(.62)">
+    <circle cx="0" cy="-40" r="30" fill={color} opacity=".28" />
+    <path d="M0 -72 C16 -60 18 -38 10 -24 H-10 C-18 -38 -16 -60 0 -72Z" fill={color} {...thin} />
+    <rect x="-10" y="-24" width="20" height="16" rx="3" fill="#3E7A3A" {...thin} />
+    <path d="M-4 -60 Q-8 -48 -4 -36" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" />
+  </g></G>
+);

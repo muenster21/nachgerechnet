@@ -1,6 +1,8 @@
 import React from "react";
 import { A, G, sw, thin, shade } from "./base";
 import { BRAND } from "../lib/theme";
+import { useCurrentFrame } from "remotion";
+import { useScene } from "../lib/anim";
 
 /* Alle Objekte: Ursprung unten Mitte, Größe in „Rig-Einheiten“ (Bierkrug ≈ 110 hoch). */
 
@@ -676,3 +678,49 @@ export const WheelchairBack: React.FC<A & { color?: string }> = ({ color = "#3A6
     <rect x="-130" y="-276" width="260" height="30" rx="10" fill={shade(color, -0.2)} {...sw} />
   </G>
 );
+
+/* ================= Schöne Bescherung ================= */
+/** Sicherungskasten (deutsche Bauart, Tür offen): zwei Reihen Leitungsschutzschalter; „AUSSEN B16“ fliegt ab `tripAt` (Wort oder Frame) raus. */
+export const FuseBox: React.FC<A & { tripAt?: string | number }> = ({ tripAt, ...a }) => {
+  const f = useCurrentFrame();
+  const { at } = useScene();
+  const t = tripAt === undefined ? Infinity : typeof tripAt === "number" ? tripAt : at(tripAt, 0);
+  const k = f - t;
+  const tripped = k >= 0;
+  return (
+    <G {...a}>
+      {/* Gehäuse */}
+      <rect x="-200" y="-560" width="400" height="560" rx="18" fill="#E4E6EA" {...sw} />
+      <rect x="-176" y="-536" width="352" height="512" rx="10" fill="#C9CDD4" {...thin} />
+      {/* Tür, aufgeklappt nach rechts */}
+      <path d="M200 -560 L300 -520 V-40 L200 0Z" fill="#D6D9DE" {...sw} />
+      {[0, 1].map((r) => (
+        <g key={r}>
+          <rect x="-160" y={-480 + r * 230} width="320" height="170" fill="#9AA0AA" {...thin} />
+          {Array.from({ length: 6 }, (_, i) => {
+            const x = -146 + i * 50;
+            const hot = r === 0 && i === 2;
+            const down = hot && tripped;
+            return (
+              <g key={i}>
+                <rect x={x} y={-470 + r * 230} width="44" height="150" rx="4" fill="#F4F4F2" {...thin} />
+                <rect x={x + 12} y={(down ? -400 : -440) + r * 230} width="20" height="40" rx="4" fill={down ? "#D62839" : hot ? "#3A6EA5" : "#2A2A3A"} />
+                <text x={x + 22} y={-340 + r * 230} textAnchor="middle" fontFamily="Anton" fontSize="18" fill="#1C1830">B16</text>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      {/* Beschriftung des Außenkreises */}
+      <g transform="translate(-24 -530)">
+        <rect x="-70" y="-36" width="140" height="40" rx="6" fill={tripped ? "#D62839" : "#FFD23F"} {...thin} />
+        <text x="0" y="-7" textAnchor="middle" fontFamily="Anton" fontSize="28" fill={tripped ? "#fff" : "#1C1830"}>AUSSEN</text>
+      </g>
+      {/* Funken beim Auslösen */}
+      {k >= 0 && k < 14 && Array.from({ length: 8 }, (_, i) => {
+        const ang = (i / 8) * Math.PI * 2, d = 30 + k * 9;
+        return <path key={i} d={`M${-24 + Math.cos(ang) * d * 0.5} ${-420 + Math.sin(ang) * d * 0.5} L${-24 + Math.cos(ang) * d} ${-420 + Math.sin(ang) * d}`} stroke="#FFD23F" strokeWidth="8" strokeLinecap="round" opacity={1 - k / 14} />;
+      })}
+    </G>
+  );
+};

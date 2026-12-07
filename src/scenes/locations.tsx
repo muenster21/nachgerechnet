@@ -1,6 +1,6 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
-import { useVideo } from "../lib/anim";
+import { useScene, useVideo } from "../lib/anim";
 import { H, W } from "../lib/theme";
 import {
   Armchair, BarCounter, BottleShelf, Bookshelf, Brownstone, CoffeeTable, FloorBoards, Frame, Highrise, Hydrant, Lamp, Mirror, Moon, NeonSign,
@@ -1248,7 +1248,147 @@ const MaxtonHall: Loc = {
   Fore: () => <g />,
 };
 
-export const LOCATIONS: Record<string, Loc> = { krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
+
+/* ================= Schöne Bescherung ================= */
+/** Punkte in gleichem Abstand entlang einer Linienfolge (für Lichterketten). */
+const alongPath = (pts: [number, number][], gap: number) => {
+  const out: [number, number][] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const len = Math.hypot(x2 - x1, y2 - y1), n = Math.max(1, Math.round(len / gap));
+    for (let k = 0; k < n; k++) out.push([x1 + ((x2 - x1) * k) / n, y1 + ((y2 - y1) * k) / n]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+};
+const rectPath = (x: number, y: number, w: number, h: number): [number, number][] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+const BULB_COLS = ["#FFE7A3", "#FFF4D6", "#FFD36B", "#FF6B5E", "#7FD0FF", "#8EE08A"];
+
+/** Schaltzustand der Lichter in der aktuellen Szene: Szenenfeld `lightsOn` (Wort/Frame, ab dann an; fehlt = immer an) und `lightsOff` (ab dann aus). */
+function useLights() {
+  const { index, at } = useScene();
+  const v = useVideo();
+  const f = useCurrentFrame();
+  const sc: any = v.scenes[index] ?? {};
+  const cue = (c: any) => (typeof c === "number" ? c : at(c, 0));
+  const onAt = sc.lightsOn === undefined ? -999 : sc.lightsOn === false ? Infinity : cue(sc.lightsOn);
+  const offAt = sc.lightsOff === undefined ? Infinity : cue(sc.lightsOff);
+  if (f >= offAt) { const k = f - offAt; return k < 8 && k % 3 === 0 ? 0.6 : 0; }
+  if (f < onAt) return 0;
+  const k = f - onAt;
+  if (k < 14) return [0, 1, 0, 0.3, 1, 1, 0, 1][k % 8] ?? 1; // Flackern beim Einstecken
+  return 1;
+}
+
+const GRIS = {
+  roof: [[110, 820], [540, 470], [970, 820]] as [number, number][],
+  eave: [[60, 830], [1020, 830]] as [number, number][],
+  wins: [[170, 900, 190, 210], [445, 900, 190, 210], [720, 900, 190, 210], [170, 1170, 190, 200], [720, 1170, 190, 200]] as [number, number, number, number][],
+  door: [445, 1160, 190, 260] as [number, number, number, number],
+};
+
+const GriswoldBulbs: React.FC<{ on: number }> = ({ on }) => {
+  const f = useCurrentFrame();
+  const lines: [number, number][][] = [
+    GRIS.roof, GRIS.eave,
+    [[80, 830], [80, 1420]], [[1000, 830], [1000, 1420]],
+    ...GRIS.wins.map(([x, y, w, h]) => rectPath(x - 14, y - 14, w + 28, h + 28)),
+    rectPath(GRIS.door[0] - 16, GRIS.door[1] - 16, GRIS.door[2] + 32, GRIS.door[3] + 16),
+    [[540, 470], [540, 820]], [[320, 650], [320, 830]], [[760, 650], [760, 830]],
+  ];
+  const pts = lines.flatMap((l) => alongPath(l, 24));
+  return (
+    <g>
+      {on > 0 && <ellipse cx="540" cy="980" rx="720" ry="640" fill="url(#grGlow)" opacity={on} />}
+      {pts.map(([x, y], i) => {
+        const c = BULB_COLS[i % BULB_COLS.length];
+        const tw = 0.7 + 0.3 * Math.sin(f / 5 + i * 1.7);
+        return (
+          <g key={i}>
+            {on > 0 && <circle cx={x} cy={y} r="15" fill={c} opacity={0.28 * on * tw} />}
+            <circle cx={x} cy={y} r="6.5" fill={on > 0 ? c : "#4A4E5E"} stroke="#1C1830" strokeWidth="2" opacity={on > 0 ? 0.6 + 0.4 * tw : 1} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Vorstadthaus der Griswolds bei Nacht im Schnee, mit Lichterketten (eigene Zeichnung, kein Filmbild). */
+const Griswold: Loc = {
+  floorY: 1680,
+  Back: () => {
+    const f = useCurrentFrame();
+    const on = useLights();
+    return (
+      <g>
+        <defs>
+          <radialGradient id="grGlow"><stop offset="0" stopColor="#FFD98A" stopOpacity=".55" /><stop offset="1" stopColor="#FFD98A" stopOpacity="0" /></radialGradient>
+        </defs>
+        <Gradient id="grSky" a="#0B1030" b="#2B3A6E" y2={1300} />
+        {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={(i * 263) % 1080} cy={(i * 131) % 440 + 20} r={i % 5 === 0 ? 3.5 : 2} fill="#fff" opacity={0.4 + 0.4 * Math.sin(f / 9 + i)} />)}
+        <circle cx="900" cy="230" r="70" fill="#F4F0E4" opacity=".9" />
+        {/* Nachbarhäuser */}
+        <rect x="-120" y="1010" width="200" height="420" fill="#2A3150" stroke="#1C1830" strokeWidth="5" />
+        <rect x="1010" y="1000" width="200" height="430" fill="#2A3150" stroke="#1C1830" strokeWidth="5" />
+        {/* Haus */}
+        <rect x="80" y="820" width="920" height="600" fill={on > 0 ? "#6E5A4E" : "#3C3448"} stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M80 ${850 + i * 48} H1000`} stroke="#1C1830" strokeOpacity=".18" strokeWidth="4" />)}
+        <path d="M60 830 L540 450 L1020 830Z" fill="#2E2A3E" stroke="#1C1830" strokeWidth="6" />
+        <path d="M90 812 L540 462 L990 812 L970 822 L540 490 L110 822Z" fill="#F4F6FA" />
+        {GRIS.wins.map(([x, y, w, h], i) => (
+          <g key={i}>
+            <rect x={x} y={y} width={w} height={h} fill={on > 0 ? "#F6C870" : "#1E2440"} stroke="#1C1830" strokeWidth="6" />
+            <path d={`M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}`} stroke="#1C1830" strokeWidth="4" />
+            <rect x={x - 12} y={y + h} width={w + 24} height="16" fill="#F4F6FA" stroke="#1C1830" strokeWidth="4" />
+          </g>
+        ))}
+        <rect x={GRIS.door[0]} y={GRIS.door[1]} width={GRIS.door[2]} height={GRIS.door[3]} fill="#6A2A2A" stroke="#1C1830" strokeWidth="6" />
+        <circle cx={GRIS.door[0] + GRIS.door[2] / 2} cy={GRIS.door[1] + 90} r="46" fill="none" stroke="#3E7A3A" strokeWidth="18" />
+        <circle cx={GRIS.door[0] + GRIS.door[2] - 34} cy={GRIS.door[1] + 150} r="8" fill="#E8C47A" />
+        <GriswoldBulbs on={on} />
+        {/* Schnee am Boden */}
+        <rect x="-80" y="1420" width={W + 160} height={H - 1400} fill={on > 0 ? "#E8ECF6" : "#9AA4C0"} stroke="#1C1830" strokeWidth="5" />
+        <path d={`M-80 1440 Q200 1400 420 1440 T900 1430 T${W + 80} 1440`} fill="none" stroke="#fff" strokeWidth="10" opacity=".7" />
+        <path d={`M440 1420 L380 ${H + 20} H700 L640 1420Z`} fill={on > 0 ? "#C9CFDC" : "#7A84A0"} />
+      </g>
+    );
+  },
+  Mid: () => {
+    const on = useLights();
+    const f = useCurrentFrame();
+    return (
+      <g>
+        {/* Büsche mit Lichtern */}
+        {[150, 930].map((x, j) => (
+          <g key={x}>
+            <ellipse cx={x} cy="1440" rx="130" ry="70" fill="#24402E" stroke="#1C1830" strokeWidth="6" />
+            <path d={`M${x - 120} 1440 Q${x} 1350 ${x + 120} 1440`} fill="#F4F6FA" opacity=".85" />
+            {Array.from({ length: 14 }, (_, i) => {
+              const a = (i / 14) * Math.PI, bx = x + Math.cos(a) * 110, by = 1450 - Math.sin(a) * 55;
+              const c = BULB_COLS[(i + j) % BULB_COLS.length];
+              return <circle key={i} cx={bx} cy={by} r="7" fill={on > 0 ? c : "#4A4E5E"} stroke="#1C1830" strokeWidth="2" opacity={on > 0 ? 0.7 + 0.3 * Math.sin(f / 4 + i) : 1} />;
+            })}
+          </g>
+        ))}
+      </g>
+    );
+  },
+  Fore: () => {
+    const f = useCurrentFrame();
+    return (
+      <g>
+        {Array.from({ length: 46 }, (_, i) => {
+          const x = (i * 197 + Math.sin((f + i * 30) / 30) * 40) % 1160 - 40;
+          const y = ((f * (2 + (i % 4)) + i * 211) % 2000) - 60;
+          return <circle key={i} cx={x} cy={y} r={3 + (i % 3) * 2} fill="#fff" opacity=".85" />;
+        })}
+      </g>
+    );
+  },
+};
+
+export const LOCATIONS: Record<string, Loc> = { griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {

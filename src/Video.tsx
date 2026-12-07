@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useVideoConfig } from "remotion";
 import { SceneFrame } from "./components/SceneFrame";
 import { Subtitles } from "./components/Subtitles";
+import { SeriesMark } from "./components/Overlays";
 import { SceneCtx, VideoCtx, makeTiming } from "./lib/anim";
 import { FONT_DISPLAY, FONT_TEXT } from "./lib/theme";
 import type { VideoSpec } from "./lib/types";
@@ -52,6 +53,7 @@ export const NachgerechnetVideo: React.FC<{ spec: VideoSpec | null }> = ({ spec 
             </Sequence>
           );
         })}
+        {spec.mark && <SeriesMark {...spec.mark} />}
         <Subtitles />
         {spec.audio && <Audio src={staticFile(spec.audio)} />}
       </AbsoluteFill>

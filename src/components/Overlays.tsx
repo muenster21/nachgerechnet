@@ -86,3 +86,30 @@ export const Title: React.FC<{ text: string; at?: Cue; top?: number; align?: "le
     <div style={{ position: "absolute", left: 60, right: 150, top, textAlign: align, fontFamily: FONT_DISPLAY, fontSize: 96, lineHeight: 1.05, textTransform: "uppercase", color: "#fff", WebkitTextStroke: `14px ${BRAND.ink}`, paintOrder: "stroke fill", opacity: p, transform: `translateY(${(1 - p) * 30}px)`, zIndex: 15 }}>{text}</div>
   );
 };
+
+/** Namensschild beim ersten Auftritt einer Figur (Regel 18): „NAME · ROLLE“. */
+export const NameTag: React.FC<{ name: string; role?: string; at?: Cue; until?: Cue; top?: number; left?: number; rot?: number }> = ({ name, role, at, until, top = 380, left = 70, rot = -2 }) => {
+  const cue = useCue();
+  const frame = useCurrentFrame();
+  const start = cue(at, 0);
+  const end = until !== undefined ? cue(until) : Infinity;
+  const p = usePop(start, 12);
+  if (frame < start || frame >= end) return null;
+  return (
+    <div style={{ position: "absolute", left, top, transform: `scale(${Math.min(1.05, p)}) rotate(${rot}deg)`, transformOrigin: "left center", opacity: Math.min(1, p * 2), display: "flex", alignItems: "stretch", border: `5px solid ${BRAND.ink}`, borderRadius: 16, overflow: "hidden", boxShadow: "6px 8px 0 rgba(28,24,48,.5)", zIndex: 17 }}>
+      <div style={{ background: BRAND.signature, color: BRAND.ink, fontFamily: FONT_DISPLAY, fontSize: 58, letterSpacing: 2, padding: "2px 22px", lineHeight: 1.15 }}>{name}</div>
+      {role && <div style={{ background: "#FFF8EA", color: BRAND.ink, fontFamily: FONT_TEXT, fontWeight: 900, fontSize: 38, padding: "0 24px", display: "flex", alignItems: "center", borderLeft: `5px solid ${BRAND.ink}` }}>{role}</div>}
+    </div>
+  );
+};
+
+/** Kleine Serienmarke in den ersten Sekunden (z. B. „🧮 RECHNUNG NR. 17“ oder „🎄 TÜRCHEN 8“). */
+export const SeriesMark: React.FC<{ text: string; until?: number; top?: number }> = ({ text, until = 105, top = 262 }) => {
+  const frame = useCurrentFrame();
+  const p = usePop(4, 12);
+  if (frame >= until) return null;
+  const out = interpolate(frame, [until - 10, until], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 60, top, transform: `scale(${Math.min(1.04, p)}) rotate(-2deg)`, transformOrigin: "left center", opacity: Math.min(1, p * 2) * out, background: BRAND.ink, color: "#fff", border: `4px solid ${BRAND.signature}`, borderRadius: 14, fontFamily: FONT_DISPLAY, fontSize: 40, letterSpacing: 2, padding: "2px 20px", zIndex: 45 }}>{text}</div>
+  );
+};

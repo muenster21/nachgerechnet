@@ -53,7 +53,7 @@ if (args.includes("--estimate")) {
 }
 
 const spec = {
-  slug, title: sc.title, brand: cfg.brand, channel: cfg.channel_name, video: cfg.video, style, audio,
+  slug, title: sc.title, brand: cfg.brand, channel: cfg.channel_name, video: cfg.video, style, audio, mark: sc.mark ?? null,
   scenes: sc.scenes.map(({ tts, ...s }) => s), words,
 };
 fs.writeFileSync(path.join(build, "spec.json"), JSON.stringify(spec));

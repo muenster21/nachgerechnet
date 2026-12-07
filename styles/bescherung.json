@@ -1,0 +1,9 @@
+{
+  "series": "Schöne Bescherung",
+  "slug": "bescherung",
+  "mood": "Verschneite US-Vorstadt bei Nacht, Haus voller Lichterketten; warmes Gelb gegen tiefes Nachtblau",
+  "palette": { "skyTop": "#0B1030", "skyBottom": "#2B3A6E", "accent": "#FFD36B" },
+  "characters": { "clark": "clark", "ellen": "ellen" },
+  "locations": ["griswold"],
+  "notes": "Film (Ausnahme mit Anlass Weihnachten, Regel 11). Keine Filmbilder, Logos, Titelschrift oder Originalmusik im Video. Figuren als eigene, vereinfachte Karikaturen. Kein deutscher Synchron-Wortlaut belegt, darum keine Zitate."
+}

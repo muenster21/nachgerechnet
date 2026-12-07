@@ -32,4 +32,6 @@ export type VideoSpec = {
   words: Word[];
   /** Pfad relativ zu assets/ (staticFile) */
   audio: string | null;
+  /** Kleine Serienmarke in den ersten Sekunden (Frames) */
+  mark?: { text: string; until?: number; top?: number } | null;
 };
