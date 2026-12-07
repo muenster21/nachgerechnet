@@ -42,8 +42,9 @@ Was in **jedem** Video gleich ist:
 - **Untertitel-Design** (B7).
 - **Urteil-Stempel** („REALISTISCH“ / „KNAPP“ / „UNMÖGLICH“) mit Sound-Logo.
 - **Sound-Logo** (Stempel-Schlag + kurzer Akzent).
-- **Hook:** Spruch aus der Serie (siehe `SPRUECHE.md`), dazu die überraschende Zahl in den ersten 1,5 s als große Schrift über der Szene (Serienfiguren in Aktion).
-- **Endcard (letzte 2 s):** „Welche Serie als Nächstes? 👇“ + Kanalname.
+- **Hook:** Erstes Bild ohne Einblendung: Serienname, erkennbare Figur in Aktion und die überraschende Zahl als große Schrift (in den ersten 1,5 s), Suchsatz als Titel. Spruch aus der Serie optional (`SPRUECHE.md`).
+- **Serienmarke:** in den ersten Sekunden klein „Rechnung Nr. <n> · Serien in echt nachgerechnet“.
+- **Schluss:** Aufruf als Einblendung über dem Urteil-Stempel („Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>?“), keine eigene Endcard danach.
 
 ## B4. Ganzer Bildschirm
 - Jede Szene bildfüllend bis zum Rand; nie leerer Einfarb-Hintergrund mit kleinem Element in der Mitte.
@@ -94,9 +95,9 @@ Was in **jedem** Video gleich ist:
 
 **Recherche (A1):** Serien-Fakten aus Fandom-Wikis mit Staffel/Folge; echte Daten (Mieten Stadtteil+Jahr, Gehälter, Inflation, Wechselkurse) aus offiziellen/seriösen Quellen. Alles in `output/<slug>/research.md` mit Link und Stand, klar getrennt in **Serien-Fakt / echte Daten / Schätzung**. Nie Fakten oder Zahlen erfinden.
 
-**Skript (A2):** 150–220 Wörter, gesprochene Sprache, kurze Sätze, gerundete Zahlen, Schätzungen benennen. Aufbau: Hook als Spruch aus der Serie plus ruhiger Satz zum Thema mit Zahl im Bild (0–2 s, verrät nichts, siehe `SPRUECHE.md`) → was die Serie zeigt → reale Zahlen → Rechnung (Annahmen aussprechen) → Urteil (erst hier die Antwort) → „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“. Immer über 60 s. Verbindliche Regeln: `UEBERGABE.md` Abschnitt 2. Anspielungen auf die Erzählweise erlaubt, keine längeren Originalzitate. 3 Hook-Varianten in `hooks.txt`, `script.md` mit Szenen-Markierungen.
+**Skript (A2):** etwa 140–160 Wörter, gesprochene Sprache, kurze Sätze, gerundete Zahlen, Schätzungen benennen. Aufbau: Hook mit Serie, Figur und überraschender Zahl (0–2 s, Spruch optional, siehe `SPRUECHE.md`) → was die Serie zeigt → reale Zahlen → Zwischenzahl bei 20–30 s → Rechnung (Annahmen aussprechen) → Urteil mit Aufruf als Auswahlfrage darüber. 62–70 s, immer über 60 s. Ob das Ergebnis vorne steht, regelt der Test in `UEBERGABE.md` Regel 3. Verbindliche Regeln: `UEBERGABE.md` Abschnitt 2. Anspielungen auf die Erzählweise erlaubt, keine längeren Originalzitate. 3 Hook-Varianten in `hooks.txt`, `script.md` mit Szenen-Markierungen.
 
 **Stimme (A3):** ElevenLabs, Key aus `.env` (`ELEVENLABS_API_KEY`), Voice-ID in `config.json`, Wort-Zeitstempel für Untertitel und Animationen. Erzählweise lebendig, nicht monoton (`eleven_v4` mit Regieanweisungen).
 
 ## Output pro Video
-`output/<slug>/`: `video.mp4`, `script.md`, `hooks.txt`, `research.md`, `contact_sheet.png`, `caption.txt` (Caption + 3–5 Hashtags + Hinweis „Stimme KI-generiert“).
+`output/<slug>/`: `video.mp4`, `script.md`, `hooks.txt`, `research.md`, `contact_sheet.png`, `caption.txt` (Zeile 1 Suchsatz + genau 5 Hashtags + Hinweis „Stimme KI-generiert“).

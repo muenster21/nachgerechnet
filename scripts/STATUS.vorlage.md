@@ -6,6 +6,9 @@
 | Stand | Recherche / Skript / Text freigegeben / Kontaktbogen freigegeben / vertont / gerendert / gepostet |
 | Letzte Änderung | <Datum> |
 | Länge | |
+| Testgruppe (Regel 3) | Test A: Ergebnis vorne / Test B: Frage |
+| Suchsatz (Regel 15) | |
+| Aufruf am Ende (Regel 5) | Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>? |
 
 ## Entscheidungen des Nutzers
 - <Datum>: …
@@ -32,6 +35,13 @@
 ## Dateien
 - Hochladen: `video.mp4` + `caption.txt` (+ `cover.png`)
 - Sicherungen: `*.v1.*` = …
+
+## Zahlen nach dem Posten (TikTok Studio, nach 7 Tagen)
+| Plattform | Aufrufe | nach 5 s | nach 30 s | ganz gesehen | Follower | Follower pro 1.000 | Speichern + Teilen pro 1.000 |
+|---|---|---|---|---|---|---|---|
+| TikTok | | | | | | | |
+| Shorts | | | | | | | |
+| Reels | | | | | | | |
 
 ## Offen / Ideen
 - …

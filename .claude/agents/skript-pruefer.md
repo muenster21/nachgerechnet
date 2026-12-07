@@ -19,11 +19,11 @@ Lies `UEBERGABE.md` (Regeln) und aus `output/<slug>/`: `scenes.json`, `script.md
 6. Steht jede Zahl so in `research.md`, mit Quelle?
 
 **Kanalregeln**
-7. Der Hook beginnt mit einem kurzen Spruch aus der Serie, dessen deutscher Wortlaut in `SPRUECHE.md` (Abschnitt „Geprüft“) belegt ist, danach ein ruhiger Satz zum Thema. Keine schockierte Frage. Er verrät weder Antwort noch Ergebnis und enthält keine Chips, die das Ergebnis verraten.
-8. Die Antwort kommt erst im Urteil am Ende.
+7. Hook (Regel 2): Der erste Satz nennt den Seriennamen, und im ersten Bild stehen Serie, eine erkennbare Figur und die überraschende Zahl, gesprochen und geschrieben zugleich. Die Zahl überrascht oder deutet einen Vergleich an, ein bloßer Preis reicht nicht (Regel 12). Der Suchsatz steht wortgleich im ersten gesprochenen Satz, im Titel im ersten Bild und in Zeile 1 von `caption.txt` (Regel 15). Ein Spruch aus der Serie ist erlaubt, aber nicht Pflicht; wenn, dann kurz und mit deutschem Wortlaut in `SPRUECHE.md` (Abschnitt „Geprüft“). Keine schockierte Frage.
+8. Antwort (Regel 3): Steht in `STATUS.md` „Test A: Ergebnis vorne“, darf der Hook das Ergebnis nennen, das Video erklärt dann den Rechenweg. Sonst („Test B: Frage“ oder keine Angabe) kommt die Antwort erst im Urteil am Ende, und der Hook verrät sie weder im Text noch auf Chips. In beiden Fällen bringt Sekunde 20–30 eine Zwischenzahl oder Wendung.
 9. Bietet das Video echten Mehrwert, also nichts, was die Serie selbst auflöst?
-10. Das Ende lautet: „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“
-11. Hat der Text etwa 150–220 Wörter, sodass das Video sicher über 60 s und möglichst unter 75 s dauert? Ist die Mitte straff, ohne Abschnitte, die nichts zur Rechnung beitragen?
+10. Ende (Regel 5): Der Aufruf läuft über dem Urteil als Auswahlfrage, Muster „Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>?“, und ist Teil der gesprochenen Urteils-Szene. Danach endet das Video sofort, keine eigene Schluss-Szene mit dem alten Satz.
+11. Länge (Regel 4): Hat der Text etwa 140–160 Wörter, sodass das Video 62–70 s dauert (sicher über 60 s)? Bringt jede Szene eine neue Zahl oder Wendung, ohne Abschnitte, die nichts zur Rechnung beitragen?
 12. Passt jedes `at`-Wort in `scenes.json` genau zu einem Wort im Szenentext?
 13. Jede Rechnung, die im Bild steht (Fakt-Karte, Beleg, Vergleich), muss für sich wörtlich stimmen. Wird umgerechnet (Dollar → Euro), steht der Dollar-Zwischenschritt sichtbar da. Nie „100 × 4.000 $“ direkt neben „366.000 €“. Prüfe dazu jede Zahl in `fact`, `lines`, `total`, `left`/`right` von `scenes.json` mit dem Taschenrechner.
 

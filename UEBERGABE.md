@@ -15,22 +15,24 @@ Zusammenspiel der Dateien:
 ## 1. Kanal
 - TikTok, deutsch, Marke **„nachrechner“**, Konto **@nachrechner** (umbenannt am 01.12.2026; vorher @allwissendde, Marke „nachgerechnet“ war belegt). `config.json` → `channel_name` ist die einzige Quelle für Wasserzeichen und Endcard. Hashtag in neuen Captions: **#nachrechner**. Bereits gepostete Videos bleiben unverändert. Der Projektordner heißt weiter `nachgerechnet`.
 - Idee: Ein Video rechnet etwas aus einer Serie nach und prüft, ob es in echt möglich wäre. Zielgruppe 18–34, Serienfans ohne Finanzwissen. Der Ton ist locker, wie ein Kumpel, der zufällig BWL studiert.
-- Bio-Vorschlag (flexibel, falls es später über Serien hinausgeht): „Wäre das in echt möglich? Ich rechne es nach 🧮 Schreib mir, was ich prüfen soll!“ Danach kommen Filme, Promis, Alltag.
+- Bio-Vorschlag (07.12., mit Suchwort „Serien“; ändert der Nutzer selbst in der App): „Serien in echt nachgerechnet: Geld, Physik, Recht 🧮 Schreib mir, was ich prüfen soll!“ Alter Vorschlag: „Wäre das in echt möglich? Ich rechne es nach 🧮 …“. Später evtl. Filme, Promis, Alltag.
 
 ## 2. Feste Regeln des Nutzers (nicht ohne Rückfrage ändern)
 1. **Mehrwert:** Jedes Thema rechnet etwas nach, das die Serie **nicht** selbst auflöst (Realismus-Check, Physik, Recht, echte Preise). Ideen aus Kommentaren aufgreifen und verkomplizierende Teile bewusst weglassen (das im Video sagen).
-2. **Hook = Spruch aus der Serie** (Nutzer 01.12.2026, ersetzt die schockierte Frage): Sekunde 0–1 ein kurzer, passender Spruch, z. B. „Accio Gold!“ (HP) oder „Alles klar, Kinder?“ (SpongeBob). Danach ein ruhiger Satz zum Thema, die überraschende Zahl steht groß im Bild. Vor jeder Folge 2–3 Spruch-Vorschläge machen, deren deutscher Wortlaut belegt ist (Liste mit Quellen: `SPRUECHE.md`). Markus spricht den Spruch in seiner normalen Stimme, echte Sprecher werden nicht nachgeahmt. Akzent-Tags wie `[French accent]` funktionieren bei Markus nicht (getestet 01.12.), also nur Sprüche wählen, die ohne fremde Stimme wirken. Aussprache prüfen: Markus liest Fremdwörter oft falsch. Dann im Feld `tts` lautschriftlich schreiben (z. B. „Akkio“ für „Accio“), im Text und Bild bleibt die richtige Schreibweise; im Transkript das Wort vor `prepare` zurück auf die Schreibweise im Text setzen. Der Hook verrät **keine** Antwort, auch nicht über Chips.
-3. **Antwort und Urteil erst am Ende.** Supernatural Teil 2 verriet die Antwort vorne, dadurch gab es keinen Grund dranzubleiben.
-4. **Länge:** immer über 1 Minute (Creator Rewards), Mitte straff. Die Mitte verliert laut Analyse am meisten. Ziel sind etwa 62–70 s.
-5. **Ende, freundlich betont:** „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“ Fertige Vertonung: `output/_snippets/end2.mp3` + `end2.json`.
-6. **Keine Musik.** Caption mit 3–5 Hashtags und dem Hinweis „Stimme KI-generiert“.
+2. **Hook = erstes Bild mit Serie, Figur und Zahl** (Nutzer 07.12.2026, ersetzt die Spruch-Pflicht vom 01.12.): Das erste Bild zeigt gleichzeitig den **Seriennamen**, eine **sofort erkennbare Figur** (typische Kleidung, Requisite, Ort) und die **überraschende Zahl** groß. Gesprochen und geschrieben zugleich, mitten in der Szene, ohne Einblenden. Der Seriennamen fällt im ersten Satz (Vorlage Maxton Hall: „Maxton Hall, in echt gerechnet: …“). Keine schockierten Fragen. **Ein Serienspruch ist nur noch optional:** nur wenn er die Serie in unter 1 s verrät und sein deutscher Wortlaut in `SPRUECHE.md` belegt ist; dann 2–3 Vorschläge machen. Markus spricht ihn in seiner normalen Stimme, echte Sprecher werden nicht nachgeahmt; Akzent-Tags wie `[French accent]` funktionieren bei Markus nicht (getestet 01.12.). Aussprache prüfen: Markus liest Fremdwörter oft falsch. Dann im Feld `tts` lautschriftlich schreiben (z. B. „Akkio“ für „Accio“), im Text und Bild bleibt die richtige Schreibweise; im Transkript das Wort vor `prepare` zurück auf die Schreibweise im Text setzen.
+3. **Antwort und Urteil grundsätzlich am Ende**, aber **Test ab 07.12.** (Nutzer): 3 Videos mit Ergebnis schon im Hook (Rechenweg als Spannung, Muster: „<Figur> bräuchte <Ergebnis>. So kommt die Zahl zustande.“) gegen 3 Videos mit Frage plus Zahl. Verglichen werden: Anteil nach 5 s und 30 s, ganz gesehen, Follower pro 1.000 Aufrufe. Die Gruppe jedes Videos steht in `STATUS.md` und in Abschnitt 7 (Spalte Thema: „Test A: Ergebnis vorne“ / „Test B: Frage“). Danach entscheidet der Nutzer über diese Regel. Hintergrund: Die frühen Ergebnis-Hooks hielten nach 5 s 59–63 %, Frage-Hooks 44–53 % (kleine Stichprobe). Ohne Ergebnis im Hook verrät der Hook auch über Chips nichts. **Jedes Video bekommt bei 20–30 s eine Zwischenzahl oder Wendung** („Und wir sind erst bei der Miete“), möglichst mit mitlaufendem Kassenbon oder Zähler.
+4. **Länge:** immer über 1 Minute, **Ziel 62–70 s wird streng eingehalten** (Nutzer 07.12.: die letzten Videos hatten 76–82 s; bei 60 s sind nur noch 7–9 % dabei). Text etwa 140–160 Wörter. Mitte straff: jede Szene bringt eine neue Zahl oder Wendung, nicht nur neue Bewegung.
+5. **Ende (Nutzer 07.12., ersetzt den festen Schlusssatz):** Der Aufruf läuft schon **über dem Urteils-Stempel**, kurz und als **konkrete Wahlfrage**: „Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>?“ (Serien aus Kommentarwünschen oder dem Themenplan). Danach sofort Schluss, kein Abspann. Wird mit dem Urteil zusammen vertont; `output/_snippets/end2.mp3` nur noch für alte Videos. Zusätzlich **früh im Video eine kleine Serienmarke** einblenden (bis etwa 5 s, z. B. „Rechnung Nr. 24 · Serien in echt nachgerechnet“).
+6. **Keine Musik** (außer auf Wunsch, dann in der App, −20 dB, unter 60 s). Caption: **erste Zeile = Suchsatz** (Regel 15), dann Frage, Emoji, **genau 5 spezifische Hashtags** (Serie, Figur, Thema, #serientok, #nachrechner; TikTok erlaubt seit 08/2025 höchstens 5) und der Hinweis „Stimme KI-generiert“.
 7. **Freigaben:** Den Text vor dem Vertonen freigeben lassen, den Kontaktbogen vor dem finalen Render. Nur wenn der Nutzer ausdrücklich „ohne mich zu fragen“ sagt, autonom arbeiten.
 8. **Logik vor dem Vertonen prüfen** (Agent `skript-pruefer`). Grund: Das GoT-Video brauchte drei Fassungen.
 9. **Nach jedem Schritt committen und pushen** (Branch `feat/style-bible-und-pipeline`). API-Keys und Referenzvideo kommen nie ins Repo. Die private E-Mail-Adresse des Nutzers wird nie verwendet.
-11. **Nur zeitlose Serien** (Entscheidung 26.11.2026): Serien, die bis heute viel geschaut werden, gern passend zur Jahreszeit (Supernatural im Herbst, wenn es draußen dunkler wird; Weihnachtsfolgen im Dezember). Keine Serien, deren Hype vorbei ist. Deshalb wurden Prison Break und Haus des Geldes 2 verworfen.
-12. **Überraschende Zahl im Bild** beim Hook (Analyse 26.11.: Hooks mit Zahl hielten nach 5 s besser), z. B. „10 CENT IM JAHR“. Seit 01.12. zusammen mit dem Spruch-Hook (Regel 2). Das eigentliche Ergebnis bzw. Urteil kommt weiterhin erst am Ende.
+11. **Zeitlos plus Anlass** (Entscheidung 26.11.2026, erweitert 07.12.): Serien, die bis heute viel geschaut werden, bevorzugt mit Anlass (neue Staffel, Finale, TV-Ausstrahlung, Jahreszeit, Weihnachten). Keine Serien, deren Hype vorbei ist (deshalb wurden Prison Break und Haus des Geldes 2 verworfen), und keine reinen Hype-Serien ohne Geldfrage. **Filme sind mit Anlass als Ausnahme erlaubt** (z. B. Kevin – Allein zu Haus zur Ausstrahlung am 24.12.).
+12. **Überraschende Zahl im Bild** beim Hook (Analyse 26.11.: Hooks mit Zahl hielten nach 5 s besser), z. B. „10 CENT IM JAHR“. Die Zahl muss überraschen oder einen Vergleich andeuten (z. B. ein Stapel Treppenlifte im Bild), ein reiner Preis reicht nicht (Maxton Hall hielt damit nur 48 % nach 5 s).
 13. Fremde, unversionierte Ordner im Projekt (`design-lab/`, `fonts/`, `nachgerechnet/`, `previews/`, `render.py`, `serien-video/`, `templates/`, `topics.json`) nicht anfassen.
 14. **Rechnungen im Bild müssen wörtlich stimmen** (Nutzer 26.11., nach Fehler „100 × 4.000 $ = 366.000 €“ auf der Karte): Umrechnungen immer mit sichtbarem Dollar-Schritt.
+15. **Suchsatz** (07.12.): Der Satz, den Leute suchen (aus der Autovervollständigung der TikTok-Suche, z. B. „Was verdient Charlie Harper“), steht gleich lautend gesprochen im ersten Satz, als Titel im ersten Bild und als erste Caption-Zeile.
+16. **Auch auf YouTube Shorts und Instagram Reels** (Nutzer 07.12.): jedes Video zusätzlich als Originaldatei `video.mp4` (ohne TikTok-Wasserzeichen) mit eigener Caption, auf Instagram höchstens 5 Hashtags. Aufwand höchstens etwa 10 Minuten pro Video. TikTok bleibt Hauptkanal. Nach 4–6 Wochen Follower pro 1.000 Aufrufe je Plattform vergleichen.
 
 ## 3. Ablauf eines Videos (`/video <Serie> "<Frage>"`)
 Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzung liest nur diese Datei.
@@ -114,6 +116,31 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
   - Annahme nicht ausgesprochen.
   - Schildrechnung mit gerundeten Werten geht nicht auf.
 
+## 6a. Wachstumsstrategie (Recherche 07.12.2026)
+Vollständiger Bericht mit Quellen: `reports/Wachstumsstrategie für nachrechner.md`. Kernaussage: Der Kanal hat kein Reichweitenproblem, sondern zwei Engpässe: Die Hälfte ist nach 5 s weg, und nur etwa 2 von 1.000 Zuschauern folgen. Ob ein Video abhebt, entscheidet vor allem das Thema; wie viele bleiben und folgen, entscheiden Einstieg und Ende. Format, Zeichenstil und Stimme bleiben (kein Beleg, dass ein Stilwechsel, Musik oder Memes helfen).
+
+**Entscheidungen des Nutzers am 07.12.:** Schlusssatz kürzen und über das Urteil legen (Regel 5), Spruch nur optional (Regel 2), Test Ergebnis vorne 3 + 3 (Regel 3), Videos auch auf Shorts und Reels (Regel 16), Filme mit Anlass erlaubt (Regel 11). **Nicht gewählt:** Markus als sichtbare Figur und Profilbild, Promote-Test mit 10–20 €. Offen (nur auf Wunsch testen): Sprechtempo 1,05–1,10 statt 1,0, zweite erfundene Stimme als skeptischer Kumpel (nie echte Synchronstimmen nachahmen: LG Berlin II, 20.08.2025).
+
+**Takt und Pflege:**
+- 5–7 Videos pro Woche, wochentags etwa 17–20 Uhr posten. Schwache Videos nicht löschen und neu hochladen.
+- 1–2 Antwortvideos pro Woche auf echte Kommentare (Antwort-Sticker). Nach jedem Video über 5.000 Aufrufe binnen 48 h ein Folgevideo zur häufigsten Kommentarfrage.
+- Die beiden Hits (Roadtrip, Charlie) und das stärkste Antwortvideo angepinnt lassen. Cover einheitlich: Figur, Frage, Nummer.
+- Kontotyp muss **persönlich** bleiben (Business-Konten sind von Creator Rewards ausgeschlossen und haben nur kommerzielle Sounds).
+
+**Themenplan Dezember/Januar** (Serienfakten vor dem Skript vom `rechercheur` belegen lassen):
+- bis 22.12.: Maxton Hall vor dem Finale am 23.12. (Oxford-Kosten, Zahlen in `output/maxton-treppenlift/research.md` A6), Supernatural als Antwortvideo (Billard, „nicht jede Nacht Motel“), Stolz und Vorurteil (Darcys 10.000 £ im Jahr heute)
+- 21.–24.12.: Kevin – Allein zu Haus (Film, Sat.1 24.12.: Wären die Fallen Notwehr? Strafmündig erst ab 14), Harry Potter zum Start der HBO-Serie am 25.12. (Schrank unter der Treppe als Kinderzimmer in Deutschland erlaubt?)
+- zwischen den Jahren: Two and a Half Men (Platz 1 HBO Max, Platz 3 Prime Video am 07.12.), Stranger Things (Strom für Joyces Lichterwand)
+- Januar bis März: Dauerbrenner aus den deutschen Streaming-Charts (Grey's Anatomy: Schichten nach Arbeitszeitgesetz; Modern Family als Antwort auf Kommentarwunsch; Rosenheim-Cops: Serien-Leichen gegen echte Kriminalstatistik, Spruch „Es gabat a Leich“ in Medien belegt; Vampire Diaries: Zinseszins seit 1864; The Rookie), dazu ein zweites Harry-Potter-Video. Friends und HIMYM nur mit starkem Anlass.
+
+**Geld:** Jetzt nichts monetarisieren. Amazon-Links für Fernseher/Beamer brächten grob 0–20 € im Monat (1 % Provision auf TVs, Bio-Link erst ab 1.000 Followern), TikTok Shop passt nicht (KI-Videos teils ausgeschlossen). Schon ein Affiliate-Link heißt: Gewerbe anmelden, Impressum mit voller Anschrift, Kennzeichnung. Ab 1.000 Followern prüfen, ob sich 1–2 Streaming-Links (Joyn, WOW über Awin) lohnen; ab 10.000 Followern und 100.000 Aufrufen in 30 Tagen Creator Rewards (nur Deutschland, Videos über 1 min, grob 0,60–0,90 € pro 1.000 qualifizierte Aufrufe) und TikTok One.
+
+**Realistisch:** 1.000 Follower in 3–6 Monaten sind plausibel, wenn die Follow-Quote steigt oder ein weiterer Hit kommt. 10.000 in einem Jahr brauchen mehrere Videos mit sechsstelligen Aufrufen und 4–6 Follower pro 1.000 Aufrufe (heute etwa 2).
+
+**Messgrößen je Video** (in TikTok Studio, in `STATUS.md` eintragen): Anteil nach 5 s (Ziel 60 %), nach 30 s (Ziel 30 %), ganz gesehen, Follower pro 1.000 Aufrufe, Speichern und Teilen pro 1.000 Aufrufe.
+
+**Lassen:** TikTok Shop, Amazon-Links für Technik, Broker-Links, Business-Konto, echte Serienclips, Brainrot-Splitscreens, nachgeahmte Synchronstimmen, gekaufte Follower, „Teil 1/2“ mit Auflösung erst in Teil 2, Karussells als Wachstumsformat, Meme-Sounds über der KI-Stimme, „Like für Like“-Aufrufe.
+
 ## 7. Videos (Serien-Format)
 Spalte „Gepostet“: Datum und Aufrufe laut TikTok Studio (Stand 26.11.2026). Zusätzlich gepostet: ein HIMYM-Video „Ted, Marshall & Co. sitzen fast jeden Abend …“ (17./18.11.). Die privaten „Folge 1–7 Die Reise“ (Weltall) stammen vom alten Konto.
 
@@ -151,6 +178,8 @@ Unsicher bleibt der Ziegenpreis (Hofladenpreis eines einzelnen Hofs) und der Kal
 Ältere Ordner im **Slide-Format** (`air-berlin`, `check24`, `discounter`, `doener`, `kinoticket`, `lego-*`, `netflix-*`, `ryanair`, `schlecker`, `vinted`) gehören zu einem früheren Erklär-Format (Übersicht in `output/GEGENCHECK.md`).
 
 ## 8. Offen
+- **Technik für die neuen Regeln (beim nächsten Video bauen):** Aufruf als Einblendung über der Urteils-Szene (Regel 5), kleine Serienmarke mit laufender Nummer in den ersten Sekunden, mitlaufender Kassenbon oder Zähler für die Zwischenzahl (Regel 3). Untertitel und Sicherheitszone beachten.
+- **Shorts und Reels:** Der Nutzer legt die Konten an (Name möglichst „nachrechner“); danach Upload-Ablauf hier eintragen.
 - Neuer Kanalname (siehe Abschnitt 1).
 - Kooperations-Mediamappe: bauen, sobald neuer Name, Kooperations-E-Mail (nicht die private) sowie Follower- und Aufrufzahlen da sind. Werbung muss gekennzeichnet werden. Preise nicht öffentlich nennen (interne Orientierung: Integration etwa 10–25 € pro 1.000 erwartete Aufrufe, eigenes Erklärvideo ab etwa 400–1.000 €).
 - Monetarisierung: Creator Rewards ab 10.000 Follower. Finanzguru-Partnerprogramm erst mit mehr Reichweite.

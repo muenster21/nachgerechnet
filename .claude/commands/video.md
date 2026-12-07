@@ -1,5 +1,5 @@
 ---
-description: Fertiges Hochkant-Video (60–90 s, Erzählerstimme aus dem Off) zu den Finanzen einer Serienfigur. Aufruf: /video <Serie> "<Frage>"
+description: Fertiges Hochkant-Video (62–70 s, Erzählerstimme aus dem Off) zu den Finanzen einer Serienfigur. Aufruf: /video <Serie> "<Frage>"
 argument-hint: <Serie> "<Frage>"
 ---
 
@@ -14,11 +14,12 @@ Zielgruppe 18–30, Serienfans ohne Finanzwissen. Ton: locker, witzig, wie ein K
 - Strikt trennen: **Serien-Fakt / echte Daten / Schätzung (mit Herleitung)**, jeweils mit Link und Stand. Nie Fakten oder Zahlen erfinden.
 
 ## 2. Skript → `scenes.json`, `script.md`, `hooks.txt`
-- 150–220 Wörter, gesprochene Sprache, kurze Sätze, Zahlen gerundet, Schätzungen benennen.
-- Aufbau: Hook als kurzer Spruch aus der Serie (deutscher Wortlaut belegt, `SPRUECHE.md`; dem Nutzer vorher 2–3 Vorschläge machen) plus ruhiger Satz zum Thema mit überraschender Zahl im Bild (0–2 s, verrät nichts, keine Ergebnis-Chips) → was die Serie zeigt → reale Zahlen → Rechnung (Annahmen aussprechen) → Urteil (erst hier die Antwort) → „Folg mir für die nächste Rechnung. Was soll ich als Nächstes durchrechnen?“ (vorhandenes Snippet `output/_snippets/end2.mp3` nutzbar).
-- Länge: sicher über 60 s, Ziel 62–70 s, Mitte straff.
+- Etwa 140–160 Wörter, gesprochene Sprache, kurze Sätze, Zahlen gerundet, Schätzungen benennen.
+- Vorher festlegen und in `STATUS.md` eintragen: Testgruppe („Test A: Ergebnis vorne“ oder „Test B: Frage“, abwechselnd, bis je 3 Videos fertig sind) und den Suchsatz (Regel 15).
+- Aufbau: Hook (0–2 s): erster Satz nennt die Serie, im Bild Serie, Figur und überraschende Zahl, Suchsatz als Titel; optional ein kurzer Spruch mit belegtem Wortlaut (`SPRUECHE.md`). Test A nennt hier schon das Ergebnis, Test B nur Frage und Zahl → was die Serie zeigt → reale Zahlen → bei 20–30 s eine Zwischenzahl oder Wendung (gern mitlaufender Kassenbon oder Zähler) → Rechnung (Annahmen aussprechen) → Urteil mit Aufruf darüber: „Folg mir für die nächste Rechnung: <Serie A> oder <Serie B>?“ (zwei passende Serien aus dem Themenplan, Abschnitt 6a), danach sofort Ende. `end2.mp3` nur noch für alte Videos.
+- Länge: 62–70 s, sicher über 60 s. Jede Szene bringt eine neue Zahl oder Wendung.
 - Anspielung auf die Erzählweise der Serie erlaubt, keine längeren Originalzitate.
-- `hooks.txt`: 3 Spruch-Varianten mit Quelle, die vom Nutzer gewählte („GEWÄHLT“) kommt ins Video. Neue belegte Sprüche in `SPRUECHE.md` eintragen.
+- `hooks.txt`: 3 Hook-Varianten (mit oder ohne Spruch, Spruch immer mit Quelle), die vom Nutzer gewählte („GEWÄHLT“) kommt ins Video. Neue belegte Sprüche in `SPRUECHE.md` eintragen.
 - `scenes.json`: pro Szene `id`, `text`, `highlights`, `type` (`location|fact|receipt|data|compare|map|verdict|end`) + Props; Vorlage: `src/demo/showcase.ts`. Mind. 5 verschiedene Szenentypen, spätestens alle 2–3 s neue Bewegung (Szene ≈ ein Satz). Figuren, Posen, Requisiten, Chips an Wörter koppeln (`at: "Wort"`).
 - `script.md` mit Markierung, welche Szene zu welchem Satz gehört.
 
@@ -34,7 +35,7 @@ Details und IDs: `UEBERGABE.md` Abschnitt 4. Danach Transkript gegen Text abglei
 Stimme: Voice-ID aus `config.json`, Modell `eleven_v4`, lebendig erzählt (Regieanweisungen wie [curious], [pause] im Feld `tts` je Szene; nur Tags und Satzzeichen ergänzen). Ohne API-Key über den verbundenen ElevenLabs-Connector: `creative_generate_speech` → MP3 laden → `creative_transcribe_audio` (eleven_scribe_v1) für Wort-Zeitstempel → `node scripts/prepare.mjs <slug> --words transcript-words.json --audio audio.mp3`.
 
 ## 5. Render
-`node scripts/render.mjs <slug>`; Stichproben im fertigen Video vom Agenten **`bild-pruefer`** prüfen lassen und selbst Sync und Ton prüfen. `cover.png` erstellen. `caption.txt`: Caption + 3–5 Hashtags + Hinweis „Stimme KI-generiert“.
+`node scripts/render.mjs <slug>`; Stichproben im fertigen Video vom Agenten **`bild-pruefer`** prüfen lassen und selbst Sync und Ton prüfen. `cover.png` erstellen. `caption.txt`: Zeile 1 der Suchsatz, dann genau 5 konkrete Hashtags (Serie, Figur, Thema, Nische wie #serienfakten, ein breiter wie #fyp), dann „Stimme KI-generiert“. Für Shorts und Reels `video.mp4` ohne TikTok-Wasserzeichen nehmen (Regel 16).
 
 ## 5b. Werbung prüfen (nur wenn die Affiliate-Pipeline vorhanden ist)
 Pfad: `$NACHGERECHNET_AFFILIATE`, sonst `~/Desktop/Claude/Motion/affiliate-strategie/pipeline/affiliate.py`. Fehlt die Datei, diesen Schritt überspringen.

@@ -1,11 +1,11 @@
 # Spruch-Hooks: geprüfte Sprüche je Serie
 
-Regel (Nutzer 01.12.2026): Jede Folge startet mit einem passenden, kurzen Spruch aus der Serie statt mit einer schockierten Frage. Vor jeder Folge 2–3 Vorschläge machen, der Nutzer wählt.
+Regel (Nutzer 01.12.2026, geändert 07.12.2026): Ein Spruch aus der Serie ist **optional**. Er kommt nur ins Video, wenn er die Serie in unter 1 s verrät; Pflicht ist, dass der erste Satz die Serie nennt und das erste Bild Serie, Figur und überraschende Zahl zeigt (`UEBERGABE.md` Regel 2). Vor jeder Folge 2–3 Hook-Vorschläge machen, gern einer mit Spruch, der Nutzer wählt.
 
 - Nur Sprüche, deren **deutscher Wortlaut belegt** ist (Quelle eintragen). Unbelegte Sprüche stehen unter „noch prüfen“ und kommen erst nach Prüfung ins Video.
 - Nur kurze Sprüche (wenige Wörter), keine längeren Zitate, keine Liedtexte.
 - Gesprochen wird der Spruch von **Markus** in seiner normalen Stimme. Tonfall-Tags wie `[excited]` sind erlaubt. Akzent-Tags wie `[French accent]` wirken bei Markus nicht (getestet 01.12.). Die Stimme echter Sprecher wird **nicht** nachgeahmt oder geklont.
-- Nach dem Spruch folgt ein kurzer, ruhiger Satz zum Thema, die überraschende Zahl steht groß im Bild. Antwort und Urteil weiterhin erst am Ende.
+- Nach dem Spruch folgt ein kurzer, ruhiger Satz zum Thema, die überraschende Zahl steht groß im Bild. Wo die Antwort steht, regelt der Test in `UEBERGABE.md` Regel 3.
 
 ## Geprüft
 

@@ -10,6 +10,9 @@ node_modules/
 .env.*
 !.env.example
 
+# Recherche-Notizen (Rohmaterial, der Bericht liegt in reports/)
+research_notes/
+
 # Sonstiges
 .DS_Store
 *.log
