@@ -141,6 +141,34 @@ Vollständiger Bericht mit Quellen: `reports/Wachstumsstrategie für nachrechner
 
 **Lassen:** TikTok Shop, Amazon-Links für Technik, Broker-Links, Business-Konto, echte Serienclips, Brainrot-Splitscreens, nachgeahmte Synchronstimmen, gekaufte Follower, „Teil 1/2“ mit Auflösung erst in Teil 2, Karussells als Wachstumsformat, Meme-Sounds über der KI-Stimme, „Like für Like“-Aufrufe.
 
+### 6b. Plattform-Analyse direkt auf TikTok (07.12.2026, TikTok Studio → Inspiration, Suche, Profile)
+Anlass: Der Nutzer fand die Web-Recherche (6a) zu allgemein. Hier stehen Beobachtungen aus TikTok selbst (Zahlen vom 07.12.).
+
+**1. Ein fertiges deutsches Vorbild für ein neues Format: „Wie lange müsste <Figur> ins Gefängnis?“**
+- Kanal @anigents („Gen I Film & Serien“, 108.000 Follower): Wiedergabeliste „Wie lange 🚓?“ mit 10 Videos zu Cartoon-Figuren (Peter Griffin, Cartman, Mr. Krabs, Rick). Fast jedes holt 415.000–870.000 Aufrufe. Bild: Figur hinter Gittern, riesige rote Zahl „2.935 JAHRE“, ein Zähler läuft mit.
+- Die Suchvorschläge in Deutschland enthalten „wie lange müsste eric cartman ins gefängnis“ und „wenn kevin allein zuhause realistisch werde“. Danach wird also gesucht.
+- Lücke für uns: Dort werden US-artig Jahre addiert. Die Kommentare korrigieren selbst („In Deutschland würde er Bewährung bekommen“, „Cartman ist nicht strafmündig“). In Deutschland ist bei mehreren Taten die Gesamtstrafe höchstens 15 Jahre (§ 54 Abs. 2, § 38 Abs. 2 StGB), sonst lebenslang. Unter 14 Jahren ist man nicht strafmündig (§ 19 StGB). Das ist eine überraschende Zahl mit echtem Mehrwert und passt zu „nachrechner“: Wir rechnen die Strafe nach deutschem Recht nach.
+
+**2. In Deutschland laufen gerade „Darf der das?“-Videos zum Recht im Alltag am stärksten (Kategorien Unterhaltung und Bildung)**
+- @pflegematch24, Pflege-Szene „Bitte kein Mann.“: 1,2 Mio. Aufrufe. @alltagsbauplan, Zaun im Nachbarrecht NRW: 1,1 Mio.; Doppelhaus: 631.000. @wiefunktioniertdas2 („Fix erklärt“, 11.600 Follower), § 985 BGB: 1,9 Mio. Familien-Rechtsfragen („Mama lässt die Tür offen“, „Krank, aber Mama sagt …“): 445.000 und 647.000.
+- Fast alle sind KI-gemacht (3D- oder flache Animation, KI-Stimme, Quellen in der Caption, teils „Stimme: KI“). KI ist also kein Hindernis.
+- Gemeinsam haben sie: eine kurze Szene mit benannten Figuren (Namensschild „NIKLAS · PFLEGER“), eine Ja-/Nein-Frage, die jeder beantworten will, dann das Gesetz mit Paragraf, dazu ein ehrlicher Satz zur Grenze.
+
+**3. Teilen und Kommentieren werden direkt angestoßen**
+- Caption-Zeile 1 lautet oft „Schick das dem, der …“ (Nachbar 1,1 Mio., Doppelhaus 631.000, Mütterrente „Schick das an deine Eltern!“, Gruselgeschichte 1,9 Mio. „Schick das jemandem, der immer die Tür aufmacht“).
+- Fragen, die jeder in einem Wort beantworten kann, bringen viele Kommentare. Beispiele: der Kopfrechen-Trick „Wie viel sind 16 % von 25? Antwort in die Kommentare“ (@gerd.und.monika, 1,1 Mio. Aufrufe, 68.700 Mal gespeichert, 704 Kommentare) und die Nachnamen-Reihe (@wieueberlebtman8, 976.000 Aufrufe, 1.098 Kommentare, die Leute schreiben ihren Nachnamen).
+- Feste Figuren in Dialogen (Oma erklärt Max) und Reihen mit Nummer („Teil 3“, „Ep. 701“) wiederholen sich bei den Gewinnern.
+
+**4. Zahlen werden groß bebildert:** „Was wenn jedes Auto in Deutschland ein BMW wäre?“ (@snifftorydeutschland, 854.000) zeigt 49 Mio. Autos als endlose Kolonne, mit Quelle (KBA) im Bild.
+
+**5. Trends mit „in echt“-Suchen:** GTA 6 (erschienen am 19.11.2026) belegt mehrere Plätze der Top-Themen. Gesucht wird „gta 6 in echt“, „michael haus gta und in echt“, „rolex gta6 in echt“, „wie viel kostet gta 6“. Weitere Suchvorschläge: „wie reich ist bruce wayne“, „simpsons in echt“, „spongebob in echt“, „vice city in echt“.
+
+**6. Instagram:** Bei @anigents kommt ein Hit dort genauso an („Der Film ist gegen KI“: 1,1 Mio. auf Instagram, 893.000 auf TikTok). Follower gibt es dort aber nur etwa ein Sechstel (17.800 statt 108.000). Cross-Posting lohnt sich als Gratis-Kopie, ist aber kein Ersatz.
+
+**7. Was in TikTok Studio für uns noch fehlt:** „Von Follower*innen angesehen“ gibt es erst ab 1.000 Followern. „Ähnliche Creator*innen“ zeigt nur fremde KI-Kanäle ohne Bezug.
+
+**Vorschlag (vom Nutzer noch zu entscheiden):** Neue Reihe „Vor Gericht“ neben „Was kostet …“: Serien- und Filmfiguren nach deutschem Recht nachgerechnet. Der Strafzähler läuft mit, die Wendung ist § 54 StGB oder die Strafmündigkeit. Als Kommentarfrage vorher: „Schätz mal: wie viele Jahre?“. Caption-Zeile 1 mit „Schick das dem, der …“. Erste Kandidaten: Kevin – Allein zu Haus zum 24.12. (Kevin ist 8, also 0 Jahre; was droht Harry und Marv, und haftet die Mutter?), Jason und Lucia aus GTA 6 (Trend jetzt), Walter White (Dauerbrenner). Jede Strafe vom `rechercheur` mit Paragraf belegen lassen. Immer „keine Rechtsberatung“ in die Caption.
+
 ## 7. Videos (Serien-Format)
 Spalte „Gepostet“: Datum und Aufrufe laut TikTok Studio (Stand 26.11.2026). Zusätzlich gepostet: ein HIMYM-Video „Ted, Marshall & Co. sitzen fast jeden Abend …“ (17./18.11.). Die privaten „Folge 1–7 Die Reise“ (Weltall) stammen vom alten Konto.
 
