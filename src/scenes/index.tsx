@@ -24,6 +24,7 @@ const FactScene: React.FC<{ s: any }> = ({ s }) => (
     {s.stage && <Stage spec={s.stage} />}
     <Dim amount={0.42} />
     <FactCardUI {...s.fact} />
+    {(s.chips ?? []).map((c: any, i: number) => <Chip key={i} {...c} />)}
   </>
 );
 
