@@ -1,0 +1,9 @@
+{
+  "series": "Minecraft",
+  "slug": "minecraft",
+  "mood": "Klötzchen-Welt bei Tag (Himmelblau, Grasgrün) und dunkle Mine mit leuchtendem Diamant-Türkis",
+  "palette": { "skyTop": "#6FB6FF", "skyBottom": "#BFE3FF", "accent": "#4EE2DC" },
+  "characters": { "steve": "steve", "stevearmor": "stevearmor" },
+  "locations": ["blockworld", "mine"],
+  "notes": "Videospiel (Sortiment seit 07.12.). Keine Spielgrafiken, Texturen, Logos, Titelschrift oder Spielmusik im Video. Steve als eigene, vereinfachte Karikatur im Kanalstil (türkises Shirt, blaue Hose), Blöcke selbst gezeichnet."
+}

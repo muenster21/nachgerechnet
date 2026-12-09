@@ -25,6 +25,8 @@ export type Look = {
   apron?: string;
   /** Blitznarbe auf der Stirn */
   scar?: string;
+  /** Kantige Rüstung (Helm, Brustpanzer, Beinschienen, Stiefel) in dieser Farbe */
+  armor?: string;
   brows: string;
 };
 
@@ -503,6 +505,21 @@ export const LOOKS: Record<string, Look> = {
     top: { kind: "sweater", color: "#B3262E", accent: "#F4F0E4" },
     pants: "#4A4F66", shoes: "#3A2A20",
     bodyW: 128, heightScale: 1.06, sleeves: "long", brows: "#4A2E18",
+  },
+  steve: {
+    skin: "#D9A27A", skinShade: "#C08660",
+    hair: { color: "#3A2616", style: "crop" },
+    top: { kind: "tee", color: "#2FA8B0", accent: "#258A92" },
+    pants: "#3B3A8F", shoes: "#5E5E66",
+    bodyW: 132, heightScale: 1.04, sleeves: "short", stubble: true, brows: "#2A1A0E",
+  },
+  stevearmor: {
+    skin: "#D9A27A", skinShade: "#C08660",
+    hair: { color: "#3A2616", style: "crop" },
+    top: { kind: "tee", color: "#2FA8B0", accent: "#258A92" },
+    pants: "#3B3A8F", shoes: "#5E5E66",
+    bodyW: 132, heightScale: 1.04, sleeves: "short", stubble: true, brows: "#2A1A0E",
+    armor: "#4EE2DC",
   },
   ellen: {
     skin: "#F2CDAE", skinShade: "#DDB08E",

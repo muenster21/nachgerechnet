@@ -2,17 +2,17 @@ import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
 import { Chip, Title } from "../components/Overlays";
 import { Sfx } from "../components/Sfx";
-import { DollarIcon, EuroIcon, G, HouseIcon, BeerIcon, PersonIcon, LiftIcon, BulbIcon, Barrel, shade } from "../assets";
+import { DollarIcon, EuroIcon, G, HouseIcon, BeerIcon, PersonIcon, LiftIcon, BulbIcon, DiamondIcon, Barrel, shade } from "../assets";
 import { fmtDE, useCountUp, usePop, useScene } from "../lib/anim";
 import { BRAND, FONT_DISPLAY, FONT_TEXT, LINE } from "../lib/theme";
 
-type Side = { label: string; value: number; display?: string; color: string; icon?: "dollar" | "euro" | "house" | "beer" | "person" | "barrel" | "lift" | "bulb"; unit?: string; at?: string | number; decimals?: number };
+type Side = { label: string; value: number; display?: string; color: string; icon?: "dollar" | "euro" | "house" | "beer" | "person" | "barrel" | "lift" | "bulb" | "diamond"; unit?: string; at?: string | number; decimals?: number };
 
 const BarrelIcon: React.FC<{ s?: number }> = ({ s = 1 }) => <Barrel s={s * 0.2} />;
-const ICONS: Record<string, React.FC<any>> = { dollar: DollarIcon, euro: EuroIcon, house: HouseIcon, beer: BeerIcon, person: PersonIcon, barrel: BarrelIcon, lift: LiftIcon, bulb: BulbIcon };
+const ICONS: Record<string, React.FC<any>> = { dollar: DollarIcon, euro: EuroIcon, house: HouseIcon, beer: BeerIcon, person: PersonIcon, barrel: BarrelIcon, lift: LiftIcon, bulb: BulbIcon, diamond: DiamondIcon };
 
 /** Vergleich: Split-Screen, Balken wachsen gegeneinander. */
-export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Side; verdict?: string; verdictAt?: string | number; verdictTop?: number; verdictLeft?: number; xL?: number; xR?: number; vsY?: number; chips?: { text: string; at?: string | number; top?: number; left?: number; color?: string; fg?: string; size?: number }[] } }> = ({ s }) => {
+export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Side; verdict?: string; verdictAt?: string | number; verdictTop?: number; verdictLeft?: number; base?: number; xL?: number; xR?: number; vsY?: number; chips?: { text: string; at?: string | number; top?: number; left?: number; color?: string; fg?: string; size?: number }[] } }> = ({ s }) => {
   const { at } = useScene();
   const cue = (c?: string | number, fb = 0) => (typeof c === "number" ? c : at(c, fb));
   const frame = useCurrentFrame();
@@ -26,7 +26,7 @@ export const CompareScene: React.FC<{ s: { title?: string; left: Side; right: Si
     const Icon = ICONS[d.icon ?? "euro"];
     const maxH = 470;
     const h = (maxH * d.value) / max * e;
-    const base = 1200;
+    const base = s.base ?? 1200;
     return (
       <g transform={`translate(${x} 0)`}>
         {/* Balken */}

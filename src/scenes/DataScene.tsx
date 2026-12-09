@@ -4,7 +4,7 @@ import { Camera, Layer } from "../components/Camera";
 import { Chip, Dim, NameTag, Title } from "../components/Overlays";
 import { Stage, StageSpec } from "./Stage";
 import { Sfx } from "../components/Sfx";
-import { DollarIcon, DotIcon, G, HouseIcon, MoneyStack, PersonIcon, BeerIcon, LiftIcon, BulbIcon, Coin, shade } from "../assets";
+import { DollarIcon, DotIcon, G, HouseIcon, MoneyStack, PersonIcon, BeerIcon, LiftIcon, BulbIcon, DiamondIcon, Coin, shade } from "../assets";
 import { fmtDE, rand, useCountUp, usePop, useProgress, useScene } from "../lib/anim";
 import { BRAND, FONT_DISPLAY, FONT_TEXT, LINE } from "../lib/theme";
 import { Backdrop } from "./locations";
@@ -16,7 +16,7 @@ type DataSpec = {
   tags?: { name: string; role?: string; at?: Cue; until?: Cue; top?: number; left?: number; rot?: number }[];
   title?: string;
   /** dots: Raster aus total Punkten, davon filled farbig. */
-  dots?: { total: number; filled: number; icon?: "dot" | "person" | "dollar" | "beer" | "lift" | "bulb"; cols?: number; unit?: string; at?: Cue; color?: string; label?: string; labelTop?: number; cell?: number; y0?: number };
+  dots?: { total: number; filled: number; icon?: "dot" | "person" | "dollar" | "beer" | "lift" | "bulb" | "diamond"; cols?: number; unit?: string; at?: Cue; color?: string; label?: string; labelTop?: number; cell?: number; y0?: number };
   bars?: { label: string; value: number; display?: string; color?: string; at?: Cue }[];
   /** Balken: obere Kante der ersten Zeile und Zeilenhöhe (Standard 560 / bis 290). */
   barsTop?: number;
@@ -41,7 +41,7 @@ const Dots: React.FC<{ d: NonNullable<DataSpec["dots"]> }> = ({ d }) => {
   const x0 = (1080 - 150 - cols * cell) / 2 + 60;
   const y0 = d.y0 ?? 640;
   const filledNow = Math.round(useCountUp(0, d.filled, start, 40));
-  const Icon: React.FC<any> = d.icon === "person" ? PersonIcon : d.icon === "dollar" ? DollarIcon : d.icon === "beer" ? BeerIcon : d.icon === "lift" ? LiftIcon : d.icon === "bulb" ? BulbIcon : DotIcon;
+  const Icon: React.FC<any> = d.icon === "person" ? PersonIcon : d.icon === "dollar" ? DollarIcon : d.icon === "beer" ? BeerIcon : d.icon === "lift" ? LiftIcon : d.icon === "bulb" ? BulbIcon : d.icon === "diamond" ? DiamondIcon : DotIcon;
   const color = d.color ?? BRAND.signature;
   return (
     <g>

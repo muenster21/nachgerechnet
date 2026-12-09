@@ -2,6 +2,7 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { LINE, LW } from "../lib/theme";
 import { LOOKS, Look } from "./looks";
+import { shade } from "../assets/base";
 
 /* Koordinaten: Füße bei (0,0), y nach oben negativ. Kopf ≈ ¼ der Körperhöhe. */
 
@@ -488,6 +489,30 @@ function Torso({ look, breathe, flip }: { look: Look; breathe: number; flip?: bo
   );
 }
 
+/* ---------- Kantige Rüstung (Diamant-Look) ---------- */
+function ChestArmor({ look }: { look: Look }) {
+  const hw = look.bodyW / 2 + 10, top = -366, bot = -178, c = look.armor!;
+  return (
+    <g>
+      <path d={`M${-hw} ${top + 18} H${-26} L0 ${top + 40} L26 ${top} H${hw} V${bot} H${-hw}Z`} fill={c} {...sw} />
+      <path d={`M${-hw} ${top} H${-26} L0 ${top + 34} L26 ${top} H${hw} V${top + 30} H${-hw}Z`} fill={c} {...sw} />
+      <rect x={-hw} y={bot - 34} width={hw * 2} height="34" fill={shade(c, -0.18)} {...sw} />
+      <path d={`M${-hw + 14} ${top + 46} V${bot - 46}`} stroke="#fff" strokeOpacity=".55" strokeWidth="9" />
+      <path d={`M${-hw + 34} ${top + 60} l14 0 M${hw - 40} ${top + 110} l18 0 M${-10} ${top + 120} l16 0`} stroke="#fff" strokeOpacity=".7" strokeWidth="7" />
+    </g>
+  );
+}
+function Helmet({ color }: { color: string }) {
+  // Helm über der Stirn mit Wangenklappen; Gesicht bleibt frei
+  return (
+    <g>
+      <path d="M-92 -440 V-520 Q-92 -540 -72 -540 H72 Q92 -540 92 -520 V-440 H70 V-488 H-70 V-440Z" fill={color} {...sw} />
+      <rect x="-96" y="-500" width="192" height="22" fill={shade(color, -0.18)} {...sw} />
+      <path d="M-74 -528 h40 M40 -520 h20" stroke="#fff" strokeOpacity=".7" strokeWidth="8" />
+    </g>
+  );
+}
+
 /* ---------- Nicht-menschliche Körper ---------- */
 function SpongeBody({ look }: { look: Look }) {
   return (
@@ -674,11 +699,21 @@ export const Character: React.FC<CharacterProps> = ({
           <g key={sd}>
             <rect x={sd * (legW / 2 + 2) - legW / 2} y="-196" width={legW} height="178" rx="14" fill={look.pants} {...sw} />
             <path d={`M${sd * (legW / 2 + 2) - legW / 2 - 8} -22 h${legW + 16} v18 q0 10 -10 10 h${-(legW - 4)} q-12 0 -10 -16z`} fill={look.shoes} {...sw} />
+            {look.armor && (
+              // Beinschiene und Stiefel: kantige Platten mit Glanzkante
+              <g>
+                <rect x={sd * (legW / 2 + 2) - legW / 2 - 5} y="-196" width={legW + 10} height="104" fill={look.armor} {...sw} />
+                <rect x={sd * (legW / 2 + 2) - legW / 2 - 5} y="-70" width={legW + 10} height="56" fill={look.armor} {...sw} />
+                <rect x={sd * (legW / 2 + 2) - legW / 2 - 12} y="-30" width={legW + 24} height="26" fill={shade(look.armor, -0.18)} {...sw} />
+                <path d={`M${sd * (legW / 2 + 2) - legW / 2 + 4} -186 v80`} stroke="#fff" strokeOpacity=".55" strokeWidth="7" />
+              </g>
+            )}
           </g>
         ))}
         {/* Hinterer Arm (links) unter Torso */}
         <Arm look={look} side={-1} out={P.lOut} bend={P.lBend} lift={P.lift ?? 0}>{holdL}</Arm>
         <Torso look={look} breathe={breathe} flip={flip} />
+        {look.armor && <ChestArmor look={look} />}
         <g transform={`translate(0 ${bob})`}>
           {/* Hals + Kopf */}
           <rect x="-17" y="-392" width="34" height="38" fill={look.skinShade} {...sw} />
@@ -691,6 +726,7 @@ export const Character: React.FC<CharacterProps> = ({
               <>
                 <Face look={look} expr={expr} mouth={mouth} blink={blink} look2={[lookX, lookY]} seedT={t} />
                 <HairFront look={look} />
+                {look.armor && <Helmet color={look.armor} />}
                 {/* Narbe immer auf der rechten Stirnseite der Figur (vom Zuschauer aus links), auch wenn die Figur gespiegelt ist */}
                 {look.scar && <g transform={`scale(${flip ? -1 : 1} 1)`}><path d="M-22 -506 l10 12 h-12 l10 14" fill="none" stroke={look.scar} strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round" /></g>}
               </>

@@ -417,6 +417,21 @@ export const GoldCube: React.FC<A & { size?: number }> = ({ size = 380, ...a }) 
   );
 };
 
+/** Diamantblock im Klötzchen-Look (Würfel, eigene Zeichnung). size = Kantenlänge. */
+export const DiamondBlock: React.FC<A & { size?: number }> = ({ size = 300, ...a }) => {
+  const k = size, d = size * 0.35, c = k / 4;
+  return (
+    <G {...a}>
+      <path d={`M${k / 2} 0 V${-k} L${k / 2 + d} ${-k - d} V${-d}Z`} fill="#2FB3AE" {...sw} />
+      <rect x={-k / 2} y={-k} width={k} height={k} fill="#4EE2DC" {...sw} />
+      <path d={`M${-k / 2} ${-k} L${-k / 2 + d} ${-k - d} H${k / 2 + d} L${k / 2} ${-k}Z`} fill="#9AF3EE" {...sw} />
+      {[[0, 0], [2, 1], [1, 2], [3, 3], [0, 3], [3, 0]].map(([i, j], n) => (
+        <rect key={n} x={-k / 2 + i * c + 6} y={-k + j * c + 6} width={c - 12} height={c - 12} fill={n % 2 ? "#E8FFFE" : "#27A9A4"} opacity=".7" />
+      ))}
+    </G>
+  );
+};
+
 /** Schaf (seitlich). */
 export const Sheep: React.FC<A> = (a) => (
   <G {...a}>

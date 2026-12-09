@@ -1388,7 +1388,94 @@ const Griswold: Loc = {
   },
 };
 
-export const LOCATIONS: Record<string, Loc> = { griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
+/* ---------------- Klötzchen-Welt (Minecraft-artig, eigene Zeichnung) ---------------- */
+const BLK = 90; // Kantenlänge eines Blocks
+const Block: React.FC<{ x: number; y: number; top: string; side: string; grass?: boolean; seed?: number }> = ({ x, y, top, side, grass, seed = 0 }) => (
+  <g>
+    <rect x={x} y={y} width={BLK} height={BLK} fill={side} stroke="#1C1830" strokeWidth="4" />
+    {grass && <rect x={x} y={y} width={BLK} height={24} fill={top} stroke="#1C1830" strokeWidth="4" />}
+    {grass && <path d={`M${x + 12} ${y + 24} v10 M${x + 46} ${y + 24} v14 M${x + 70} ${y + 24} v8`} stroke={top} strokeWidth="10" />}
+    {[0, 1, 2].map((k) => <rect key={k} x={x + ((seed * 37 + k * 29) % 62) + 6} y={y + 30 + ((seed * 23 + k * 17) % 46)} width="12" height="12" fill="#000" opacity=".12" />)}
+  </g>
+);
+const HILL = [8, 8, 7, 7, 7, 8, 9, 9, 8, 8, 7, 7, 8]; // Höhe in Blöcken je Spalte (von unten)
+const BlockWorld: Loc = {
+  floorY: 1560,
+  Back: () => {
+    const f = useCurrentFrame();
+    return (
+      <g>
+        <Gradient id="bwSky" a="#6FB6FF" b="#BFE3FF" y2={1300} />
+        <rect x="800" y="170" width="150" height="150" fill="#FFF1A8" stroke="#1C1830" strokeWidth="5" />
+        <rect x="826" y="196" width="98" height="98" fill="#FFE066" />
+        {[[120, 260, 260], [560, 360, 200]].map(([cx, cy, w], i) => (
+          <g key={i} transform={`translate(${((cx + f * 0.6) % 1300) - 150} 0)`}>
+            <rect x="0" y={cy} width={w} height="50" fill="#fff" opacity=".92" />
+            <rect x={w * 0.25} y={cy - 40} width={w * 0.45} height="40" fill="#fff" opacity=".92" />
+          </g>
+        ))}
+        {/* ferne Hügel */}
+        {Array.from({ length: 14 }, (_, i) => <rect key={i} x={i * 80 - 40} y={1080 - ((i * 7) % 4) * 40} width="80" height="400" fill="#7FB27A" opacity=".55" />)}
+        {/* Bäume */}
+        {[150, 930].map((x, i) => (
+          <g key={x}>
+            <rect x={x - 22} y={1080 - i * 40} width="44" height="230" fill="#7A5332" stroke="#1C1830" strokeWidth="4" />
+            <rect x={x - 110} y={900 - i * 40} width="220" height="180" fill="#3E8A3A" stroke="#1C1830" strokeWidth="5" />
+            <rect x={x - 66} y={830 - i * 40} width="132" height="80" fill="#3E8A3A" stroke="#1C1830" strokeWidth="5" />
+          </g>
+        ))}
+        {/* Boden aus Blöcken */}
+        {HILL.map((n, c) => Array.from({ length: n }, (_, r) => {
+          const y = 1920 - (r + 1) * BLK + 40;
+          const top = r === n - 1;
+          return <Block key={`${c}-${r}`} x={c * BLK - 45} y={y} top="#5DBB4A" side={top ? "#8A5A36" : r < 3 ? "#7E7E86" : "#8A5A36"} grass={top} seed={c * 7 + r} />;
+        }))}
+      </g>
+    );
+  },
+  Mid: () => <g />,
+  Fore: () => <g />,
+};
+
+const ORE = [[1, 2, "#4EE2DC"], [3, 5, "#2A2A30"], [9, 3, "#4EE2DC"], [7, 6, "#D8A35A"], [10, 8, "#4EE2DC"], [2, 9, "#2A2A30"], [6, 1, "#D8A35A"], [11, 5, "#2A2A30"]] as const;
+const Mine: Loc = {
+  floorY: 1560,
+  Back: () => {
+    const f = useCurrentFrame();
+    return (
+      <g>
+        <rect x="-80" y="-80" width={W + 160} height={H + 160} fill="#2E2E36" />
+        {Array.from({ length: 13 }, (_, c) => Array.from({ length: 22 }, (_, r) => (
+          <rect key={`${c}-${r}`} x={c * BLK - 45} y={r * BLK - 20} width={BLK} height={BLK} fill={(c * 5 + r * 3) % 7 === 0 ? "#45454F" : "#3A3A44"} stroke="#1C1830" strokeWidth="3" />
+        )))}
+        {ORE.map(([c, r, col], i) => (
+          <g key={i}>
+            {col === "#4EE2DC" && <circle cx={c * BLK} cy={r * BLK + 25 + 380} r="80" fill="#4EE2DC" opacity={0.12 + 0.06 * Math.sin(f / 8 + i)} />}
+            {[[14, 18], [50, 12], [30, 50], [62, 58], [12, 64]].map(([dx, dy], k) => (
+              <rect key={k} x={c * BLK - 45 + dx} y={r * BLK - 20 + 380 + dy} width="18" height="18" fill={col} stroke="#1C1830" strokeWidth="2" />
+            ))}
+          </g>
+        ))}
+        {/* Fackeln */}
+        {[200, 880].map((x, i) => (
+          <g key={x}>
+            <circle cx={x} cy="760" r="120" fill="#FFB347" opacity={0.16 + 0.05 * Math.sin(f / 3 + i)} />
+            <rect x={x - 9} y="760" width="18" height="70" fill="#7A5332" stroke="#1C1830" strokeWidth="3" />
+            <rect x={x - 12} y="736" width="24" height="26" fill="#FFD24A" stroke="#1C1830" strokeWidth="3" />
+          </g>
+        ))}
+        {/* Höhlenboden */}
+        {Array.from({ length: 13 }, (_, c) => Array.from({ length: 4 }, (_, r) => (
+          <Block key={`f${c}-${r}`} x={c * BLK - 45} y={1560 + r * BLK} top="#5A5A64" side="#55555F" seed={c + r} />
+        )))}
+      </g>
+    );
+  },
+  Mid: () => <g />,
+  Fore: () => <g />,
+};
+
+export const LOCATIONS: Record<string, Loc> = { blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {

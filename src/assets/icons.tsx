@@ -68,3 +68,12 @@ export const BulbIcon: React.FC<A & { color?: string }> = ({ color = "#FFD36B", 
     <path d="M-4 -60 Q-8 -48 -4 -36" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".7" />
   </g></G>
 );
+
+/** Kantiger Diamant (Klötzchen-Look, eigene Zeichnung) */
+export const DiamondIcon: React.FC<A & { color?: string }> = ({ color = "#4EE2DC", ...a }) => (
+  <G {...a}><g transform="scale(.62)">
+    <path d="M-36 -52 L-20 -72 H20 L36 -52 L0 -6Z" fill={color} {...thin} />
+    <path d="M-36 -52 H36 M-20 -72 L-8 -52 L0 -6 L8 -52 L20 -72" fill="none" stroke="#1C1830" strokeWidth="3" />
+    <path d="M-18 -64 l8 0" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".85" />
+  </g></G>
+);
