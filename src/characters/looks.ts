@@ -499,6 +499,22 @@ export const LOOKS: Record<string, Look> = {
     bodyW: 128, heightScale: 1.0, sleeves: "long", brows: "#4A3828",
     stubble: true, mustache: "#5A4636",
   },
+  /* ---- Modern Family (eigene Karikaturen) ---- */
+  phil: {
+    skin: "#F0C6A4", skinShade: "#D9A986",
+    hair: { color: "#7A5A3A", style: "ted" },
+    top: { kind: "blazer", color: "#3E4C6E", accent: "#2E3A58", shirt: "#BFD6EE" },
+    tie: "#C9A227",
+    pants: "#3A3F52", shoes: "#2A1E16",
+    bodyW: 124, heightScale: 1.05, sleeves: "long", brows: "#5A4028",
+  },
+  claire: {
+    skin: "#F2CBAA", skinShade: "#DCAE8C",
+    hair: { color: "#C99A55", style: "long" },
+    top: { kind: "sweater", color: "#D8654F", accent: "#B84E3C" },
+    pants: "#2E3446", shoes: "#1C1830",
+    bodyW: 106, heightScale: 0.95, sleeves: "long", brows: "#8A6436",
+  },
   clark: {
     skin: "#F1C29C", skinShade: "#DDA67E",
     hair: { color: "#5A3A22", style: "ted" },

@@ -1,0 +1,9 @@
+{
+  "series": "Modern Family",
+  "slug": "mf",
+  "mood": "Sonniges Los Angeles: helle Vorstadt, blauer Himmel, Rasen, Palme; Phil im Anzug mit Maklerschild",
+  "palette": { "skyTop": "#5FA8E0", "skyBottom": "#CDE8F6", "accent": "#C9A227" },
+  "characters": { "phil": "phil", "claire": "claire" },
+  "locations": ["dunphy", "street", "apartment"],
+  "notes": "Keine Logos, Schriftzüge, Clips, Titelmusik oder Original-Artwork. Figuren als eigene, vereinfachte Karikaturen. Maklerschild ohne Firmennamen."
+}

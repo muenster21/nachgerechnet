@@ -13,7 +13,7 @@ const COL: Record<string, string> = { UNMÖGLICH: "#D62839", KNAPP: "#F08A1C", R
 type Cue = string | number;
 
 /** Folgen-Aufruf vor der Endzahl (Regel 5, Teil 1): große Karte bis zum Stempel, danach kleines Abzeichen oben. */
-const FollowCard: React.FC<{ start: number; hit: number; text?: string; goal?: string }> = ({ start, hit, text, goal }) => {
+const FollowCard: React.FC<{ start: number; hit: number; text?: string; goal?: string; badge?: boolean }> = ({ start, hit, text, goal, badge = true }) => {
   const frame = useCurrentFrame();
   const p = usePop(start, 12);
   if (frame < start) return null;
@@ -21,6 +21,7 @@ const FollowCard: React.FC<{ start: number; hit: number; text?: string; goal?: s
   const [have, want] = (goal ?? "").split("/").map((x) => parseInt(x.replace(/\D/g, ""), 10));
   const share = have && want ? Math.min(1, have / want) : 0;
   const pulse = 1 + Math.sin(frame / 5) * 0.03;
+  if (!big && !badge) return null;
   if (!big) {
     // kleines Abzeichen über der Rechenzeile
     return (
@@ -70,7 +71,7 @@ const TaskCard: React.FC<{ start: number; text: string; top?: number }> = ({ sta
 
 /** Urteil: Stempel knallt ins Bild (Schütteln, Blitz, Sound-Logo), die Serienfiguren reagieren darunter.
  *  Optional (Regel 5): `follow` = Folgen-Aufruf vor dem Stempel, `task` = „JETZT DU“-Karte am Schluss (ersetzt `sub`). */
-export const VerdictScene: React.FC<{ s: { stage?: StageSpec; verdict: VerdictKind | string; at?: string | number; calc?: string; sub?: string; follow?: { at: Cue; text?: string; goal?: string }; task?: { at: Cue; text: string; top?: number } } }> = ({ s }) => {
+export const VerdictScene: React.FC<{ s: { stage?: StageSpec; verdict: VerdictKind | string; at?: string | number; calc?: string; sub?: string; follow?: { at: Cue; text?: string; goal?: string; badge?: boolean }; task?: { at: Cue; text: string; top?: number } } }> = ({ s }) => {
   const { at } = useScene();
   const frame = useCurrentFrame();
   const hit = typeof s.at === "number" ? s.at : at(s.at, 20);
@@ -104,7 +105,7 @@ export const VerdictScene: React.FC<{ s: { stage?: StageSpec; verdict: VerdictKi
           </div>
         )}
       </div>
-      {s.follow && <FollowCard start={followAt} hit={hit} text={s.follow.text} goal={s.follow.goal} />}
+      {s.follow && <FollowCard start={followAt} hit={hit} text={s.follow.text} goal={s.follow.goal} badge={s.follow.badge} />}
       {s.task && <TaskCard start={taskAt} text={s.task.text} top={s.task.top} />}
       {s.sub && k > 10 && subOut > 0 && (
         <div style={{ position: "absolute", left: 70, width: 860, top: 890, textAlign: "center", fontFamily: FONT_TEXT, fontWeight: 900, fontSize: 52, color: "#fff", WebkitTextStroke: `9px ${BRAND.ink}`, paintOrder: "stroke fill", opacity: Math.min(1, (k - 10) / 8) * subOut, zIndex: 30 }}>{s.sub.split("\n").map((l, i) => <div key={i}><span style={{ background: "rgba(28,24,48,.82)", borderRadius: 18, padding: "4px 22px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", lineHeight: 1.45 }}>{l}</span></div>)}</div>

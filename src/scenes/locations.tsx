@@ -1537,7 +1537,74 @@ const Oxford: Loc = {
   Fore: () => <g />,
 };
 
-export const LOCATIONS: Record<string, Loc> = { oxford: Oxford, blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
+
+/** Vorstadthaus in Los Angeles bei Sonne: zweistöckig, weiße Fenster, Rasen, Palme, Maklerschild ohne Schrift (eigene Zeichnung, kein Serienbild). */
+const Dunphy: Loc = {
+  floorY: 1700,
+  Back: () => {
+    const f = useCurrentFrame();
+    const wall = "#E9DCC2", wallD = "#CDBB98", roof = "#5A6272", trim = "#FBFAF6";
+    const Win: React.FC<{ x: number; y: number; w?: number; h?: number }> = ({ x, y, w = 150, h = 170 }) => (
+      <g>
+        <rect x={x - w / 2 - 22} y={y} width="22" height={h} fill="#3E5A7A" stroke="#1C1830" strokeWidth="4" />
+        <rect x={x + w / 2} y={y} width="22" height={h} fill="#3E5A7A" stroke="#1C1830" strokeWidth="4" />
+        <rect x={x - w / 2} y={y} width={w} height={h} fill="#A9CBE6" stroke="#1C1830" strokeWidth="6" />
+        <path d={`M${x} ${y} V${y + h} M${x - w / 2} ${y + h / 2} H${x + w / 2}`} stroke={trim} strokeWidth="8" />
+        <path d={`M${x - w / 2 + 14} ${y + 14} L${x - 20} ${y + h / 2 - 20}`} stroke="#fff" strokeWidth="8" opacity=".55" />
+        <rect x={x - w / 2 - 12} y={y + h} width={w + 24} height="16" fill={trim} stroke="#1C1830" strokeWidth="4" />
+      </g>
+    );
+    return (
+      <g>
+        <Gradient id="dnSky" a="#5FA8E0" b="#CDE8F6" y2={1200} />
+        <circle cx="900" cy="260" r="90" fill="#FFE27A" opacity=".95" />
+        <circle cx="900" cy="260" r="150" fill="#FFE27A" opacity=".18" />
+        <Cloud x={180 + f * 0.25} y={330} s={1.1} color="#FFFFFF" />
+        <Cloud x={700 - f * 0.15} y={470} s={0.8} color="#FFFFFF" />
+        {/* Hügel mit Nachbarhäusern */}
+        <path d={`M-80 1000 Q300 900 620 980 T${W + 80} 960 V1200 H-80Z`} fill="#9DBF7A" />
+        {/* Haus */}
+        <rect x="90" y="820" width="900" height="620" fill={wall} stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M90 ${850 + i * 46} H990`} stroke={wallD} strokeWidth="4" opacity=".7" />)}
+        <path d="M50 830 L300 640 H780 L1030 830Z" fill={roof} stroke="#1C1830" strokeWidth="6" />
+        <path d="M60 822 H1020" stroke={trim} strokeWidth="14" />
+        <rect x="430" y="560" width="70" height="120" fill="#B86A4E" stroke="#1C1830" strokeWidth="5" />
+        <Win x={220} y={890} /><Win x={540} y={890} /><Win x={860} y={890} />
+        <Win x={220} y={1170} /><Win x={860} y={1170} />
+        {/* Vordach und Tür */}
+        <path d="M400 1130 H680 L700 1160 H380Z" fill={roof} stroke="#1C1830" strokeWidth="5" />
+        <rect x="395" y="1160" width="16" height="280" fill={trim} stroke="#1C1830" strokeWidth="4" />
+        <rect x="669" y="1160" width="16" height="280" fill={trim} stroke="#1C1830" strokeWidth="4" />
+        <rect x="470" y="1190" width="140" height="250" fill="#2F4E7A" stroke="#1C1830" strokeWidth="6" />
+        <rect x="490" y="1215" width="100" height="90" fill="#24406A" stroke="#1C1830" strokeWidth="3" />
+        <circle cx="590" cy="1330" r="8" fill="#E8C47A" stroke="#1C1830" strokeWidth="2" />
+        {/* Hecken */}
+        {[130, 250, 830, 950].map((x) => <ellipse key={x} cx={x} cy="1430" rx="80" ry="48" fill="#4E7A3A" stroke="#1C1830" strokeWidth="5" />)}
+        {/* Rasen und Weg */}
+        <rect x="-80" y="1440" width={W + 160} height={H - 1420} fill="#7DB257" stroke="#1C1830" strokeWidth="5" />
+        {Array.from({ length: 40 }, (_, i) => <path key={i} d={`M${(i * 131) % 1080} ${1500 + ((i * 71) % 400)} l8 -22 l8 22`} stroke="#5E9440" strokeWidth="4" fill="none" />)}
+        <path d={`M470 1440 H610 L760 ${H + 20} H320Z`} fill="#D9CBB0" stroke="#1C1830" strokeWidth="5" />
+      </g>
+    );
+  },
+  Mid: () => (
+    <g>
+      {/* Maklerschild ohne Schrift: Haus-Symbol */}
+      <rect x="884" y="1360" width="14" height="300" fill="#FBFAF6" stroke="#1C1830" strokeWidth="4" />
+      <rect x="884" y="1380" width="150" height="14" fill="#FBFAF6" stroke="#1C1830" strokeWidth="4" />
+      <rect x="914" y="1394" width="12" height="30" fill="#1C1830" /><rect x="994" y="1394" width="12" height="30" fill="#1C1830" />
+      <rect x="890" y="1424" width="140" height="100" rx="8" fill="#D62839" stroke="#1C1830" strokeWidth="5" />
+      <path d="M925 1500 V1470 L960 1442 L995 1470 V1500Z" fill="#FBFAF6" stroke="#1C1830" strokeWidth="4" />
+    </g>
+  ),
+  Fore: () => (
+    <g>
+      <Palm x={-30} y={1980} s={1.6} />
+    </g>
+  ),
+};
+
+export const LOCATIONS: Record<string, Loc> = { dunphy: Dunphy, oxford: Oxford, blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {

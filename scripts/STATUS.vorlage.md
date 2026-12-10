@@ -6,11 +6,11 @@
 | Stand | Recherche / Skript / Text freigegeben / Kontaktbogen freigegeben / vertont / gerendert / gepostet |
 | Letzte Änderung | <Datum> |
 | Länge | |
-| Testgruppe (Regel 3) | Test A: Ergebnis vorne / Test B: Frage |
 | Suchsatz (Regel 15) | |
 | Aufruf vor der Endzahl (Regel 5) | Folg mir, dann rechne ich als Nächstes <Serie A> oder <Serie B>. |
 | Kommentar-Aufgabe am Schluss (Regel 5) | Jetzt du: …? (Lösung: …) |
-| Teilen-Zeile, Caption Zeile 1 (Regel 6) | Schick das dem, der … 👇 |
+| Einstieg (Regel 2) | <Bild aus dem Leben der Figur, ≤ 8 Wörter> + <Frage> |
+| Uhrzeit Posten | 17–21 Uhr |
 | KI-Schalter beim Upload gesetzt (Regel 20) | ja / nein |
 
 ## Entscheidungen des Nutzers
