@@ -739,3 +739,18 @@ export const FuseBox: React.FC<A & { tripAt?: string | number }> = ({ tripAt, ..
     </G>
   );
 };
+
+/** Zusagebrief (Uni): Umschlag mit rotem Siegel, Brief mit Zeilen und „ZUSAGE“. Kein Wappen, kein Uni-Name. */
+export const Letter: React.FC<A & { text?: string }> = ({ text = "ZUSAGE", ...a }) => (
+  <G {...a}>
+    <rect x="-120" y="-40" width="240" height="150" rx="8" fill="#E9DFC8" stroke="#1C1830" strokeWidth="6" />
+    <path d="M-120 -40 L0 50 L120 -40" fill="none" stroke="#1C1830" strokeWidth="5" />
+    <rect x="-92" y="-210" width="184" height="210" rx="6" fill="#FFFDF6" stroke="#1C1830" strokeWidth="6" transform="rotate(-6)" />
+    <g transform="rotate(-6)">
+      <text x="0" y="-160" textAnchor="middle" fontFamily="Anton" fontSize={Math.min(34, 220 / text.length)} fill="#1F4E8C" letterSpacing="2">{text}</text>
+      {[-120, -96, -72, -48].map((y) => <rect key={y} x="-66" y={y} width={y === -48 ? 80 : 132} height="8" rx="4" fill="#B9B2A0" />)}
+    </g>
+    <circle cx="0" cy="62" r="26" fill="#B3261E" stroke="#1C1830" strokeWidth="5" />
+    <circle cx="0" cy="62" r="12" fill="none" stroke="#7E1A14" strokeWidth="4" />
+  </G>
+);

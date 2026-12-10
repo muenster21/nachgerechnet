@@ -1475,7 +1475,69 @@ const Mine: Loc = {
   Fore: () => <g />,
 };
 
-export const LOCATIONS: Record<string, Loc> = { blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
+
+/* ================= Oxford (Maxton Hall, Staffel 3) ================= */
+/** Universitätsstadt: honigfarbene College-Fassaden, Kuppelbau, Türmchen, Rasen-Quad. Ohne Wappen, Schilder, echte Gebäudenamen. */
+const Oxford: Loc = {
+  floorY: 1660,
+  Back: () => {
+    const f = useCurrentFrame();
+    const stone = "#D9B97A", stoneD = "#B8955A", stoneL = "#E8CF98", lead = "#5C6678";
+    const Win: React.FC<{ x: number; y: number; w?: number; h?: number; lit?: boolean }> = ({ x, y, w = 50, h = 100, lit }) => (
+      <g>
+        <path d={`M${x - w / 2} ${y} V${y - h + w / 2} Q${x} ${y - h - w / 3} ${x + w / 2} ${y - h + w / 2} V${y}Z`} fill={lit ? "#F2C66A" : "#2E3A4E"} stroke="#1C1830" strokeWidth="5" />
+        <path d={`M${x} ${y} V${y - h + 6} M${x - w / 2} ${y - h * 0.45} H${x + w / 2}`} stroke="#1C1830" strokeWidth="3" opacity=".6" />
+      </g>
+    );
+    const Spire: React.FC<{ x: number; base: number; h: number; w: number }> = ({ x, base, h, w }) => (
+      <g>
+        <rect x={x - w / 2} y={base - h * 0.45} width={w} height={h * 0.45 + 40} fill={stoneD} stroke="#1C1830" strokeWidth="6" />
+        <path d={`M${x - w / 2 - 8} ${base - h * 0.45} L${x} ${base - h} L${x + w / 2 + 8} ${base - h * 0.45}Z`} fill={stoneL} stroke="#1C1830" strokeWidth="6" />
+        {[-1, 1].map((d) => <path key={d} d={`M${x + d * (w / 2)} ${base - h * 0.45} l${d * 10} -50 l${d * 10} 50Z`} fill={stoneL} stroke="#1C1830" strokeWidth="4" />)}
+        <Win x={x} y={base - h * 0.2} w={w * 0.45} h={w * 0.9} lit />
+      </g>
+    );
+    return (
+      <g>
+        <Gradient id="oxSky" a="#8FA9C9" b="#F1E6D2" y2={1150} />
+        <Cloud x={180 + f * 0.18} y={260} s={1.1} color="#FBF6EC" />
+        <Cloud x={860 - f * 0.1} y={400} s={0.8} color="#FBF6EC" />
+        {/* ferne Türme */}
+        {[[90, 980, 520, 70], [300, 980, 600, 60], [880, 980, 560, 66], [1010, 980, 480, 60]].map(([x, b, h, w], i) => <Spire key={i} x={x} base={b} h={h} w={w} />)}
+        {/* Kuppelbau in der Mitte */}
+        <rect x="330" y="760" width="420" height="300" fill={stone} stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 8 }, (_, i) => <rect key={i} x={346 + i * 52} y="790" width="18" height="250" fill={stoneL} stroke="#1C1830" strokeWidth="3" />)}
+        <rect x="350" y="700" width="380" height="64" fill={stoneD} stroke="#1C1830" strokeWidth="6" />
+        <path d="M370 700 Q540 470 710 700Z" fill={lead} stroke="#1C1830" strokeWidth="6" />
+        <path d="M440 700 Q540 520 640 700" fill="none" stroke="#1C1830" strokeWidth="3" opacity=".5" />
+        <rect x="515" y="500" width="50" height="60" fill={stoneL} stroke="#1C1830" strokeWidth="5" />
+        <path d="M505 500 Q540 440 575 500Z" fill={lead} stroke="#1C1830" strokeWidth="5" />
+        {/* College-Front mit Zinnen */}
+        <rect x="-60" y="1040" width={W + 120} height="390" fill={stone} stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 22 }, (_, i) => <rect key={i} x={i * 52 - 60} y="1010" width="30" height="34" fill={stone} stroke="#1C1830" strokeWidth="5" />)}
+        {[70, 200, 330, 750, 880, 1010].map((x, i) => <Win key={x} x={x} y={1260} lit={i % 2 === 1} />)}
+        {/* Torbogen */}
+        <rect x="420" y="1060" width="240" height="370" fill={stoneD} stroke="#1C1830" strokeWidth="6" />
+        <path d="M465 1430 V1270 Q540 1170 615 1270 V1430Z" fill="#4A2E1C" stroke="#1C1830" strokeWidth="6" />
+        <path d="M540 1210 V1430" stroke="#1C1830" strokeWidth="5" />
+        {/* Rasen-Quad und Weg */}
+        <rect x="-60" y="1430" width={W + 120} height={H - 1410} fill="#79A456" stroke="#1C1830" strokeWidth="5" />
+        {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M-60 ${1470 + i * 50} H${W + 60}`} stroke="#6E9A4E" strokeWidth="18" opacity=".5" />)}
+        <path d={`M465 1430 H615 L860 ${H + 20} H220Z`} fill="#D9CBA6" stroke="#1C1830" strokeWidth="5" />
+        {Array.from({ length: 34 }, (_, i) => <rect key={i} x={300 + ((i * 89) % 460)} y={1470 + ((i * 47) % 420)} width="26" height="14" rx="5" fill="#BFAF88" />)}
+      </g>
+    );
+  },
+  Mid: () => (
+    <g>
+      {[40, 1040].map((x) => <g key={x}><rect x={x - 14} y="1330" width="28" height="140" fill="#5A3A22" stroke="#1C1830" strokeWidth="5" /><circle cx={x} cy="1300" r="110" fill="#4E7A3A" stroke="#1C1830" strokeWidth="6" /><circle cx={x - 30} cy="1270" r="50" fill="#5E8A46" opacity=".8" /></g>)}
+      {[180, 900].map((x) => <g key={x}><rect x={x - 70} y="1500" width="140" height="18" rx="6" fill="#7A4B2B" stroke="#1C1830" strokeWidth="5" /><rect x={x - 60} y="1518" width="12" height="40" fill="#1C1830" /><rect x={x + 48} y="1518" width="12" height="40" fill="#1C1830" /></g>)}
+    </g>
+  ),
+  Fore: () => <g />,
+};
+
+export const LOCATIONS: Record<string, Loc> = { oxford: Oxford, blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {
