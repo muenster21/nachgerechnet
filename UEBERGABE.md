@@ -135,6 +135,27 @@ Jedes Video in einer **neuen Sitzung** starten. Das spart Kontext, und die Sitzu
   - Die alten Videos tragen den Kanal weiter: Roadtrip 4,6K und Charlie 1,6K der 12,1K Aufrufe in 7 Tagen.
   - Bei 60 s sind nur noch 7–9 % dabei, ganz gesehen 1–3 %. Die letzten Videos waren 76–82 s lang, also über dem Ziel von 62–70 s (Regel 4).
   - Kommentar-Wünsche: „Modern Family“ (Friends-Video), Roadtrip: „Kreditkartenbetrug und Billard“ (steht im Video, aber nur in einem Satz) und „sie schlafen nicht jede Nacht im Motel“.
+- **Analyse 10.12.** (Nutzer: „die letzten drei Videos haben absolut gar nicht funktioniert“). Werte aus TikTok Studio (Bindungskurve über `aweme/v2/data/insight`, Typ `video_retention_rate_realtime`), 96–99 % „Für dich“ bei allen:
+
+  | Video | Aufrufe | nach 2 s | nach 5 s | nach 30 s | nach 60 s | Ø Sehdauer |
+  |---|---|---|---|---|---|---|
+  | Supernatural Roadtrip (Treffer) | 60K | 73 % | 54 % | 37 % | 24 % | – |
+  | Knast (Treffer) | 4,5K | 71 % | 59 % | 29 % | 16 % | – |
+  | Charlie Harper (Treffer) | 33K | 65 % | 49 % | 35 % | 23 % | – |
+  | Maxton Treppenlift (06.12.) | 3,3K | 59 % | 48 % | 20 % | 9 % | 18,4 s |
+  | Bescherung (07.12.) | 286 | **49 %** | **28 %** | 10 % | 2 % | **8,9 s** |
+  | Minecraft (09.12.) | 257 | 69 % | 48 % | 34 % | 15 % | 24,2 s |
+  | Maxton Oxford (10.12., erste Stunden) | 224 | 58 % | **30 %** | 7 % | 2 % | **8,1 s** |
+
+  Befunde:
+  - **Bescherung und Oxford verlieren die Leute in den ersten 5 s** (nur 28–30 % bleiben, vorher ~50 %). Ø Sehdauer halbiert (8 s statt 18–24 s). TikTok testet jedes Video mit ~250 Leuten; bei so einem Einstieg geht es nicht weiter.
+  - **Was sich am 07.12. geändert hat, steckt genau im Einstieg:** Gesprochener erster Satz ist jetzt ein Etikett („Schöne Bescherung: Clarks Lichter in Deutschland.“, „Maxton Hall in echt: Was kostet …“), danach sofort zwei bis drei Zahlen. Im ersten Bild stehen vier Textblöcke (3-zeiliger Titel, Zahlen-Chip, Namensschild, Untertitel). Die Treffer starten mit einem Bild aus dem Leben der Figur in 4–6 Wörtern („Fünfzehn Staffeln Monster jagen. Kein Gehalt, keine Krankenversicherung. Wie bezahlen Sam und Dean das?“, „Strandhaus in Malibu, Bourbon am Mittag.“, „Zwei Jahre Knast.“) und haben im Bild nur einen kurzen Titel (4–5 Wörter).
+  - **Minecraft hielt gut** (48 % nach 5 s, 24 s Ø, bester Wert seit Wochen): Sein Hook öffnet eine echte „Warte, was?“-Frage („Im Spiel nur 24 Diamanten. In echt wiegt jeder 391 Kilo.“). Trotzdem nur 257 Aufrufe: Spiele ziehen bei diesem Publikum nicht (GTA 707), dazu gepostet um 22:15.
+  - **Themen:** Treffer fragen nach dem Leben und Geld der Figur (Roadtrip, Charlie, Dexters Gehalt, Knast, Professor, Barney). Flops rechnen einen Gegenstand um (Lichter, Tassen, Diamanten, Ziegen, Galeonen, Tasche).
+  - Alle drei Flops haben die neue Caption „Schick das dem …“. Nicht belegbar, ob das schadet; die Treffer hatten eine Frage als Caption.
+  - Posting-Zeit: Bescherung 22:39 und Minecraft 22:15 waren spät; Treffer kamen 11:42, 20:17, 20:55.
+  - **Vorbild vom Nutzer (gespeichert 10.12.):** https://www.tiktok.com/@theseomethod/video/7717472526707838221 – „Open and close loops“: Jeder Satz beantwortet die letzte Frage und wirft sofort eine neue auf („Mein Bruder war zwei Tage verschwunden.“ → „Wir fanden sein Auto am Flughafen.“ → „Er hatte ein One-Way-Ticket nach Vegas.“). Unsere Stufen („Stufe eins: … Stufe zwei: …“) zählen dagegen nur auf; die einzige offene Frage ist die Endzahl.
+  - **Vorschläge (Entscheidung des Nutzers offen):** (1) Erster Satz wieder wie bei den Treffern: Leben der Figur in ≤ 8 Wörtern plus Frage, kein „<Serie> in echt:“-Etikett vorne (Serienname ins Bild und in die Caption). (2) Erstes Bild: nur Titel mit ≤ 5 Wörtern und Figur, Chip und Namensschild erst ab 1,5 s. (3) Skript als Kette offener Schleifen: jede Stufe endet mit einer neuen Frage oder Wendung statt „Stufe drei:“. (4) Themen: Leben/Geld der Figur statt Gegenstand umrechnen, Spiele erst mal pausieren. (5) Posten zwischen 17 und 21 Uhr. (6) Caption wieder mit der Frage beginnen.
 - Danach hat der Nutzer die Hook-Regel festgelegt: Frage statt Antwort (Regel 2/3).
 - Videos mit eigener Rechnung (Roadtrip, Fässer) laufen gut. TikTok hat Videos wegen Originalität geboostet.
 - **Fehler, die nicht wieder passieren dürfen:**
