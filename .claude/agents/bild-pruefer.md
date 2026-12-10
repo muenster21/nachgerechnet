@@ -18,7 +18,8 @@ Lies `STYLE_BIBLE.md` (B4, B7, B10) und `output/<slug>/scenes.json`. Sieh dir `o
 6. Figuren sind erkennbar und nicht gespiegelt (z. B. Startnummern oder Schrift). Haare und Kleidung sitzen richtig.
 6b. Proportionen stimmen: Figur (≈ 1,9 m) nicht größer als Bett, Schrank, Tür, Auto oder Haus. Faustregel Wohnung: Figur h ≈ 680–720, Bett s ≈ 1,45, Anzugschrank s ≈ 1,0. Keine Häuser auf der Straße, keine Figur so groß wie ein Gebäude (Straßenszenen: Figur klein auf dem Gehweg oder Szene in den Innenraum verlegen).
 6c. Rechnungen im Bild nachrechnen: Stimmt „A × B“ wörtlich mit dem angezeigten Ergebnis? Bei Währungswechsel muss der Zwischenschritt sichtbar sein.
-7. Der Hook (Szene 1) verrät auf keinem Chip die Antwort.
+7. Der Einstieg (Szene 1) verrät auf keinem Chip die Antwort. Im Standbild bei 0,5 s stehen nur der Titel (höchstens 5 Wörter), die Figur und die Untertitel, noch keine Zahl und kein Namensschild.
+8. Ruhiges Bild (Regel 22, Nutzer 10.12.: „man weiß nicht mehr, wo man hinschauen soll“): Zähle in jedem Standbild die Textelemente neben den Untertiteln (Titel, Chip, Namensschild, Fakt-Zahl, Unterzeile, Schild). Mehr als zwei → ÄNDERN. Mehr als eine Zahl gleichzeitig → ÄNDERN (Ausnahme Kassenbon mit höchstens 3 Zeilen plus Summe).
 
 ## Antwort
 Höchstens 20 Zeilen: zuerst **OK** oder **ÄNDERN**, dann je Fund die Szenen-ID, das Problem und den vermutlichen Ort im Code bzw. in `scenes.json` (z. B. „Chip top zu hoch“). Melde keine Geschmacksfragen.

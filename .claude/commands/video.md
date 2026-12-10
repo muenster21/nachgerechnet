@@ -16,28 +16,21 @@ Zielgruppe 18–34, Serien-, Film- und Gamingfans ohne Finanzwissen. Ton: locker
 ## 2. Skript → `scenes.json`, `script.md`, `hooks.txt`, `caption.txt` (Entwurf)
 - Etwa 140–160 Wörter, gesprochene Sprache, kurze Sätze, Zahlen gerundet, Schätzungen benennen.
 - Vorher festlegen und in `STATUS.md` eintragen:
-  - die Testgruppe („Test A: Ergebnis vorne“ oder „Test B: Frage“, abwechselnd, bis je 3 Videos fertig sind),
   - den Suchsatz (Regel 15),
-  - die Teilen-Zeile (Regel 6),
   - die Kommentar-Aufgabe für den Schluss (Regel 5).
-- Aufbau (Regeln 2, 3, 5, 17, 18 in `UEBERGABE.md`):
-  1. **Hook (0–2 s):** Der erste Satz nennt die Serie und spricht den Zuschauer an („du“, „dein“) oder holt die Rechnung nach Deutschland. Im Bild stehen Serie, Figur und überraschende Zahl, der Suchsatz als Titel. Optional ein kurzer Spruch mit belegtem Wortlaut (`SPRUECHE.md`). Test A nennt hier schon das Ergebnis, Test B nur Frage und Zahl.
-  2. **Was die Serie zeigt.** Figuren tragen beim ersten Auftritt ein Namensschild „NAME · ROLLE“.
-  3. **Rechnung in nummerierten Stufen, die sich steigern** („Posten 1 …“, „Tag 1 … ein Jahr“), jede mit einem konkreten, witzigen Bild. Bei 20–30 s kommt eine Zwischenzahl. Annahmen aussprechen. Die letzte Stufe holt die Zahl in den Alltag des Zuschauers.
+- Thema: Leben und Geld einer Figur, keine Gegenstände umrechnen, Spiele vorerst pausiert (Regel 11).
+- Aufbau (Regeln 2, 3, 5, 17, 18, 22 in `UEBERGABE.md`):
+  1. **Einstieg (0–3 s):** ein Bild aus dem Leben der Figur in höchstens 8 Wörtern, dann sofort die Frage, die den Suchsatz enthält („Strandhaus in Malibu, Bourbon am Mittag. Was kostet Charlie Harpers Leben pro Jahr?“). Kein „<Serie> in echt:“ vorne, keine Wenn-dann-Sätze, höchstens eine Zahl in den ersten 5 s. Im Bild nur ein kurzer Titel (höchstens 5 Wörter) und die Figur; eine Zahl frühestens ab 1,5 s. Optional ein kurzer Spruch mit belegtem Wortlaut (`SPRUECHE.md`).
+  2. **Was die Serie zeigt.** Figuren tragen beim ersten Auftritt ein Namensschild „NAME · ROLLE“ (nicht gleichzeitig mit einem neuen Zahlen-Chip).
+  3. **Rechnung als Kette offener Fragen:** Jeder Schritt beantwortet die letzte Frage und wirft eine neue auf („Und das ist noch der billige Teil.“, „Nur: Woher kommt das Geld?“). Die Schritte steigern sich, aber ohne „Stufe eins: …“. Jeder Schritt hat ein konkretes, witziges Bild. Bei 20–30 s kommt eine Zwischenzahl. Annahmen aussprechen. Der letzte Schritt holt die Zahl in den Alltag des Zuschauers.
   4. **Aufruf direkt vor der Endzahl,** mit Nutzen oder Ziel: „Folg mir, dann rechne ich als Nächstes <Serie A> oder <Serie B>.“ (zwei passende Serien aus dem Themenplan, Abschnitt 6a) oder „Nur 2 von 1.000 folgen mir. Hilf mir zu den 500.“
   5. **Endzahl mit Stempel.**
   6. **Kommentar-Aufgabe als letzter Satz:** „Jetzt du: <kleine Rechenaufgabe>?“, „<A> oder <B>?“ oder „Deine Serie war nicht dabei? Schreib sie in die Kommentare …“. Danach sofort Ende. `end2.mp3` nur noch für alte Videos.
+- **Ruhiges Bild (Regel 22):** neben den Untertiteln höchstens zwei Textelemente gleichzeitig, höchstens eine Zahl gleichzeitig (Kassenbon: höchstens 3 Zeilen plus Summe), höchstens ein Chip pro Szene, keine Nebenrechnungen oder Quellen im Bild.
 - Länge: 62–70 s, sicher über 60 s. Jede Szene bringt eine neue Zahl oder Wendung.
-- `caption.txt` gleich mitschreiben (Reihenfolge nach Regel 6), damit `skript-pruefer` sie prüft:
-  1. „Schick das dem, der … 👇“
-  2. Suchsatz
-  3. Zahl mit Quelle
-  4. „Ehrlich: <größte Annahme>“
-  5. die Kommentar-Aufgabe mit 👇
-  6. genau 5 Hashtags
-  7. „Stimme KI-generiert“
+- `caption.txt` gleich mitschreiben (kurz, Regel 6), damit `skript-pruefer` sie prüft: die Einstiegsfrage mit 1–2 Emojis, genau 5 Hashtags, „Stimme KI-generiert“. Nichts weiter.
 - Anspielung auf die Erzählweise der Serie erlaubt, keine längeren Originalzitate.
-- `hooks.txt`: 3 Hook-Varianten (mit oder ohne Spruch, Spruch immer mit Quelle), die vom Nutzer gewählte („GEWÄHLT“) kommt ins Video. Neue belegte Sprüche in `SPRUECHE.md` eintragen.
+- `hooks.txt`: 3 Einstiegs-Varianten nach Regel 2 (mit oder ohne Spruch, Spruch immer mit Quelle), die vom Nutzer gewählte („GEWÄHLT“) kommt ins Video. Neue belegte Sprüche in `SPRUECHE.md` eintragen.
 - `scenes.json`: pro Szene `id`, `text`, `highlights`, `type` (`location|fact|receipt|data|compare|map|verdict|end`) + Props; Vorlage: `src/demo/showcase.ts`. Mind. 5 verschiedene Szenentypen, spätestens alle 2–3 s neue Bewegung (Szene ≈ ein Satz). Figuren, Posen, Requisiten, Chips an Wörter koppeln (`at: "Wort"`).
 - `script.md` mit Markierung, welche Szene zu welchem Satz gehört.
 
@@ -53,7 +46,7 @@ Details und IDs: `UEBERGABE.md` Abschnitt 4. Danach Transkript gegen Text abglei
 Stimme: Voice-ID aus `config.json`, Modell `eleven_v4`, lebendig erzählt (Regieanweisungen wie [curious], [pause] im Feld `tts` je Szene; nur Tags und Satzzeichen ergänzen). Ohne API-Key über den verbundenen ElevenLabs-Connector: `creative_generate_speech` → MP3 laden → `creative_transcribe_audio` (eleven_scribe_v1) für Wort-Zeitstempel → `node scripts/prepare.mjs <slug> --words transcript-words.json --audio audio.mp3`.
 
 ## 5. Render
-`node scripts/render.mjs <slug>`; Stichproben im fertigen Video vom Agenten **`bild-pruefer`** prüfen lassen und selbst Sync und Ton prüfen. `cover.png` erstellen. `caption.txt` aus Schritt 2 an den vertonten Text anpassen (Reihenfolge nach Regel 6; Hashtags: Serie, Figur, Thema, #serientok, #nachrechner). Beim Hochladen auf TikTok den Schalter „KI-generierte Inhalte“ einschalten (Regel 20). Für Shorts und Reels `video.mp4` ohne TikTok-Wasserzeichen nehmen (Regel 16).
+`node scripts/render.mjs <slug>`; Stichproben im fertigen Video vom Agenten **`bild-pruefer`** prüfen lassen und selbst Sync und Ton prüfen. `cover.png` erstellen. `caption.txt` aus Schritt 2 an den vertonten Text anpassen (kurz nach Regel 6; Hashtags: Serie, Figur, Thema, #serientok, #nachrechner). Zwischen 17 und 21 Uhr posten, sonst für den nächsten Tag 18 Uhr planen. Beim Hochladen auf TikTok den Schalter „KI-generierte Inhalte“ einschalten (Regel 20). Für Shorts und Reels `video.mp4` ohne TikTok-Wasserzeichen nehmen (Regel 16).
 Nach 48 h die Aufrufe in `STATUS.md` eintragen. Ab etwa 3.000 Aufrufen dem Nutzer 2–3 Varianten vorschlagen (Regel 19).
 
 ## 5b. Werbung prüfen (nur wenn die Affiliate-Pipeline vorhanden ist)
