@@ -1,0 +1,9 @@
+{
+  "series": "Kevin – Allein zu Haus",
+  "slug": "kevin",
+  "mood": "Verschneite Vorstadt bei Nacht, Backsteinhaus mit Kranz; drinnen grüne Tapete, Holztreppe, warmes Licht",
+  "palette": { "skyTop": "#0B1030", "skyBottom": "#2B3A6E", "accent": "#C8323A" },
+  "characters": { "kevin": "kevin", "hbandit": "hbandit", "marv": "marv" },
+  "locations": ["mchouse", "mchall"],
+  "notes": "Film (Ausnahme mit Anlass Weihnachten, Sat.1 24.12., Regel 11). Keine Filmbilder, Logos, Titelschrift oder Originalmusik. Figuren als eigene, vereinfachte Karikaturen. Zitate nur mit belegtem Wortlaut (SPRUECHE.md)."
+}

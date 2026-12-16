@@ -402,8 +402,8 @@ const PoolHall: Loc = {
       <g>
         <Gradient id="phWall" a={shade(wood, -0.1)} b={shade(wood, -0.4)} y2={1500} />
         {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${i * 140} 0 V1500`} stroke="#1C1830" strokeOpacity=".3" strokeWidth="4" />)}
-        <NeonSign x={300} y={560} text="POOL" color="#FF5B6E" />
-        <NeonSign x={800} y={700} text="BEER" color="#F6C945" />
+        {p("poolSigns", "on") !== "off" && <NeonSign x={300} y={560} text="POOL" color="#FF5B6E" />}
+        {p("poolSigns", "on") !== "off" && <NeonSign x={800} y={700} text="BEER" color="#F6C945" />}
         <ellipse cx="540" cy="1200" rx="560" ry="300" fill="#FFD98A" opacity=".14" />
         <FloorBoards y={1500} h={H - 1500} color={p("floor", "#3A2418")} line="#24160E" />
       </g>
@@ -1388,6 +1388,103 @@ const Griswold: Loc = {
   },
 };
 
+/* ================= Kevin – Allein zu Haus ================= */
+/** Backsteinhaus in verschneiter Vorstadt bei Nacht (eigene Zeichnung, kein Filmbild). */
+const McHouse: Loc = {
+  floorY: 1680,
+  Back: () => {
+    const f = useCurrentFrame();
+    return (
+      <g>
+        <Gradient id="mcSky" a="#0B1030" b="#2B3A6E" y2={1300} />
+        {Array.from({ length: 34 }, (_, i) => <circle key={i} cx={(i * 263) % 1080} cy={(i * 131) % 420 + 20} r={i % 5 === 0 ? 3.5 : 2} fill="#fff" opacity={0.4 + 0.4 * Math.sin(f / 9 + i)} />)}
+        <rect x="-120" y="1010" width="200" height="420" fill="#2A3150" stroke="#1C1830" strokeWidth="5" />
+        <rect x="1010" y="1000" width="200" height="430" fill="#2A3150" stroke="#1C1830" strokeWidth="5" />
+        {/* Backsteinfassade */}
+        <rect x="80" y="820" width="920" height="600" fill="#8E3B2E" stroke="#1C1830" strokeWidth="6" />
+        {Array.from({ length: 15 }, (_, i) => <path key={i} d={`M80 ${850 + i * 38} H1000`} stroke="#5E2218" strokeOpacity=".55" strokeWidth="3" />)}
+        {Array.from({ length: 15 }, (_, r) => Array.from({ length: 12 }, (_, c) => <path key={`${r}-${c}`} d={`M${80 + c * 80 + (r % 2) * 40} ${812 + r * 38 + 38} v38`} stroke="#5E2218" strokeOpacity=".4" strokeWidth="3" />))}
+        <path d="M60 830 L540 470 L1020 830Z" fill="#2E2A3E" stroke="#1C1830" strokeWidth="6" />
+        <path d="M90 812 L540 482 L990 812 L970 822 L540 510 L110 822Z" fill="#F4F6FA" />
+        {/* Schornstein */}
+        <rect x="780" y="540" width="90" height="170" fill="#8E3B2E" stroke="#1C1830" strokeWidth="6" />
+        <rect x="770" y="530" width="110" height="26" fill="#F4F6FA" stroke="#1C1830" strokeWidth="5" />
+        {GRIS.wins.map(([x, y, w, h], i) => (
+          <g key={i}>
+            <rect x={x - 26} y={y} width="22" height={h} fill="#1F3A2A" stroke="#1C1830" strokeWidth="4" />
+            <rect x={x + w + 4} y={y} width="22" height={h} fill="#1F3A2A" stroke="#1C1830" strokeWidth="4" />
+            <rect x={x} y={y} width={w} height={h} fill="#F6C870" stroke="#F4F0E4" strokeWidth="10" />
+            <rect x={x} y={y} width={w} height={h} fill="none" stroke="#1C1830" strokeWidth="4" />
+            <path d={`M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}`} stroke="#F4F0E4" strokeWidth="6" />
+          </g>
+        ))}
+        <rect x={GRIS.door[0] - 20} y={GRIS.door[1] - 20} width={GRIS.door[2] + 40} height={GRIS.door[3] + 20} fill="#F4F0E4" stroke="#1C1830" strokeWidth="6" />
+        <rect x={GRIS.door[0]} y={GRIS.door[1]} width={GRIS.door[2]} height={GRIS.door[3]} fill="#1F3A2A" stroke="#1C1830" strokeWidth="6" />
+        <circle cx={GRIS.door[0] + GRIS.door[2] / 2} cy={GRIS.door[1] + 90} r="46" fill="none" stroke="#3E7A3A" strokeWidth="18" />
+        <circle cx={GRIS.door[0] + GRIS.door[2] / 2} cy={GRIS.door[1] + 52} r="10" fill="#C8323A" />
+        <circle cx={GRIS.door[0] + GRIS.door[2] - 34} cy={GRIS.door[1] + 150} r="8" fill="#E8C47A" />
+        <rect x="-80" y="1420" width={W + 160} height={H - 1400} fill="#E8ECF6" stroke="#1C1830" strokeWidth="5" />
+        <path d={`M-80 1440 Q200 1400 420 1440 T900 1430 T${W + 80} 1440`} fill="none" stroke="#fff" strokeWidth="10" opacity=".7" />
+        <path d={`M440 1420 L380 ${H + 20} H700 L640 1420Z`} fill="#C9CFDC" />
+      </g>
+    );
+  },
+  Mid: () => (
+    <g>
+      {[150, 930].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="1440" rx="130" ry="70" fill="#24402E" stroke="#1C1830" strokeWidth="6" />
+          <path d={`M${x - 120} 1440 Q${x} 1350 ${x + 120} 1440`} fill="#F4F6FA" opacity=".9" />
+        </g>
+      ))}
+    </g>
+  ),
+  Fore: () => {
+    const f = useCurrentFrame();
+    return (
+      <g>
+        {Array.from({ length: 40 }, (_, i) => {
+          const x = (i * 197 + Math.sin((f + i * 30) / 30) * 40) % 1160 - 40;
+          const y = ((f * (2 + (i % 4)) + i * 211) % 2000) - 60;
+          return <circle key={i} cx={x} cy={y} r={3 + (i % 3) * 2} fill="#fff" opacity=".85" />;
+        })}
+      </g>
+    );
+  },
+};
+
+/** Diele mit Treppe: grüne Tapete, Holztreppe, Haustür, Kranz (eigene Zeichnung). */
+const McHall: Loc = {
+  floorY: 1600,
+  Back: () => (
+    <g>
+      <Gradient id="mhWall" a="#2F5A3E" b="#1E3A28" y2={1500} />
+      {Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${i * 96 + 20} 0 V1500`} stroke="#C9A85A" strokeOpacity=".18" strokeWidth="10" />)}
+      <rect x="-20" y="1180" width={W + 40} height="320" fill="#F4F0E4" opacity=".14" />
+      <rect x="-20" y="1170" width={W + 40} height="16" fill="#E8DCC0" stroke="#1C1830" strokeWidth="4" />
+      {/* Treppe nach oben rechts */}
+      <path d="M520 1500 L1100 760 V1500Z" fill="#6A3E24" stroke="#1C1830" strokeWidth="6" />
+      {Array.from({ length: 9 }, (_, i) => {
+        const x = 540 + i * 66, y = 1480 - i * 84;
+        return <g key={i}><rect x={x} y={y - 20} width="560" height="22" fill="#8A5634" stroke="#1C1830" strokeWidth="4" /><rect x={x} y={y + 2} width="560" height="62" fill="#F4F0E4" stroke="#1C1830" strokeWidth="4" /></g>;
+      })}
+      {/* Geländer */}
+      <path d="M500 1200 L1080 460" stroke="#5A3420" strokeWidth="22" strokeLinecap="round" />
+      {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${530 + i * 66} ${1190 - i * 84} V${1470 - i * 84}`} stroke="#F4F0E4" strokeWidth="10" />)}
+      <rect x="486" y="1180" width="34" height="320" fill="#5A3420" stroke="#1C1830" strokeWidth="5" />
+      {/* Haustür links mit Kranz */}
+      <rect x="70" y="760" width="300" height="740" fill="#F4F0E4" stroke="#1C1830" strokeWidth="6" />
+      <rect x="100" y="800" width="240" height="700" fill="#1F3A2A" stroke="#1C1830" strokeWidth="6" />
+      <circle cx="220" cy="980" r="70" fill="none" stroke="#3E7A3A" strokeWidth="26" />
+      <circle cx="220" cy="920" r="14" fill="#C8323A" />
+      <circle cx="320" cy="1180" r="12" fill="#E8C47A" stroke="#1C1830" strokeWidth="3" />
+      <FloorBoards y={1500} h={H - 1500} color="#5A3A24" line="#3A2418" />
+    </g>
+  ),
+  Mid: () => <g />,
+  Fore: () => <g />,
+};
+
 /* ---------------- Klötzchen-Welt (Minecraft-artig, eigene Zeichnung) ---------------- */
 const BLK = 90; // Kantenlänge eines Blocks
 const Block: React.FC<{ x: number; y: number; top: string; side: string; grass?: boolean; seed?: number }> = ({ x, y, top, side, grass, seed = 0 }) => (
@@ -1604,7 +1701,7 @@ const Dunphy: Loc = {
   ),
 };
 
-export const LOCATIONS: Record<string, Loc> = { dunphy: Dunphy, oxford: Oxford, blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall };
+export const LOCATIONS: Record<string, Loc> = { dunphy: Dunphy, oxford: Oxford, blockworld: BlockWorld, mine: Mine, griswold: Griswold, krustykrab: KrustyKrab, gringotts: Gringotts, wandshop: WandShop, greathall: GreatHall, hospital: Hospital, lockers: Lockers, apartment: Apartment, bar: Bar, street: Street, beachhouse: BeachHouse, deck: Deck, driveway: Driveway, highway: Highway, gasstation: GasStation, motel: Motel, motelroom: MotelRoom, diner: Diner, poolhall: PoolHall, lab: Lab, condo: Condo, marina: Marina, sea: OpenSea, desert: Desert, storage: Storage, bunker: Bunker, cell: Cell, apt4a: Apt4A, stairwell: Stairwell, restaurant: Restaurant, dorm: Dorm, gamefield: GameField, printroom: PrintRoom, tattoostudio: TattooStudio, clinic: Clinic, vault: Vault, meereen: Meereen, centralperk: CentralPerk, centralperkbar: CentralPerkBar, bellhouse: BellHouse, maxtonhall: MaxtonHall, mchouse: McHouse, mchall: McHall };
 
 /** Schlichter Datenhintergrund (dunkel, mit Muster) – ebenfalls bildfüllend. */
 export const Backdrop: React.FC<{ a?: string; b?: string; dots?: string }> = ({ a = "#1D2A52", b = "#0F1630", dots = "#FFFFFF" }) => {

@@ -13,6 +13,8 @@ const dir = path.join(ROOT, "output", slug);
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 const sc = JSON.parse(fs.readFileSync(path.join(dir, "scenes.json"), "utf8"));
 const style = JSON.parse(fs.readFileSync(path.join(ROOT, "styles", `${sc.series}.json`), "utf8"));
+// Pro Video: Farben/Schalter der Serie überschreiben (z. B. "palette": {"poolSigns": "off"})
+if (sc.palette) style.palette = { ...style.palette, ...sc.palette };
 const build = path.join(ROOT, "assets/_build", slug);
 fs.mkdirSync(build, { recursive: true });
 

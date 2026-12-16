@@ -522,6 +522,28 @@ export const LOOKS: Record<string, Look> = {
     pants: "#4A4F66", shoes: "#3A2A20",
     bodyW: 128, heightScale: 1.06, sleeves: "long", brows: "#4A2E18",
   },
+  // Kevin – Allein zu Haus (eigene Karikaturen: blonder Junge im roten Pulli, kleiner Einbrecher, langer Einbrecher)
+  kevin: {
+    skin: "#F6D2B4", skinShade: "#E2B693",
+    hair: { color: "#D9A85A", style: "kid" },
+    top: { kind: "sweater", color: "#C0392B", accent: "#2E6B3A" },
+    pants: "#3B4A6B", shoes: "#2A2018",
+    bodyW: 108, heightScale: 0.9, sleeves: "long", brows: "#A87A3A",
+  },
+  hbandit: {
+    skin: "#E3AE88", skinShade: "#CC946C",
+    hair: { color: "#1E1712", style: "plain" },
+    top: { kind: "leather", color: "#3A3A44", accent: "#26262E", shirt: "#6E5A4A" },
+    pants: "#3A3530", shoes: "#2A2018",
+    bodyW: 132, heightScale: 0.92, sleeves: "long", stubble: true, brows: "#1E1712",
+  },
+  marv: {
+    skin: "#EFC09A", skinShade: "#D9A47C",
+    hair: { color: "#6A4A2A", style: "curly" },
+    top: { kind: "leather", color: "#4E5A3A", accent: "#38422A", shirt: "#B8A27A" },
+    pants: "#2F3550", shoes: "#3A2A20",
+    bodyW: 114, heightScale: 1.16, sleeves: "long", stubble: true, brows: "#4A3018",
+  },
   steve: {
     skin: "#D9A27A", skinShade: "#C08660",
     hair: { color: "#3A2616", style: "crop" },
